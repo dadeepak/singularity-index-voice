@@ -1,589 +1,98 @@
-window.VOICE_CLIPS = {
-"voice": "Lydia",
-"clips": {
-"The index went from 57 to 100 in two years. That is more than a third of all the change on record.": [
-"ea708b15.mp3",
-6.02
-],
-"One line merges 27 public measures in eleven factors, from research, chips and training data to speech APIs, agents, price and accuracy.": [
-"bc314491.mp3",
-9.23
-],
-"100 is the highest month so far, not a finish line.": [
-"146fb184.mp3",
-3.25
-],
-"Count only the eight measures with the longest history, and the last two years hold 29% of the change.": [
-"c6d2353b.mp3",
-5.78
-],
-"Voice AI is accelerating": [
-"9a0cbf18.mp3",
-1.81
-],
-"Price, voice agents and accuracy moved it most": [
-"d7c1814f.mp3",
-3.15
-],
-"In the last two years, price added 7 points to the line. Attention added least.": [
-"b14fbfa3.mp3",
-4.93
-],
-"The most speech used to train one model went from 4.5 million hours in 2021 to 100 million in 2025, by the makers’ own figures. The most stated for a 2026 model is 13 million, by iFlytek.": [
-"df9800ee.mp3",
-14.42
-],
-"Most makers now say little about training. Epoch AI lists 16 speech models released in 2026, and none has a known figure for computing power. In 2024 it was 6 of 34.": [
-"07b36aa9.mp3",
-12.44
-],
-"The best open model now gets 5% of words wrong on a standard test. In 2023 it was 8%.": [
-"ee35c303.mp3",
-6.9
-],
-"Test your suppliers again every quarter, and watch the factors you depend on, not only the line.": [
-"b97322fe.mp3",
-5.75
-],
-"A higher price does not mean a more natural voice": [
-"7df4a1e4.mp3",
-2.39
-],
-"On Cekura’s test, the typical service charges 2 cents per 1,000 characters and starts speaking in 281 milliseconds.": [
-"9d6239dd.mp3",
-8.06
-],
-"Across 36 services there, price says almost nothing about the predicted naturalness of the voice. A minute of speech to speech costs from $0.006 to $0.085.": [
-"2c06de30.mp3",
-11.31
-],
-"Shortlist on your own audio, then take the cheapest that passes.": [
-"655e667b.mp3",
-3.44
-],
-"The best agents finish most test calls. The typical one often fails.": [
-"b428c040.mp3",
-4.39
-],
-"On Veris billing calls, the best agent finishes 60% and the typical one 33%. On Daily’s 30-turn chats, the best reaches 98%.": [
-"9ee82a50.mp3",
-10.02
-],
-"Repeating it is harder. The typical model passed 76% of Cekura’s service calls in a single try, but only 68% in all three.": [
-"493e1457.mp3",
-8.98
-],
-"Start with narrow calls you can check, and replay fifty of your own before you choose.": [
-"8d282ee6.mp3",
-4.57
-],
-"The parts are fast. The conversation is not.": [
-"c343d009.mp3",
-2.85
-],
-"Across five publishers, the typical agent takes 1.1 to 2.1 seconds to answer.": [
-"af475f04.mp3",
-5.64
-],
-"Hearing and speaking take 99 to 360 milliseconds each on independent tests. The rest is thinking, looking things up and judging when the caller has finished.": [
-"f47502d3.mp3",
-9.68
-],
-"Tune the language model, its systems and the turn-taking before you buy a faster voice.": [
-"117d1bae.mp3",
-4.85
-],
-"Accuracy depends on the audio, so test on yours": [
-"dc2463eb.mp3",
-3.12
-],
-"The typical service gets 9% of words wrong on Voice of India’s Hindi phone calls, and 1% on Pipecat’s count of errors that change the meaning.": [
-"edb06758.mp3",
-8.61
-],
-"On real phone calls in Hindi, the best streaming model is at 3.6% and the typical one at 9.5%.": [
-"1b1de861.mp3",
-7.43
-],
-"Ask vendors for results on names, numbers and noisy lines, in the languages you serve.": [
-"513db85d.mp3",
-5.14
-],
-"On OpenRouter, speech costs more per token than video": [
-"2cb55d7c.mp3",
-3.54
-],
-"OpenRouter routes requests to hundreds of models. Its users paid $9.53 per million tokens to make speech and $10.87 to transcribe it, against $6.32 for video and $3.15 for images.": [
-"d39b777a.mp3",
-15.03
-],
-"Speech was 0.07% of the tokens it could classify over the year to November 2026.": [
-"97a313b0.mp3",
-6.25
-],
-"Compare the cost of a finished minute, not of a token. Models count speech tokens differently.": [
-"cb4df043.mp3",
-5.76
-],
-"The Americas lead on agents. Text to speech grows fastest in Asia Pacific.": [
-"59fa3eb4.mp3",
-5.62
-],
-"The Americas account for 86% of the downloads of voice agent toolkits for Python.": [
-"de9c9a3c.mp3",
-4.91
-],
-"In Asia Pacific, downloads of text to speech reached 9.6 times last year’s level and speech to text 7.9 times. Without Singapore, whose cloud hubs serve many countries, voice downloads there still reached 6.3 times.": [
-"44600a28.mp3",
-14.46
-],
-"For every ten million speakers, Hugging Face has 503 speech models for Italian and 56 for Hindi.": [
-"3d8a2a18.mp3",
-6.83
-],
-"Read your own region before you choose a language, a price or a launch market.": [
-"5d235ec4.mp3",
-4.66
-],
-"In November 2026, the world downloaded Python voice packages 74.4 million times.": [
-"713a289e.mp3",
-6.82
-],
-"Over a year, speech to text grew fastest, to 7.8 times the earlier level, and voice agent toolkits slowest, to 4.7 times.": [
-"be5ccc95.mp3",
-8.85
-],
-"The United States accounts for 71% of it, though its cloud hubs also serve other countries.": [
-"bae57fea.mp3",
-5.48
-],
-"Growth, language gaps and rules differ more between regions than the world total suggests.": [
-"89da549e.mp3",
-5.45
-],
-"In November 2026, the Americas downloaded Python voice packages 55.5 million times, 75% of the world total.": [
-"1b885b72.mp3",
-8.57
-],
-"Over a year, speech to text grew fastest, to 8.0 times the earlier level, and voice agent toolkits slowest, to 5.1 times.": [
-"c89b65bb.mp3",
-9.09
-],
-"The United States accounts for 95% of it, though its cloud hubs also serve other countries.": [
-"862f0d0a.mp3",
-5.65
-],
-"Among its larger languages, Spanish is the least served, with 82 public speech models for every ten million speakers.": [
-"45fa69fb.mp3",
-7.01
-],
-"Agent building is speeding up faster here than worldwide. Bring agent tools and support first.": [
-"d0960a82.mp3",
-5.73
-],
-"Check the rules on labelling AI voices for the United States.": [
-"4c8077ea.mp3",
-3.35
-],
-"In November 2026, Europe, the Middle East and Africa downloaded Python voice packages 9 million times, 12% of the world total.": [
-"27669f1d.mp3",
-9.11
-],
-"Over a year, speech to text grew fastest, to 7.0 times the earlier level, and text to speech slowest, to 2.8 times.": [
-"e9aad256.mp3",
-9.39
-],
-"Germany accounts for 23% of it, though its cloud hubs also serve other countries.": [
-"6a698a23.mp3",
-4.87
-],
-"Among its larger languages, Swahili is the least served, with 76 public speech models for every ten million speakers.": [
-"f48346c3.mp3",
-6.86
-],
-"Speech to text is taking off faster than agents here. Lead with that, and let agents follow.": [
-"0a2c4be5.mp3",
-5.62
-],
-"Check the rules on labelling AI voices for the European Union.": [
-"14a190f9.mp3",
-3.33
-],
-"In November 2026, Asia Pacific downloaded Python voice packages 9.9 million times, 13% of the world total.": [
-"0a06ed31.mp3",
-8.42
-],
-"Over a year, text to speech grew fastest, to 9.6 times the earlier level, and voice agent toolkits slowest, to 2.0 times.": [
-"926147a5.mp3",
-8.74
-],
-"Singapore accounts for 31% of it, though its cloud hubs also serve other countries.": [
-"3a1c833e.mp3",
-5.45
-],
-"Among its larger languages, Urdu is the least served, with 42 public speech models for every ten million speakers.": [
-"1780cb3f.mp3",
-6.92
-],
-"Text to speech is taking off faster than agents here. Lead with that, and let agents follow.": [
-"6bf4bda0.mp3",
-5.46
-],
-"Urdu is open ground. It has fewer public models for each speaker than English.": [
-"7227ebfa.mp3",
-5.08
-],
-"Check the rules on labelling AI voices for China, South Korea and India.": [
-"6a825013.mp3",
-4.21
-],
-"In November 2026, Australia and New Zealand downloaded Python voice packages 312,600 times, under 1% of the world total.": [
-"1d824168.mp3",
-10.0
-],
-"Over a year, voice agent toolkits grew fastest, to 10.3 times the earlier level, and speech to text slowest, to 1.5 times.": [
-"81c0f086.mp3",
-9.2
-],
-"Australia accounts for 93% of it.": [
-"b515a102.mp3",
-2.4
-],
-"The base is small, so one large user can move these figures. Check them with local customers.": [
-"ecf2f17d.mp3",
-5.46
-],
-"In November 2026, the Middle East and North Africa downloaded Python voice packages 583,300 times, under 1% of the world total.": [
-"df39ddb7.mp3",
-10.47
-],
-"Over a year, speech to text grew fastest, to 8.4 times the earlier level, and voice agent toolkits slowest, to 1.6 times.": [
-"f37f2a74.mp3",
-9.31
-],
-"Israel accounts for 17% of it.": [
-"4ff0e2c2.mp3",
-2.19
-],
-"Among its larger languages, Arabic is the least served, with 83 public speech models for every ten million speakers.": [
-"dc1b16b1.mp3",
-6.93
-],
-"In November 2026, Africa, the Middle East and Turkey downloaded Python voice packages 998,800 times, 1% of the world total.": [
-"23362067.mp3",
-10.47
-],
-"Over a year, speech to text grew fastest, to 8.8 times the earlier level, and voice agent toolkits slowest, to 1.2 times.": [
-"1b675f4a.mp3",
-8.87
-],
-"Türkiye accounts for 24% of it.": [
-"548bac70.mp3",
-2.16
-],
-"In November 2026, Asia Pacific, the Middle East and Africa downloaded Python voice packages 10.9 million times, 15% of the world total.": [
-"3297100f.mp3",
-10.39
-],
-"Over a year, text to speech grew fastest, to 9.2 times the earlier level, and voice agent toolkits slowest, to 1.9 times.": [
-"2bdc19c4.mp3",
-9.28
-],
-"Singapore accounts for 28% of it, though its cloud hubs also serve other countries.": [
-"9dc048e1.mp3",
-5.07
-],
-"In November 2026, the rest of the world downloaded Python voice packages 3 million times, 4% of the world total.": [
-"0cc84c17.mp3",
-8.22
-],
-"Over a year, speech to text grew fastest, to 10.2 times the earlier level, and voice agent toolkits slowest, to 1.6 times.": [
-"1f4f5836.mp3",
-8.86
-],
-"Brazil accounts for 40% of it.": [
-"2ec905ac.mp3",
-2.02
-],
-"Sell what is still hard. The best service reads 100% of codes, terms and numbers correctly, the typical one 92%.": [
-"a7240130.mp3",
-8.42
-],
-"Do not sell speed alone. 23 of 32 services start in under 300 milliseconds on Coval’s live test.": [
-"2e8371ed.mp3",
-7.33
-],
-"Go where models are few. Hindi has 56 public speech models for every ten million speakers. Italian has 503.": [
-"7360a344.mp3",
-7.97
-],
-"Speech-to-speech models skip your product. LiveKit connected to 12 such providers in November 2026, up from 4 a year earlier.": [
-"de23e2c0.mp3",
-7.91
-],
-"Compete on the words that matter. On mistakes that change the meaning, Pipecat puts the best service at 0.35% and the typical one at 1%.": [
-"90dc874d.mp3",
-9.42
-],
-"Go where errors are high. On phone calls in India, the best streaming model misses 4% of words in Hindi and 18% in Bhojpuri.": [
-"d81376a4.mp3",
-8.22
-],
-"Expect free rivals. The best open model on Hugging Face’s test gets 5% of words wrong. Anyone can run it.": [
-"2544296e.mp3",
-8.11
-],
-"The lowest list price of an hour fell from $0.36 to $0.012 between March 2024 and November 2026.": [
-"51dfa0d6.mp3",
-8.45
-],
-"Fix repeat success first. The typical model passes 76% of single tries, but 68% of calls three times in a row.": [
-"6d38da91.mp3",
-8.23
-],
-"Hold up in long calls. Over 30 turns on Daily’s test, the typical model gets 92% of turns right and the best 98%.": [
-"42996620.mp3",
-8.77
-],
-"Even out the languages. On τ³-Voice the typical model finishes 88% of tasks in Spanish and 74% in Korean.": [
-"32e5e229.mp3",
-8.06
-],
-"Costs run from $0.006 to $0.085 a minute. Publish yours.": [
-"b58d5ca3.mp3",
-6.27
-],
-"Pick one job and guarantee it. The best agent finishes 87% of tasks on τ³-Voice but 60% of Veris’s billing calls.": [
-"8e1094aa.mp3",
-8.39
-],
-"Keep every model replaceable. τ³-Voice has had seven leaders since March 2026.": [
-"2b216ab3.mp3",
-5.35
-],
-"Limit what it may do alone. After five attempts to trick it, the typical agent carried a risk score of 36% on Cekura’s test.": [
-"23344977.mp3",
-8.36
-],
-"Rules on telling callers that they are talking to an AI differ by country.": [
-"64240521.mp3",
-3.55
-],
-"Pilot on routine calls. Choose calls where a machine can check the outcome, and keep a person one step away.": [
-"b3514c8d.mp3",
-6.77
-],
-"Ask for five numbers. Success three times in a row, reply time on a phone line, cost of a finished call, results under attack, and results in each language you serve.": [
-"acc0642e.mp3",
-10.82
-],
-"Write the exit into the contract. Own your recordings, prompts and test calls. The best vendor today may not be the best next quarter.": [
-"47c464ac.mp3",
-8.01
-],
-"Ask who gave the voice, on what terms, and how a caller can object.": [
-"6a18a187.mp3",
-4.08
-],
-"Voice AI is accelerating.": [
-"9a0cbf18.mp3",
-1.78
-],
-"Price, voice agents and accuracy moved it most.": [
-"d7c1814f.mp3",
-3.24
-],
-"A higher price does not mean a more natural voice.": [
-"7df4a1e4.mp3",
-2.44
-],
-"Accuracy depends on the audio, so test on yours.": [
-"dc2463eb.mp3",
-3.29
-],
-"In November 2026, developers downloaded voice agent toolkits 4.7 times as often as a year before.": [
-"f24e9689.mp3",
-6.79
-],
-"Speech to text libraries were at 7.8 times last year’s level, and text to speech at 6.2 times.": [
-"d7e7027d.mp3",
-6.0
-],
-"Voice companies raised $9.5 billion in 2026 by 11 November, against $5.7 billion in all of 2025, in 154 deals instead of 273. That is Crunchbase’s count.": [
-"3bad2e47.mp3",
-14.34
-],
-"Python packages with both MCP and a voice word in their name had 0.12 downloads for every 1,000 of a common building block in November 2026. That is small, but there were none before November 2024.": [
-"6c9f1baf.mp3",
-13.34
-],
-"The largest known training run for a model that handles speech used 423,100 times the computing power of the record at the end of 2015, by Epoch AI’s count.": [
-"d92777b3.mp3",
-10.82
-],
-"Nobody publishes how many chips are set aside for voice, so the index uses training runs, the efficiency of AI chips and the software that runs speech on them.": [
-"89f2bd8b.mp3",
-8.35
-],
-"Get clear consent before you copy a voice, and keep the record.": [
-"58f27aa8.mp3",
-3.6
-],
-"Say at the start of a call that the caller is talking to an AI.": [
-"f4b95d52.mp3",
-3.62
-],
-"Always offer a way to reach a person.": [
-"c642eb41.mp3",
-2.05
-],
-"Mark generated audio, so that others can detect it.": [
-"9ca7361e.mp3",
-3.12
-],
-"Publish failures as well as scores, in every language you sell in.": [
-"257b8098.mp3",
-3.6
-],
-"So far in 2026 there are 51 papers on spotting fake voices for every 100 on making them. Two years earlier there were 28.": [
-"77ca2eb0.mp3",
-8.39
-],
-"The AI Incident Database lists 57 incidents in 2025 that used a cloned or synthetic voice, against 24 in 2023. Many entries describe allegations.": [
-"4136435a.mp3",
-11.76
-],
-"US telephone call centres had 37% fewer jobs in October 2026 than in January 2020. The figures do not say why.": [
-"d7096f67.mp3",
-8.37
-],
-"It depends on the test. Pine Voice 1.0 by Pine AI leads τ³-Voice in English with 87%.": [
-"fd954e45.mp3",
-7.36
-],
-"Muse Realtime Voice 1.0 by Meta leads AudioAgentBench, Phonic v1 leads Cekura’s repeat calls, and Gemini Live Duplex 1 by Google leads Veris’s billing calls.": [
-"08c92305.mp3",
-11.36
-],
-"Put limits, confirmation steps and a route to a person around anything that moves money or changes a record.": [
-"2caf40be.mp3",
-6.45
-],
-"After five attempts to trick them, the safest agent on Cekura’s test still carried a risk score of 22%, and the typical one 36%.": [
-"81616e34.mp3",
-8.95
-],
-"In a test by Veris AI, a television behind the caller cut finished calls from 39% to 9%.": [
-"cec70d18.mp3",
-6.0
-],
-"Test with noise and strong accents before customers do.": [
-"7539531b.mp3",
-2.89
-],
-"On Cekura, Synthesia Live-Voice starts soonest, in 17 milliseconds. The typical service takes 281.": [
-"94627272.mp3",
-7.99
-],
-"The lowest list price on Cekura is $10 per million characters, from Falcon 2.1, Simba 3.0 and Simba 3.2. The typical price is $20.": [
-"99787ddb.mp3",
-10.85
-],
-"On Cekura’s predicted naturalness, Higgs TTS 3.1 by Boson AI is first, though most services score close together.": [
-"0a331c03.mp3",
-7.78
-],
-"In blind votes on English voices, people prefer S3 Pro by Fish Audio.": [
-"89713d45.mp3",
-4.93
-],
-"For live audio on Cekura, ElevenLabs Scribe v3 Live makes the fewest mistakes, at 1.9%. The typical service is at 2.7%.": [
-"6006a8bf.mp3",
-10.69
-],
-"The lowest list price on Cekura is $0.10 an hour, from Inworld STT-1. The typical price is $0.30.": [
-"af6a2fbf.mp3",
-7.66
-],
-"Speech-to-speech models cost from $0.006 to $0.085 a minute on Cekura’s test.": [
-"e475b251.mp3",
-7.49
-],
-"Work out the cost of a finished call, not of a minute. An agent that fails half the time is not cheap.": [
-"2c3277fa.mp3",
-5.8
-],
-"Neither has won. One speech model tends to be faster. A chain of parts gives control over each step.": [
-"b1174716.mp3",
-6.77
-],
-"Keep your rules, tools and test calls outside both, so that changing your mind is cheap.": [
-"4c16f611.mp3",
-5.82
-],
-"τ³-Voice has had seven leaders since March 2026, so keep a second provider wired in.": [
-"ec4a29e5.mp3",
-5.24
-],
-"LiveKit, an open toolkit for agents, connected to 89 providers in November 2026.": [
-"eb543344.mp3",
-6.08
-],
-"The least served large languages are in South and Southeast Asia and in Africa.": [
-"f161886a.mp3",
-4.1
-],
-"On phone calls in India, the best streaming model misses 4% of words in Hindi and 18% in Bhojpuri.": [
-"98eb98ae.mp3",
-6.78
-],
-"China: in force since 1 September 2025. Generated audio needs a spoken or rhythmic cue at the start, middle or end, or a clear notice on screen.": [
-"4b86606c.mp3",
-11.02
-],
-"South Korea: in force since 22 January 2026. The AI Basic Act brings transparency duties. Fact finding and fines are on hold for at least a year.": [
-"f000d353.mp3",
-10.69
-],
-"India: rules amended 10 February 2026. Platforms must label permitted AI-generated content clearly and give it traceable metadata.": [
-"37910d3c.mp3",
-9.63
-],
-"European Union: transparency rules from August 2026. People should be told when they are talking to a machine, and generated content must be identifiable.": [
-"63a9e68b.mp3",
-9.87
-],
-"United States: proposed 10 September 2024. The FCC proposed that callers must say when a call is made by AI. We have not found a final rule.": [
-"4889f585.mp3",
-10.06
-],
-"100M+ calls a month run on Retell. It reports 4,000 customers and a $100 million annual run rate, on $4.6 million raised.": [
-"b90b7d76.mp3",
-9.97
-],
-"35M calls handled by Bolna of India in October 2026, up from about 150,000 a year earlier.": [
-"13920a5b.mp3",
-7.7
-],
-"These are the companies’ own claims. We have not checked them.": [
-"f1a9c3e2.mp3",
-3.22
-],
-"Murf, which powers this site, is listed in 12 of the 43 benchmarks here. It is first or joint first in 2 and in the bottom half of 2.": [
-"40be59c1.mp3",
-8.47
-],
-"The full list, good and bad, is at the end of the page.": [
-"324cbeca.mp3",
-3.36
-],
-"From 13 benchmark publishers and from public download, code and research records. Every chart links to its source.": [
-"6a08a05d.mp3",
-7.03
-],
-"Automatic sources are read again every week. Figures copied by hand carry their own date.": [
-"85d30ab8.mp3",
-5.21
-]
-}
-};
+window.VOICE_CLIPS = {"voice": "Lydia", "heard": {"of": "The index went from 57 to 100 in two years. That is more than a third of all the change on record.", "words": [["the", 0], ["index", 32], ["went", 76], ["from", 100], ["fifty", 120], ["seven", 150], ["to", 180], ["one", 196], ["hundred", 212], ["in", 252], ["two", 268], ["years.", 298], ["that", 382], ["is", 398], ["more", 414], ["than", 432], ["a", 444], ["third", 460], ["of", 480], ["all", 496], ["the", 506], ["change", 522], ["on", 552], ["record.", 568]]}, "clips": {
+"The index went from 57 to 100 in two years. That is more than a third of all the change on record.": ["ea708b15.mp3",6.07,[0,32,76,100,120,180,196,252,268,298,382,398,414,432,444,460,480,496,506,522,552,568]],
+"One line merges 27 public measures in eleven factors, from research, chips and training data to speech APIs, agents, price and accuracy.": ["bc314491.mp3",9.26,[0,50,78,118,180,218,256,272,310,398,424,466,510,526,566,628,644,682,760,818,854,870]],
+"100 is the highest month so far, not a finish line.": ["146fb184.mp3",3.28,[0,72,84,100,142,170,190,238,256,272,306]],
+"Count only the eight measures with the longest history, and the last two years hold 29% of the change.": ["c6d2353b.mp3",5.82,[0,48,76,94,128,157,168,184,222,304,318,334,358,384,425,446,514,530,546]],
+"Voice AI is accelerating": ["9a0cbf18.mp3",1.83,[0,80,88,104]],
+"Price, voice agents and accuracy moved it most": ["d7c1814f.mp3",3.27,[0,0,130,170,193,254,278,294]],
+"In the last two years, price added 7 points to the line. Attention added least.": ["b14fbfa3.mp3",4.96,[0,30,46,68,90,148,192,222,252,270,286,306,376,432,462]],
+"The most speech used to train one model went from 4.5 million hours in 2021 to 100 million in 2025, by the makers’ own figures. The most stated for a 2026 model is 13 million, by iFlytek.": ["df9800ee.mp3",14.44,[0,30,54,96,116,132,162,182,242,262,286,358,386,428,444,538,558,606,640,656,788,802,818,864,886,986,1002,1028,1072,1084,1100,1186,1256,1286,1334,1384,1402]],
+"Most makers now say little about training. Epoch AI lists 16 speech models released in 2026, and none has a known figure for computing power. In 2024 it was 6 of 34.": ["07b36aa9.mp3",12.46,[0,44,82,100,122,150,174,286,286,362,402,460,494,530,568,584,712,730,758,772,788,812,834,850,908,1004,1020,1114,1130,1146,1168,1186]],
+"The best open model now gets 5% of words wrong on a standard test. In 2023 it was 8%.": ["ee35c303.mp3",6.92,[0,28,56,84,120,136,166,218,234,264,298,306,322,368,464,484,588,604,630]],
+"Test your suppliers again every quarter, and watch the factors you depend on, not only the line.": ["b97322fe.mp3",5.78,[0,42,58,112,150,180,264,284,310,326,370,386,424,478,498,522,538]],
+"A higher price does not mean a more natural voice": ["7df4a1e4.mp3",2.5,[0,30,60,86,110,126,142,158,176,218]],
+"On Cekura’s test, the typical service charges 2 cents per 1,000 characters and starts speaking in 281 milliseconds.": ["9d6239dd.mp3",8.08,[16,34,94,116,174,218,258,302,322,356,376,434,528,546,578,618,636,738]],
+"Across 36 services there, price says almost nothing about the predicted naturalness of the voice. A minute of speech to speech costs from $0.006 to $0.085.": ["2c06de30.mp3",11.33,[0,52,106,158,220,250,280,320,350,368,384,432,478,490,506,590,606,630,646,676,692,730,758,778,966,982]],
+"Shortlist on your own audio, then take the cheapest that passes.": ["655e667b.mp3",3.47,[0,66,80,96,120,184,208,226,242,278,298]],
+"The best agents finish most test calls. The typical one often fails.": ["b428c040.mp3",4.42,[0,28,56,96,130,148,186,280,298,344,368,398]],
+"On Veris billing calls, the best agent finishes 60% and the typical one 33%. On Daily’s 30-turn chats, the best reaches 98%.": ["9ee82a50.mp3",10.05,[0,38,74,108,176,196,224,262,306,392,402,418,472,490,640,660,702,762,824,842,872,914]],
+"Repeating it is harder. The typical model passed 76% of Cekura’s service calls in a single try, but only 68% in all three.": ["493e1457.mp3",9.0,[0,64,80,102,200,216,256,294,330,418,434,490,538,562,570,586,620,690,712,738,834,850,870]],
+"Start with narrow calls you can check, and replay fifty of your own before you choose.": ["8d282ee6.mp3",4.6,[0,48,66,102,122,138,154,224,242,294,314,330,352,376,402,420]],
+"The parts are fast. The conversation is not.": ["c343d009.mp3",2.88,[0,30,56,74,160,178,248,266]],
+"Across five publishers, the typical agent takes 1.1 to 2.1 seconds to answer.": ["af475f04.mp3",5.67,[0,58,84,174,190,240,280,316,388,404,466,512,528]],
+"Hearing and speaking take 99 to 360 milliseconds each on independent tests. The rest is thinking, looking things up and judging when the caller has finished.": ["f47502d3.mp3",9.71,[0,52,68,112,148,194,210,300,366,392,408,476,576,594,624,642,722,756,784,806,822,860,874,890,924,940]],
+"Tune the language model, its systems and the turn-taking before you buy a faster voice.": ["117d1bae.mp3",4.88,[0,34,50,94,164,182,237,253,282,338,362,380,397,421,450]],
+"Accuracy depends on the audio, so test on yours": ["dc2463eb.mp3",3.32,[0,72,102,118,134,202,246,272,290]],
+"The typical service gets 9% of words wrong on Voice of India’s Hindi phone calls, and 1% on Pipecat’s count of errors that change the meaning.": ["edb06758.mp3",8.63,[0,30,74,114,138,194,212,244,288,306,330,346,390,428,458,544,568,620,636,692,712,728,766,786,810,826]],
+"On real phone calls in Hindi, the best streaming model is at 3.6% and the typical one at 9.5%.": ["1b1de861.mp3",7.45,[0,38,60,90,110,126,220,236,260,302,336,350,366,520,534,550,592,618,634]],
+"Ask vendors for results on names, numbers and noisy lines, in the languages you serve.": ["513db85d.mp3",5.18,[0,50,88,104,144,162,226,272,290,330,392,402,418,474,490]],
+"On OpenRouter, speech costs more per token than video": ["2cb55d7c.mp3",3.59,[0,40,146,184,214,236,260,294,318]],
+"OpenRouter routes requests to hundreds of models. Its users paid $9.53 per million tokens to make speech and $10.87 to transcribe it, against $6.32 for video and $3.15 for images.": ["d39b777a.mp3",15.05,[0,54,86,154,174,206,222,328,352,396,426,560,576,606,646,662,686,758,774,914,930,1031,1042,1074,1210,1226,1296,1318,1444,1464]],
+"Speech was 0.07% of the tokens it could classify over the year to November 2026.": ["97a313b0.mp3",6.31,[0,58,82,226,236,252,292,306,322,384,402,418,466,482,482]],
+"Compare the cost of a finished minute, not of a token. Models count speech tokens differently.": ["cb4df043.mp3",5.78,[0,53,82,93,106,122,160,222,248,260,276,382,420,446,478,526]],
+"The Americas lead on agents. Text to speech grows fastest in Asia Pacific.": ["59fa3eb4.mp3",5.51,[0,34,94,136,160,280,316,332,370,402,456,472,506]],
+"The Americas account for 86% of the downloads of voice agent toolkits for Python.": ["de9c9a3c.mp3",4.94,[0,26,80,118,134,220,236,254,298,314,344,382,430,450]],
+"In Asia Pacific, downloads of text to speech reached 9.6 times last year’s level and speech to text 7.9 times. Without Singapore, whose cloud hubs serve many countries, voice downloads there still reached 6.3 times.": ["44600a28.mp3",14.48,[0,34,66,150,192,208,236,252,286,314,382,414,442,470,538,558,590,606,634,714,810,844,940,964,996,1018,1046,1068,1156,1186,1238,1266,1294,1330,1406]],
+"For every ten million speakers, Hugging Face has 503 speech models for Italian and 56 for Hindi.": ["3d8a2a18.mp3",6.85,[0,38,68,94,130,226,270,302,326,420,454,494,514,562,582,636,652]],
+"Read your own region before you choose a language, a price or a launch market.": ["5d235ec4.mp3",4.69,[0,42,64,80,120,146,162,186,202,282,298,360,374,390,428]],
+"In November 2026, the world downloaded Python voice packages 74.4 million times.": ["713a289e.mp3",6.84,[0,34,34,220,236,272,338,380,412,478,598,638]],
+"Over a year, speech to text grew fastest, to 7.8 times the earlier level, and voice agent toolkits slowest, to 4.7 times.": ["be5ccc95.mp3",8.88,[0,50,66,120,158,174,211,230,306,322,394,420,440,478,540,562,592,630,682,750,766,844]],
+"The United States accounts for 71% of it, though its cloud hubs also serve other countries.": ["bae57fea.mp3",5.51,[0,34,68,104,138,156,246,264,308,328,348,380,416,450,482,500]],
+"Growth, language gaps and rules differ more between regions than the world total suggests.": ["89da549e.mp3",5.48,[0,78,124,158,176,248,282,306,342,388,402,418,450,486]],
+"In November 2026, the Americas downloaded Python voice packages 55.5 million times, 75% of the world total.": ["1b885b72.mp3",8.6,[0,34,34,198,214,262,316,356,386,462,570,606,678,768,780,796,824]],
+"Over a year, speech to text grew fastest, to 8.0 times the earlier level, and voice agent toolkits slowest, to 5.1 times.": ["c89b65bb.mp3",9.12,[0,48,66,132,164,180,210,238,318,334,414,442,460,494,564,586,616,650,702,776,794,870]],
+"The United States accounts for 95% of it, though its cloud hubs also serve other countries.": ["862f0d0a.mp3",5.67,[0,34,70,104,140,156,262,280,332,352,372,400,438,466,498,516]],
+"Among its larger languages, Spanish is the least served, with 82 public speech models for every ten million speakers.": ["45fa69fb.mp3",7.04,[0,46,71,98,196,240,254,270,298,364,390,442,478,510,550,566,596,643,662]],
+"Agent building is speeding up faster here than worldwide. Bring agent tools and support first.": ["d0960a82.mp3",5.76,[0,56,94,110,148,166,208,230,252,378,406,442,476,492,538]],
+"Check the rules on labelling AI voices for the United States.": ["4c8077ea.mp3",3.38,[0,34,50,86,102,154,180,218,234,250,294]],
+"In November 2026, Europe, the Middle East and Africa downloaded Python voice packages 9 million times, 12% of the world total.": ["27669f1d.mp3",9.13,[0,34,34,230,260,314,342,366,384,438,490,532,562,616,648,682,758,818,828,844,878]],
+"Over a year, speech to text grew fastest, to 7.0 times the earlier level, and text to speech slowest, to 2.8 times.": ["e9aad256.mp3",9.41,[0,50,66,148,182,198,234,262,352,374,460,496,512,550,624,646,678,700,734,808,826,894]],
+"Germany accounts for 23% of it, though its cloud hubs also serve other countries.": ["6a698a23.mp3",4.89,[0,64,92,108,192,208,260,280,300,328,360,394,422,444]],
+"Among its larger languages, Swahili is the least served, with 76 public speech models for every ten million speakers.": ["f48346c3.mp3",6.91,[0,48,70,98,166,220,236,254,282,346,370,436,470,502,542,558,586,610,646]],
+"Speech to text is taking off faster than agents here. Lead with that, and let agents follow.": ["0a2c4be5.mp3",5.51,[0,52,68,100,116,148,164,196,214,256,334,360,376,428,446,470,514]],
+"Check the rules on labelling AI voices for the European Union.": ["14a190f9.mp3",3.37,[0,36,54,88,104,146,186,224,240,256,304]],
+"In November 2026, Asia Pacific downloaded Python voice packages 9.9 million times, 13% of the world total.": ["0a06ed31.mp3",8.44,[0,34,34,224,260,310,370,410,442,504,582,618,686,754,764,780,808]],
+"Over a year, text to speech grew fastest, to 9.6 times the earlier level, and voice agent toolkits slowest, to 2.0 times.": ["926147a5.mp3",8.76,[0,48,66,120,148,164,200,222,304,322,398,428,446,480,540,562,592,622,672,740,756,838]],
+"Singapore accounts for 31% of it, though its cloud hubs also serve other countries.": ["3a1c833e.mp3",5.47,[0,74,118,134,222,240,298,316,332,370,408,442,478,498]],
+"Among its larger languages, Urdu is the least served, with 42 public speech models for every ten million speakers.": ["1780cb3f.mp3",6.95,[0,46,62,98,192,230,246,262,290,354,374,430,462,494,534,550,582,606,644]],
+"Text to speech is taking off faster than agents here. Lead with that, and let agents follow.": ["6bf4bda0.mp3",5.49,[0,44,60,92,108,140,158,194,214,254,328,354,374,428,446,472,512]],
+"Urdu is open ground. It has fewer public models for each speaker than English.": ["7227ebfa.mp3",5.1,[0,58,81,108,224,240,270,298,330,368,399,421,448,470]],
+"Check the rules on labelling AI voices for China, South Korea and India.": ["6a825013.mp3",4.24,[0,42,58,88,104,146,180,222,242,306,332,378,394]],
+"In November 2026, Australia and New Zealand downloaded Python voice packages 312,600 times, under 1% of the world total.": ["1d824168.mp3",10.02,[0,34,34,224,274,290,306,344,402,442,468,552,746,824,856,904,916,932,966]],
+"Over a year, voice agent toolkits grew fastest, to 10.3 times the earlier level, and speech to text slowest, to 1.5 times.": ["81c0f086.mp3",9.22,[0,46,65,126,160,194,248,270,361,380,462,478,494,530,590,620,656,673,704,784,808,879]],
+"Australia accounts for 93% of it.": ["b515a102.mp3",2.5,[0,76,110,130,224,240]],
+"The base is small, so one large user can move these figures. Check them with local customers.": ["ecf2f17d.mp3",5.49,[0,28,56,76,138,168,186,216,244,262,286,310,404,428,444,462,498]],
+"In November 2026, the Middle East and North Africa downloaded Python voice packages 583,300 times, under 1% of the world total.": ["df39ddb7.mp3",10.49,[0,34,34,210,226,256,280,298,320,366,426,466,492,574,802,872,904,954,964,980,1014]],
+"Over a year, speech to text grew fastest, to 8.4 times the earlier level, and voice agent toolkits slowest, to 1.6 times.": ["f37f2a74.mp3",9.34,[0,50,66,132,164,180,218,246,342,358,438,468,486,522,588,610,640,676,728,800,820,894]],
+"Israel accounts for 17% of it.": ["4ff0e2c2.mp3",2.22,[0,99,103,117,194,212]],
+"Among its larger languages, Arabic is the least served, with 83 public speech models for every ten million speakers.": ["dc1b16b1.mp3",6.95,[0,48,66,98,184,228,242,258,290,354,374,436,470,502,538,554,582,610,646]],
+"In November 2026, Africa, the Middle East and Turkey downloaded Python voice packages 998,800 times, 1% of the world total.": ["23362067.mp3",10.49,[0,34,34,216,286,302,334,356,372,424,482,528,554,632,846,918,962,972,988,1016]],
+"Over a year, speech to text grew fastest, to 8.8 times the earlier level, and voice agent toolkits slowest, to 1.2 times.": ["1b675f4a.mp3",8.9,[0,50,66,126,156,172,210,238,318,334,406,434,454,488,552,570,608,642,694,762,784,850]],
+"Türkiye accounts for 24% of it.": ["548bac70.mp3",2.19,[0,56,92,108,188,204]],
+"In November 2026, Asia Pacific, the Middle East and Africa downloaded Python voice packages 10.9 million times, 15% of the world total.": ["3297100f.mp3",10.41,[0,34,34,224,262,338,354,384,406,432,510,564,610,634,686,766,806,879,944,956,972,1002]],
+"Over a year, text to speech grew fastest, to 9.2 times the earlier level, and voice agent toolkits slowest, to 1.9 times.": ["2bdc19c4.mp3",9.31,[0,47,70,128,167,183,218,246,342,358,442,456,472,510,576,600,650,667,714,790,810,886]],
+"Singapore accounts for 28% of it, though its cloud hubs also serve other countries.": ["9dc048e1.mp3",5.1,[0,74,108,124,206,224,268,289,316,332,374,410,442,460]],
+"In November 2026, the rest of the world downloaded Python voice packages 3 million times, 4% of the world total.": ["0cc84c17.mp3",8.25,[0,34,34,208,239,255,268,284,318,378,420,444,528,558,594,670,723,732,748,782]],
+"Over a year, speech to text grew fastest, to 10.2 times the earlier level, and voice agent toolkits slowest, to 1.6 times.": ["1f4f5836.mp3",8.89,[0,48,66,126,156,174,210,230,318,334,406,436,454,490,560,578,608,642,690,758,776,846]],
+"Brazil accounts for 40% of it.": ["2ec905ac.mp3",1.77,[0,50,86,102,160,176]],
+"Sell what is still hard. The best service reads 100% of codes, terms and numbers correctly, the typical one 92%.": ["a7240130.mp3",8.47,[0,52,72,88,116,200,218,242,286,318,394,410,476,518,538,568,662,678,728,752]],
+"Do not sell speed alone. 23 of 32 services start in under 300 milliseconds on Coval’s live test.": ["2e8371ed.mp3",7.3,[0,30,50,74,106,228,284,308,354,406,440,456,486,542,612,628,678,708]],
+"Go where models are few. Hindi has 56 public speech models for every ten million speakers. Italian has 503.": ["7360a344.mp3",8.02,[0,34,54,86,102,190,236,254,314,348,382,414,430,462,490,526,632,686,702]],
+"Speech-to-speech models skip your product. LiveKit connected to 12 such providers in November 2026, up from 4 a year earlier.": ["de23e2c0.mp3",7.93,[0,102,146,170,188,288,334,372,388,410,434,482,498,498,664,682,700,714,730,750]],
+"Compete on the words that matter. On mistakes that change the meaning, Pipecat puts the best service at 0.35% and the typical one at 1%.": ["90dc874d.mp3",9.44,[0,58,68,84,116,138,232,250,290,306,330,346,428,486,504,522,546,591,622,783,799,815,853,869,890]],
+"Go where errors are high. On phone calls in India, the best streaming model misses 4% of words in Hindi and 18% in Bhojpuri.": ["d81376a4.mp3",8.24,[0,36,56,84,100,194,212,242,264,280,340,356,386,426,460,494,548,564,590,606,664,686,752,772]],
+"Expect free rivals. The best open model on Hugging Face’s test gets 5% of words wrong. Anyone can run it.": ["2544296e.mp3",8.01,[0,74,106,220,236,272,302,338,360,394,440,482,514,572,588,620,704,748,766,784]],
+"The lowest list price of an hour fell from $0.36 to $0.012 between March 2024 and November 2026.": ["51dfa0d6.mp3",8.47,[0,30,66,90,106,120,136,170,190,212,304,322,498,542,542,704,726,726]],
+"Fix repeat success first. The typical model passes 76% of single tries, but 68% of calls three times in a row.": ["6d38da91.mp3",8.25,[15,46,86,134,216,234,272,306,342,432,450,486,556,574,654,698,714,738,770,782,798]],
+"Hold up in long calls. Over 30 turns on Daily’s test, the typical model gets 92% of turns right and the best 98%.": ["42996620.mp3",8.8,[0,48,62,78,106,208,236,268,300,316,358,422,438,478,516,542,622,638,686,728,740,756,786]],
+"Even out the languages. On τ³-Voice the typical model finishes 88% of tasks in Spanish and 74% in Korean.": ["32e5e229.mp3",8.08,[0,42,54,70,194,222,282,298,338,374,422,510,526,574,590,640,662,748,764]],
+"Costs run from $0.006 to $0.085 a minute. Publish yours.": ["b58d5ca3.mp3",6.3,[0,50,76,98,296,314,474,490,556,594]],
+"Pick one job and guarantee it. The best agent finishes 87% of tasks on τ³-Voice but 60% of Veris’s billing calls.": ["8e1094aa.mp3",8.41,[0,48,70,96,112,168,236,252,288,322,366,460,482,526,542,624,646,714,730,778,810]],
+"Keep every model replaceable. τ³-Voice has had seven leaders since March 2026.": ["2b216ab3.mp3",5.38,[0,46,74,110,230,280,303,322,350,378,412,412]],
+"Limit what it may do alone. After five attempts to trick it, the typical agent carried a risk score of 36% on Cekura’s test.": ["23344977.mp3",8.38,[0,60,74,90,106,128,236,270,296,324,340,368,416,432,472,512,538,554,586,620,636,728,744,806]],
+"Rules on telling callers that they are talking to an AI differ by country.": ["64240521.mp3",3.58,[0,50,68,98,136,152,162,178,202,218,234,272,304,322]],
+"Pilot on routine calls. Choose calls where a machine can check the outcome, and keep a person one step away.": ["b3514c8d.mp3",6.8,[0,64,80,130,234,266,300,314,330,368,386,408,424,504,524,540,556,600,618,642]],
+"Ask for five numbers. Success three times in a row, reply time on a phone line, cost of a finished call, results under attack, and results in each language you serve.": ["acc0642e.mp3",10.84,[0,46,62,104,186,238,260,290,298,314,386,428,450,460,476,504,570,594,606,622,666,744,792,816,892,912,950,966,986,1026,1050]],
+"Write the exit into the contract. Own your recordings, prompts and test calls. The best vendor today may not be the best next quarter.": ["47c464ac.mp3",8.04,[0,40,56,96,108,124,240,258,274,364,402,418,444,540,556,578,614,652,666,680,692,708,734,764]],
+"Ask who gave the voice, on what terms, and how a caller can object.": ["6a18a187.mp3",4.13,[0,46,66,82,98,170,188,214,274,294,306,322,354,376]]
+}};

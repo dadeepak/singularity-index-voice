@@ -1,4 +1,4 @@
-"""Write the story, the regions, the answers and every ranking as plain HTML.
+"""Write the story, the regions and every ranking as plain HTML.
 
 Search engines and AI crawlers mostly read pages without running scripts. The scripts then add charts, sound and tabs to
 this same text, so readers and crawlers see one version.

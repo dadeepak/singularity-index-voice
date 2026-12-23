@@ -91,4 +91,4 @@ The State of AI Report 2026 by Air Street Capital was checked. Its web summary h
 
 ## Voice
 
-Murf Falcon 2.1 (voice: Lydia, English (UK)) reads the text, and Murf Finch transcribes every clip. A clip is kept only if its transcript is at least 80% the same as the script, numbers aside. Spoken questions are transcribed by Finch and are not stored by this code.
+Murf Falcon 2.1 (voice: Lydia, English (UK)) reads the text, and Murf Finch transcribes every clip. A clip is kept only if its transcript is at least 80% the same as the script, numbers aside. The time of each word on the page comes from Finch. Where Finch writes a number in words, the written number takes the time of the first of them.

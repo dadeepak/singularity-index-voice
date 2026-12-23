@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Record the story with Murf Falcon and check each clip with Murf Finch. Needs MURF_API_KEY.
+"""Record the story with Murf Falcon. Murf Finch checks each clip and times its words. Needs MURF_API_KEY.
 
 Only passages that changed since the last run are recorded again.
 With --prune, nothing is recorded: clips that are no longer said are deleted.

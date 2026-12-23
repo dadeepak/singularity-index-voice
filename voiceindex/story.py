@@ -1,4 +1,4 @@
-"""The story at the top of the page: chapters, regional briefs, decisions and prepared answers.
+"""The story at the top of the page: chapters, regional briefs, decisions and common questions.
 
 Every number is read from the collected data at build time. A headline that makes a claim comes with a test. If fresh
 data no longer supports it, the plainer headline is used and the refresh prints a warning. Text under "What to do" is
@@ -167,7 +167,7 @@ class Story:
                         "rows": [[f"{r['name']}, {r['maker']}", r["hours"], f"{int(r['date'][8:])} {month_name(r['date'])}. {'Weights public.' if r.get('weights') else 'Reported in a paper.'}", r["url"]] for r in stated]}]}
 
     def care(self):
-        """Not part of the index: what leaders owe the people they call, and two figures for the question box."""
+        """Not part of the index: what leaders owe the people they call, and two figures for the questions."""
         s = lambda key: self.series[key]["points"]
         detect, cases, jobs = s("detect-per-make"), s("fake-voice-incidents"), s("callcentre-jobs")
         year, back = max(detect)[:4], f"{int(max(detect)[:4]) - 2}-12"
@@ -355,61 +355,51 @@ class Story:
     def _served(self, name):
         return next((g["per_10m"] for g in self.regions["served"] if g["name"] == name), 0)
 
-    # Prepared answers --------------------------------------------------------------------------
+    # Questions ---------------------------------------------------------------------------------
     def answers(self, chapters, briefs):
+        """Questions people ask, answered from the data. They are for llms.txt, which AI assistants read."""
         b, m = self.best, self.median
         by, care = {c["id"]: c for c in chapters}, self.care()
         say = lambda board, unit="": (lambda e: f"{e['name']}{' by ' + e['maker'] if e.get('maker') and e['maker'] not in e['name'] else ''}")(b(board))
         out = []
-
-        def add(key, question, words, text, chart=None, region=None):
-            out.append({"id": key, "q": question, "words": words, "text": text if isinstance(text, list) else [text], **({"chart": chart} if chart else {}), **({"region": region} if region else {})})
-        add("summary", "What is the short version?", "summary overview tldr main point headline gist takeaway conclusion",
-            [c["title"] if c["title"].endswith((".", "?")) else c["title"] + "." for c in chapters if c["id"] != "tokens"])
-        add("index", "What is the Voice Singularity Index?", "index singularity line score number mean meaning method made calculate merged unified 100 accelerating", by["index"]["text"])
+        def add(question, text):
+            out.append({"q": question, "text": text if isinstance(text, list) else [text]})
         grew, (last, now) = {s: self.growth("world", s) for s in VOICE}, self.regions["money"]["years"]
-        add("growth", "How fast is voice growing?", "growth demand adoption market downloads trend increase growing fast", [f"In {month_name(self.month)}, developers downloaded voice agent toolkits {times(grew['agents'])} as often as a year before.", f"Speech to text libraries were at {times(grew['stt'])} last year’s level, and text to speech at {times(grew['tts'])}."], "share-dl-agents")
-        add("funding", "How much money is going into voice?", "funding raised investment investors venture capital money round valuation deals crunchbase", f"Voice companies raised ${now['raised']} billion in {now['year']} by {now['until']}, against ${last['raised']} billion in all of {last['year']}, in {now['deals']} deals instead of {last['deals']}. That is Crunchbase’s count.")
-        add("mcp", "How widely are voice MCP servers used?", "mcp server servers tool tools assistant plug connector", f"Python packages with both MCP and a voice word in their name had {list(self.series['share-dl-mcp']['points'].values())[-1]:.2f} downloads for every 1,000 of a common building block in {month_name(max(self.series['share-dl-mcp']['points']))}. That is small, but there were none before November 2024.", "share-dl-mcp")
+        add("How fast is voice growing?", [f"In {month_name(self.month)}, developers downloaded voice agent toolkits {times(grew['agents'])} as often as a year before.", f"Speech to text libraries were at {times(grew['stt'])} last year’s level, and text to speech at {times(grew['tts'])}."])
+        add("How much money is going into voice?", f"Voice companies raised ${now['raised']} billion in {now['year']} by {now['until']}, against ${last['raised']} billion in all of {last['year']}, in {now['deals']} deals instead of {last['deals']}. That is Crunchbase’s count.")
+        add("How widely are voice MCP servers used?", f"Python packages with both MCP and a voice word in their name had {list(self.series['share-dl-mcp']['points'].values())[-1]:.2f} downloads for every 1,000 of a common building block in {month_name(max(self.series['share-dl-mcp']['points']))}. That is small, but there were none before November 2024.")
         run = self.series["compute-voice"]["points"]
-        add("hardware", "What hardware does voice AI run on?", "hardware gpu gpus chip chips compute computing nvidia infrastructure infra training power", [f"The largest known training run for a model that handles speech used {count(run[max(run)] / run[max(d for d in run if d < '2016')])} times the computing power of the record at the end of 2015, by Epoch AI’s count.", "Nobody publishes how many chips are set aside for voice, so the index uses training runs, the efficiency of AI chips and the software that runs speech on them."], "compute-voice")
-        add("tokens", "How much do people spend on speech tokens?", "token tokens openrouter media video image generation game spend usage", by["tokens"]["text"])
-        add("consent", "How do we use AI voices responsibly?", "ethics ethical moral responsible consent clone cloning disclose honest fair people trust duty", care["duties"])
-        add("fakes", "Are faked voices a growing problem?", "fake fakes faked deepfake deepfakes scam scams fraud impersonation incident incidents detect detection spot protection", care["fakes"], "detect-per-make")
-        add("jobs", "Is voice AI replacing call centre jobs?", "jobs job work employment replace replacing call centre center people staff", care["jobs"], "callcentre-jobs")
-        add("best-agent", "Which voice agent is best right now?", "best top leading voice agent agents leader model winner strongest", [f"It depends on the test. {say('tau-voice')} leads τ³-Voice in English with {b('tau-voice')['value']:.0f}%.",
-            f"{say('audio-agent-bench')} leads AudioAgentBench, {say('cekura-task-every')} leads Cekura’s repeat calls, and {say('vamos-billing')} leads Veris’s billing calls."], "tau-voice")
-        add("reliable", "Can I trust an agent without supervision?", "trust reliable reliability consistent supervision unattended unsupervised alone run let safe safely production ready autonomy human", [by["able"]["text"][1], "Put limits, confirmation steps and a route to a person around anything that moves money or changes a record."], "cekura-task-every")
-        add("safety", "How easily are agents tricked?", "attack tricked jailbreak security red team policy fraud injection hack risk", f"After five attempts to trick them, the safest agent on Cekura’s test still carried a risk score of {b('cekura-red')['value']:.0f}%, and the typical one {m('cekura-red'):.0f}%.", "cekura-red")
+        add("What hardware does voice AI run on?", [f"The largest known training run for a model that handles speech used {count(run[max(run)] / run[max(d for d in run if d < '2016')])} times the computing power of the record at the end of 2015, by Epoch AI’s count.", "Nobody publishes how many chips are set aside for voice, so the index uses training runs, the efficiency of AI chips and the software that runs speech on them."])
+        add("How do we use AI voices responsibly?", care["duties"])
+        add("Are faked voices a growing problem?", care["fakes"])
+        add("Is voice AI replacing call centre jobs?", care["jobs"])
+        add("Which voice agent is best right now?", [f"It depends on the test. {say('tau-voice')} leads τ³-Voice in English with {b('tau-voice')['value']:.0f}%.", f"{say('audio-agent-bench')} leads AudioAgentBench, {say('cekura-task-every')} leads Cekura’s repeat calls, and {say('vamos-billing')} leads Veris’s billing calls."])
+        add("Can I trust an agent without supervision?", [by["able"]["text"][1], "Put limits, confirmation steps and a route to a person around anything that moves money or changes a record."])
+        add("How easily are agents tricked?", f"After five attempts to trick them, the safest agent on Cekura’s test still carried a risk score of {b('cekura-red')['value']:.0f}%, and the typical one {m('cekura-red'):.0f}%.")
         noise = next(f for f in self.data["reports"]["facts"] if f.get("id") == "tv-noise")
-        add("noise", "What happens with background noise?", "noise noisy background television tv street accent", [f"In a test by {noise['source']}, a television behind the caller cut finished calls from {noise['figure']}.", "Test with noise and strong accents before customers do."])
-        add("reply", "How long do agents take to reply?", "latency delay reply respond response slow fast wait seconds pause agent", by["wait"]["text"], "tau-latency")
-        add("fast-tts", "Which text to speech is fastest?", "fastest quickest speed latency tts text to speech voice first audio", f"On Cekura, {say('cekura-tts-ttfa')} starts soonest, in {b('cekura-tts-ttfa')['value']:.0f} milliseconds. The typical service takes {m('cekura-tts-ttfa'):.0f}.", "cekura-tts-ttfa")
-        add("cheap-tts", "Which text to speech is cheapest?", "cheapest cheap price cost tts text to speech voice characters", f"The lowest list price on Cekura is ${b('cekura-tts-price')['value']:.0f} per million characters, from {self._tied('cekura-tts-price')}. The typical price is ${m('cekura-tts-price'):.0f}.", "cekura-tts-price")
-        add("natural-tts", "Which voice sounds most natural?", "natural naturalness human realistic quality sounding voice tts best text to speech preferred", [f"On Cekura’s predicted naturalness, {say('cekura-tts-mos')} is first, though most services score close together.", f"In blind votes on English voices, people prefer {say('cekura-tts-arena')}."], "cekura-tts-mos")
-        add("best-stt", "Which speech to text is most accurate?", "accurate accuracy best stt asr speech to text transcription error errors wer", f"For live audio on Cekura, {say('cekura-stt-wer')} makes the fewest mistakes, at {b('cekura-stt-wer')['value']:.1f}%. The typical service is at {m('cekura-stt-wer'):.1f}%.", "cekura-stt-wer")
-        add("cheap-stt", "Which speech to text is cheapest?", "cheapest cheap price cost stt speech to text transcription hour", f"The lowest list price on Cekura is ${b('cekura-stt-price')['value']:.2f} an hour, from {self._tied('cekura-stt-price')}. The typical price is ${m('cekura-stt-price'):.2f}.", "cekura-stt-price")
-        add("cost", "What does a minute of voice agent cost?", "cost minute price agent budget spend per minute expensive much", [f"Speech-to-speech models cost from ${self.boards['cekura-task-cost']['entries'][0]['value']:.3f} to ${self.boards['cekura-task-cost']['entries'][-1]['value']:.3f} a minute on Cekura’s test.", "Work out the cost of a finished call, not of a minute. An agent that fails half the time is not cheap."], "cekura-task-cost")
-        add("price-quality", "Does paying more get better quality?", "pay paying more expensive price quality worth premium correlation", by["price"]["text"][:1] + [by["price"]["title"] + "."], "cekura-tts-price")
-        add("build", "Should we use one speech model or separate parts?", "build architecture cascade cascaded chain pipeline speech to speech s2s sts single model realtime versus", ["Neither has won. One speech model tends to be faster. A chain of parts gives control over each step.", "Keep your rules, tools and test calls outside both, so that changing your mind is cheap."], "vamos-billing")
+        add("What happens with background noise?", [f"In a test by {noise['source']}, a television behind the caller cut finished calls from {noise['figure']}.", "Test with noise and strong accents before customers do."])
+        add("Which text to speech is fastest?", f"On Cekura, {say('cekura-tts-ttfa')} starts soonest, in {b('cekura-tts-ttfa')['value']:.0f} milliseconds. The typical service takes {m('cekura-tts-ttfa'):.0f}.")
+        add("Which text to speech is cheapest?", f"The lowest list price on Cekura is ${b('cekura-tts-price')['value']:.0f} per million characters, from {self._tied('cekura-tts-price')}. The typical price is ${m('cekura-tts-price'):.0f}.")
+        add("Which voice sounds most natural?", [f"On Cekura’s predicted naturalness, {say('cekura-tts-mos')} is first, though most services score close together.", f"In blind votes on English voices, people prefer {say('cekura-tts-arena')}."])
+        add("Which speech to text is most accurate?", f"For live audio on Cekura, {say('cekura-stt-wer')} makes the fewest mistakes, at {b('cekura-stt-wer')['value']:.1f}%. The typical service is at {m('cekura-stt-wer'):.1f}%.")
+        add("Which speech to text is cheapest?", f"The lowest list price on Cekura is ${b('cekura-stt-price')['value']:.2f} an hour, from {self._tied('cekura-stt-price')}. The typical price is ${m('cekura-stt-price'):.2f}.")
+        add("What does a minute of voice agent cost?", [f"Speech-to-speech models cost from ${self.boards['cekura-task-cost']['entries'][0]['value']:.3f} to ${self.boards['cekura-task-cost']['entries'][-1]['value']:.3f} a minute on Cekura’s test.", "Work out the cost of a finished call, not of a minute. An agent that fails half the time is not cheap."])
+        add("Should we use one speech model or separate parts?", ["Neither has won. One speech model tends to be faster. A chain of parts gives control over each step.", "Keep your rules, tools and test calls outside both, so that changing your mind is cheap."])
         plug = self.series["livekit-plugins"]["points"]
-        add("lock-in", "Should we commit to one vendor?", "vendor lock in commit contract switch switching provider multi", [f"τ³-Voice has had {word(len(self.series['tau-frontier']['points']))} leaders since {month_name(min(self.series['tau-frontier']['points']))}, so keep a second provider wired in.", f"LiveKit, an open toolkit for agents, connected to {plug[max(plug)]} providers in {month_name(max(plug))}."], "tau-frontier")
-        add("languages", "Which languages are poorly served?", "language languages underserved multilingual gap hindi bangla urdu arabic swahili indian african", [by["where"]["text"][2], "The least served large languages are in South and Southeast Asia and in Africa."])
-        add("india", "How good is speech to text in Indian languages?", "india indian hindi bhojpuri tamil telugu bengali marathi accuracy speech to text", self.decisions()[1]["do"][1][1], "voi-stt-hindi")
-        add("rules", "What rules apply to AI voices?", "rules regulation law legal compliance disclosure eu act china india korea fcc watermark label consent", [f"{r['place']}: {r['status'][0].lower() + r['status'][1:]}. {r['text']}" for r in self.regions["rules"]])
+        add("Should we commit to one vendor?", [f"τ³-Voice has had {word(len(self.series['tau-frontier']['points']))} leaders since {month_name(min(self.series['tau-frontier']['points']))}, so keep a second provider wired in.", f"LiveKit, an open toolkit for agents, connected to {plug[max(plug)]} providers in {month_name(max(plug))}."])
+        add("Which languages are poorly served?", [by["where"]["text"][2], "The least served large languages are in South and Southeast Asia and in Africa."])
+        add("How good is speech to text in Indian languages?", self.decisions()[1]["do"][1][1])
+        add("What rules apply to AI voices?", [f"{r['place']}: {r['status'][0].lower() + r['status'][1:]}. {r['text']}" for r in self.regions["rules"]])
         for d in self.decisions():
-            add(f"do-{d['id']}", f"What should {'a buyer' if d['id'] == 'buyers' else 'a ' + d.get('one', d['name'].lower()) + ' company'} do next?", f"do should next strategy recommend advice focus product decision roadmap {d['name'].lower()} {d['id']} " + ("buyer enterprise leader buying" if d["id"] == "buyers" else "founder company startup"),
-                [f"{title}. {why}" for title, why, _ in d["do"]] + [d["watch"]])
-        places = {"world": "worldwide global world", "amer": "america american usa canada brazil mexico latin north south", "emea": "europe european uk germany france spain africa eu", "apac": "asia asian apj pacific china japan korea singapore vietnam indonesia southeast",
-                  "anz": "australia australian zealand", "mena": "middle east gulf uae saudi arab egypt israel dubai", "amet": "africa african turkey turkish nigeria kenya", "apma": "apma", "row": "rest row emerging"}
+            add(f"What should {'a buyer' if d['id'] == 'buyers' else 'a ' + d.get('one', d['name'].lower()) + ' company'} do next?", [f"{title}. {why}" for title, why, _ in d["do"]] + [d["watch"]])
         for region in self.regions["regions"]:
-            add(f"region-{region['id']}", f"What is happening in {region['said']}?", f"region market happening {region['name']} {region['said']} {places[region['id']]}", briefs[region["id"]]["text"] + briefs[region["id"]]["so"][:1], region=region["id"])
+            add(f"What is happening in {region['said']}?", briefs[region["id"]]["text"] + briefs[region["id"]]["so"][:1])
         listed = [b for b in self.boards.values() if not b.get("group")]
         mine = [next(e for e in x["entries"] if e.get("murf")) | {"of": len(x["entries"])} for x in listed if any(e.get("murf") for e in x["entries"])]
         told = [f for f in self.data["reports"]["facts"] if f.get("company")]
-        add("wrapped", "What did voice AI companies report for 2026?", "wrapped recap year review company companies reported self-reported calls customers usage scale retell vapi bolna sarvam consio", [f"{f['figure']} {f['text']}" for f in told if "Retell" in f["text"] or "Bolna" in f["text"]] + ["These are the companies’ own claims. We have not checked them."])
-        add("murf", "How does Murf do?", "murf falcon finch powered sponsor", [f"Murf, which powers this site, is listed in {len(mine)} of the {len(listed)} benchmarks here. It is first or joint first in {sum(e['rank'] == 1 for e in mine)} and in the bottom half of {sum(e['rank'] > e['of'] / 2 for e in mine)}.", "The full list, good and bad, is at the end of the page."])
-        add("sources", "Where do these numbers come from?", "source sources data method trust methodology where numbers updated often fresh", [f"From {len({b['platform'] for b in self.boards.values()})} benchmark publishers and from public download, code and research records. Every chart links to its source.", "Automatic sources are read again every week. Figures copied by hand carry their own date."])
+        add("What did voice AI companies report for 2026?", [f"{f['figure']} {f['text']}" for f in told if "Retell" in f["text"] or "Bolna" in f["text"]] + ["These are the companies’ own claims. We have not checked them."])
+        add("How does Murf do?", [f"Murf, which powers this site, is listed in {len(mine)} of the {len(listed)} benchmarks here. It is first or joint first in {sum(e['rank'] == 1 for e in mine)} and in the bottom half of {sum(e['rank'] > e['of'] / 2 for e in mine)}.", "The full list, good and bad, is at the end of the page."])
+        add("Where do these numbers come from?", [f"From {len({b['platform'] for b in self.boards.values()})} benchmark publishers and from public download, code and research records. Every chart links to its source.", "Automatic sources are read again every week. Figures copied by hand carry their own date."])
         return out
 
     def _tied(self, board):

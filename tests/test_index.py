@@ -185,7 +185,7 @@ class Stories(unittest.TestCase):
         for chapter in self.data["story"]["chapters"]:
             named = [c["id"] for c in chapter["charts"] if "id" in c] + [r["id"] for c in chapter["charts"] for r in c.get("rows", []) if "id" in r] + [u[1:] for _, u in chapter["sources"] if u.startswith("#")]
             self.assertLessEqual(set(named), known, chapter["id"])
-        self.assertLessEqual({a["chart"] for a in self.data["story"]["answers"] if "chart" in a} | {d[2] for r in self.data["story"]["decisions"] for d in r["do"] if d[2]}, known)
+        self.assertLessEqual({d[2] for r in self.data["story"]["decisions"] for d in r["do"] if d[2]}, known)
 
     def test_murf_is_only_named_where_it_is_declared(self):
         """Murf powers the site, so the story may not single it out. It may only appear as any other maker does, tied for a lead."""
@@ -212,7 +212,7 @@ class Pages(unittest.TestCase):
 
     def test_the_page_holds_the_story_without_scripts(self):
         text = unescape((self.site / "index.html").read_text(encoding="utf-8"))
-        for passage in voice.passages({**self.data["story"], "answers": []}):
+        for passage in voice.passages(self.data["story"]):
             for sentence in re.split(r"(?<=\.) ", passage):
                 self.assertIn(sentence.rstrip("."), text)
 
@@ -238,7 +238,7 @@ class Pages(unittest.TestCase):
 class Voice(unittest.TestCase):
     def test_clips_match_their_files_and_nothing_old_is_left(self):
         saved, wanted = voice.clips()["clips"], set(voice.passages(build.load()["story"]))
-        self.assertEqual({p.name for p in voice.AUDIO.glob("*.mp3")}, {name for name, _ in saved.values()})
+        self.assertEqual({p.name for p in voice.AUDIO.glob("*.mp3")}, {clip[0] for clip in saved.values()})
         self.assertLessEqual(saved.keys(), wanted, "run narrate.py: some clips are no longer said")
 
     def test_a_wrong_reading_is_noticed(self):
@@ -246,6 +246,18 @@ class Voice(unittest.TestCase):
         self.assertGreater(voice.closeness(script, "the typical service settles its transcript in one hundred twenty three milliseconds"), .7)
         self.assertLess(voice.closeness(script, "a television behind the caller"), .4)
         self.assertEqual(voice.spoken("On τ³-Voice"), "On Tau Voice.")
+
+    def test_every_word_has_its_time(self):
+        said = [("from", 0, .3), ("fifty", .3, .6), ("seven", .6, .9), ("to", .9, 1), ("one", 1, 1.2), ("hundred", 1.2, 1.6), ("points.", 1.6, 2)]
+        self.assertEqual(voice.timing("From 57 to 100 points.", said), [0, 30, 90, 100, 160])
+        self.assertEqual(voice.timing("From 57 to 100 points, unheard.", said), [0, 30, 90, 100, 160, 160])
+        saved = voice.clips()
+        for text, (_, end, starts) in saved["clips"].items():
+            self.assertEqual(len(starts), len(text.split()), text)
+            self.assertEqual(starts, sorted(starts), text)
+            self.assertLessEqual(starts[-1], 100 * end, text)
+        if saved["heard"]:
+            self.assertIn(saved["heard"]["of"], saved["clips"])
 
     def test_no_key_no_call(self):
         saved = voice.os.environ.pop("MURF_API_KEY", None)

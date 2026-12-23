@@ -9,8 +9,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Voice Singularity Index"><meta property="og:title" content="Voice Singularity Index: is voice AI accelerating?"><meta property="og:description" content="One line for all of voice AI. It merges public data on research, chips, training, TTS and STT APIs, voice agents, price and accuracy, with benchmarks, regions and advice for leaders."><meta property="og:url" content="https://dadeepak.github.io/singularity-index-voice/"><meta property="og:image" content="https://dadeepak.github.io/singularity-index-voice/card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Voice Singularity Index: one line for all of voice AI">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://dadeepak.github.io/singularity-index-voice/#site","name":"Voice Singularity Index","url":"https://dadeepak.github.io/singularity-index-voice/","description":"One line for all of voice AI. It merges public data on research, chips, training, TTS and STT APIs, voice agents, price and accuracy, with benchmarks, regions and advice for leaders.","inLanguage":"en"},{"@type":"Dataset","@id":"https://dadeepak.github.io/singularity-index-voice/#data","name":"Voice Singularity Index","description":"One line for all of voice AI. It merges public data on research, chips, training, TTS and STT APIs, voice agents, price and accuracy, with benchmarks, regions and advice for leaders. 62 rankings and 110 trends, each linked to its publisher.","url":"https://dadeepak.github.io/singularity-index-voice/","dateModified":"2026-12-23","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"Voice Singularity Index","url":"https://dadeepak.github.io/singularity-index-voice/"},"spatialCoverage":"Worldwide","keywords":["text to speech benchmark","TTS latency","TTS pricing","speech to text benchmark","word error rate","speech to speech","voice agents","voice AI"],"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://dadeepak.github.io/singularity-index-voice/digest.json"},{"@type":"DataDownload","encodingFormat":"text/html","contentUrl":"https://dadeepak.github.io/singularity-index-voice/rankings.html"}]}]}</script><!--/head-->
-  <meta name="claude:search" content="One line for all of voice AI, merging public measures of research, chips, training, speech APIs, voice agents, price and accuracy. Below it: how benchmarks from many publishers compare, nine world regions, and advice by business. A briefing can be read aloud and asked questions. Coral opening band, white sheets, a source on every number.">
-  <meta name="voice-server" content="">
+  <meta name="claude:search" content="One line for all of voice AI, merging public measures of research, chips, training, speech APIs, voice agents, price and accuracy. Below it: how benchmarks from many publishers compare, nine world regions, and advice by business. A briefing is read aloud, and each word lights up as it is said. Coral opening band, white sheets, a source on every number.">
   <meta name="theme-color" content="#ff7452">
   <link rel="alternate" type="text/markdown" title="Monthly digest" href="digest.md">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -27,7 +26,7 @@
       <!--finding--><p id="finding">The index went from 57 to 100 in two years. That is more than a third of all the change on record. One line merges 27 public measures in eleven factors, from research, chips and training data to speech APIs, agents, price and accuracy.</p><!--/finding-->
       <div class="start">
         <button class="launch"><i aria-hidden="true"></i><span>Open the briefing</span></button>
-        <form class="ask" role="search"><input name="question" aria-label="Ask the report a question" placeholder="Ask: which voice is cheapest?" autocomplete="off" maxlength="200"><button type="button" class="mic" aria-label="Ask by voice" aria-pressed="false" hidden></button><button class="send">Ask</button></form>
+        <p class="by-voice" hidden>Murf Falcon, an AI voice, reads it. Murf Finch lights up each word.</p>
       </div>
     </div>
     <div class="hero">
@@ -105,7 +104,9 @@
       <button id="more" class="wide" hidden>Show all charts</button></details>
     </section>
     <section class="band" id="murf">
-      <div class="split"><div class="tell"><h2>Powered by Murf</h2><p id="murf-intro"></p><p class="by-voice" hidden>Murf Falcon reads this report aloud, and Murf Finch checks every recording against its script.</p></div>
+      <div class="split"><div class="tell"><h2>Powered by Murf</h2><p id="murf-intro"></p>
+        <div class="by-voice" hidden><h3>Falcon speaks, Finch listens</h3><p>Murf Falcon, a text to speech model, reads this report aloud. Murf Finch, a speech to text model, then listens to every recording, checks it against the script and times each word. That is how the words light up as you listen.</p><h4 id="heard-title">What Finch heard, and when</h4><p id="heard"></p></div>
+      </div>
       <div><div id="strips"></div>
       <details id="absent"><summary></summary><ul></ul></details></div></div>
     </section>
@@ -123,7 +124,6 @@
     <div id="player-stage"><div id="player-words" aria-live="polite"></div><div id="player-side"></div></div>
     <div class="player-foot">
       <div class="keys"><button id="player-prev" aria-label="Previous chapter"></button><button id="player-play" class="play big" aria-label="Play" aria-pressed="false"></button><button id="player-next" aria-label="Next chapter"></button><button id="player-rate" aria-label="Reading speed">1×</button></div>
-      <form class="ask"><input id="player-question" name="question" aria-label="Ask the report a question" placeholder="Ask about a market, a price or a company" autocomplete="off" maxlength="200"><button type="button" class="mic" aria-label="Ask by voice" aria-pressed="false" hidden></button><button class="send">Ask</button></form>
       <p id="player-note" role="status"></p>
     </div>
   </dialog>

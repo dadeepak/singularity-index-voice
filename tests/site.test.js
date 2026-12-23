@@ -61,24 +61,26 @@ async function check(browser, width, scheme) {
   await tab.waitForFunction(() => !document.getElementById("chart").open && !location.hash);
   await tab.fill("#search", "zzzz");
   assert.match(await tab.textContent("#count"), /No charts match/);
-  // The briefing: every page of it, then a question.
+  // The briefing: every page of it.
   await tab.click(".launch >> nth=0");
   assert.ok(await tab.evaluate(() => document.getElementById("player").open));
   while (await tab.isEnabled("#player-next")) await tab.click("#player-next");
   await tab.keyboard.press("Escape");
-  await tab.fill(".start input", "which text to speech is cheapest?"); await tab.keyboard.press("Enter");
-  await tab.waitForFunction(() => /lowest list price/.test(document.getElementById("player-words").textContent));
   assert.deepEqual(errors, []);
   await tab.close();
 }
 
-async function answers(browser) {
+// Each word lights up when Finch heard it, in the briefing and on the page, and the light goes out at the end.
+async function words(browser) {
   const tab = await browser.newPage(); await tab.goto(file("index.html"));
-  const asked = { "who is the fastest tts": "fast-tts", "what is happening in europe": "region-emea", "middle east": "region-mena", "what about japan": "region-apac", "is it safe to let an agent run alone": "reliable", "what should a voice agent startup do": "do-agents", "background noise": "noise", "are deepfakes growing": "fakes", "jobs in call centres": "jobs", "2026 wrapped": "wrapped", "eu ai act": "rules", "who made this, murf?": "murf" };
-  const got = await tab.evaluate(qs => qs.map(q => Briefing.answer(q).id || "none"), Object.keys(asked));
-  assert.deepEqual(got, Object.values(asked));
-  assert.ok(await tab.evaluate(() => Briefing.answer("weather in paris").none), "says so when it does not know");
-  assert.match(await tab.evaluate(() => Briefing.answer("How does Deepgram do?").text.join(" ")), /Deepgram is listed in/);
+  if (!await tab.evaluate(() => document.querySelector(".launch").classList.contains("sound"))) { console.log("Some passages have no recording, so word times were not checked."); return tab.close(); }
+  const lit = () => tab.evaluate(() => [...CSS.highlights.get("said")].map(r => r.toString()).join());
+  const until = word => tab.waitForFunction(w => [...CSS.highlights.get("said")].join() === w, word);
+  const [title, first] = await tab.evaluate(() => [VOICE_DATA.story.chapters[0].title, VOICE_CLIPS.heard.of].map(t => t.split(" ").slice(0, 2)));
+  await tab.click(".launch >> nth=0"); await until(title[0]); await until(title[1]); await until(first[1]);
+  await tab.keyboard.press("Escape"); await until("");
+  await tab.click("#heard-title .play"); await until(first[1].toLowerCase());
+  await tab.click("#heard-title .play"); assert.equal(await lit(), "");
   await tab.close();
 }
 
@@ -95,7 +97,7 @@ async function plain(browser) {
 
 (async () => {
   const browser = await chromium.launch();
-  await Promise.all([check(browser, 1280, "light"), check(browser, 720, "dark"), check(browser, 360, "light"), answers(browser), plain(browser)]);
+  await Promise.all([check(browser, 1280, "light"), check(browser, 720, "dark"), check(browser, 360, "light"), words(browser), plain(browser)]);
   await browser.close();
   console.log("Page checks passed.");
 })().catch(e => { console.error(e); process.exit(1); });

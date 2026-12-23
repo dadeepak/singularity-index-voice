@@ -1,6 +1,6 @@
 # Voice Singularity Index
 
-Is voice AI accelerating? This site merges 27 public measures into one line, for founders and leaders in text to speech, speech to text, speech to speech and voice agents. Below the line it compares benchmarks from many publishers, covers nine regions and suggests what to do next. Every number links to its publisher. A narrator can read it aloud, and you can ask it questions.
+Is voice AI accelerating? This site merges 27 public measures into one line, for founders and leaders in text to speech, speech to text, speech to speech and voice agents. Below the line it compares benchmarks from many publishers, covers nine regions and suggests what to do next. Every number links to its publisher. A narrator can read it aloud, and each word lights up as it is said.
 
 `site/about.html` explains why the index exists, how the line is made, what it cannot show and who pays for it.
 
@@ -22,21 +22,15 @@ python3 refresh.py coval cekura_tts
 
 If a source fails, its last good values stay on the site and the chart says "saved data". A refresh is refused for a chart if readings disappear, months are missing, a percentage passes 100, or every value jumps fivefold.
 
-## Listen and ask
+## Listen
 
-[Murf Falcon](https://murf.ai) reads the page aloud, and Murf Finch checks each recording against its script. To record what changed since the last refresh:
+[Murf Falcon](https://murf.ai) reads the page aloud. Murf Finch then listens to each recording, checks it against its script and gives the time of every word, which is how the words light up. To record what changed since the last refresh:
 
 ```bash
 MURF_API_KEY=your-key python3 narrate.py
 ```
 
-Typed questions work anywhere, because the answers are built from the data on the page. Spoken questions need a small server that keeps the key off the page:
-
-```bash
-MURF_API_KEY=your-key python3 serve.py
-```
-
-It listens on your own computer only. To offer spoken questions on a public site, host the same three `/api/` routes and put the address in `<meta name="voice-server">` in `site/index.html`. Add a limit on requests first, because every question uses your Murf credit.
+The sound and the word times are saved in `site/audio` and `site/voice.js`. Visitors play those files, so listening uses no Murf credit.
 
 ## Files
 

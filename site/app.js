@@ -138,6 +138,11 @@
   const place = (b, m) => `${b.entries.filter(e => e.rank === m.rank).length > 1 ? "Joint " : ""}${m.rank} of ${b.entries.length}`;
   const first = murfBoards.filter(b => rankOf(b).rank === 1).length, low = murfBoards.filter(b => rankOf(b).rank > b.entries.length / 2).length;
   $("murf-intro").textContent = `Murf sells text to speech and speech to text, so it competes here too. It is listed in ${murfBoards.length} of the ${lead.length} benchmarks, from ${listed.size} of ${platforms.size} platforms. It is first or joint first in ${first} and in the bottom half of ${low}. Each dot is one model. Better is to the right.`;
+  const heard = window.VOICE_CLIPS?.heard;
+  if (heard) {
+    $("heard").append(...heard.words.flatMap(([w, s]) => [html("span", {}, w, html("small", {}, (s / 100).toFixed(1))), " "]));
+    $("heard-title").prepend(Briefing.playButton("what Finch heard", () => [heard.of], () => [$("heard")], [heard.words.map(([w]) => w).join(" "), heard.words.map(([, s]) => s)]));
+  } else { $("heard").hidden = $("heard-title").hidden = true; }
   if (murfBoards.length) $("strips").append(html("div", { class: "axis-note" }, html("span", {}, "Benchmark"), html("span", {}, html("span", {}, "Worse"), html("span", {}, "Better")), html("span", {}, "Murf’s place")));
   for (const b of [...murfBoards].sort((p, q) => rankOf(p).rank / p.entries.length - rankOf(q).rank / q.entries.length)) {
     const m = rankOf(b), plot = html("span", { class: "plot" }), kin = boards.filter(o => o.group === b.id && rankOf(o)), top = kin.filter(o => rankOf(o).rank === 1).length;
