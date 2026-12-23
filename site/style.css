@@ -41,8 +41,8 @@ figcaption span, .figcaption span { display: block; font-size: 14px; }
 #line { min-height: 300px; margin-top: 6px; }
 #index { position: relative; } #ranges { float: right; display: flex; gap: 2px; margin-left: 24px; } #ranges button { min-height: 44px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: inherit; font-size: 15px; cursor: pointer; } #ranges button:hover { border-color: color-mix(in srgb, currentColor 40%, transparent); } #ranges button[aria-pressed=true] { border-color: currentColor; font-weight: 650; }
 .patch { width: 20px; height: 12px !important; border: 0 !important; background: currentColor; opacity: .22; }
-#factors { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; margin-top: 16px; background: color-mix(in srgb, var(--on-field) 25%, transparent); border-block: 1px solid color-mix(in srgb, var(--on-field) 25%, transparent); }
-#factors button { display: block; text-align: left; padding: 10px 12px 8px; border: 0; background: var(--field); color: inherit; cursor: pointer; }
+#factors { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; margin-top: 16px; padding-block: 1px; overflow: hidden; }
+#factors button { box-shadow: 0 0 0 1px color-mix(in srgb, var(--on-field) 25%, var(--field)); display: block; text-align: left; padding: 10px 12px 8px; border: 0; background: var(--field); color: inherit; cursor: pointer; }
 #factors button:hover { background: color-mix(in srgb, var(--field) 88%, var(--on-field)); } #factors button[aria-pressed=true] { background: var(--on-field); color: var(--field); } #factors button[aria-pressed=true] small { color: inherit; }
 #factors b { display: block; font-size: 15px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #factors small { font-size: 13px; } #factors .plot { display: block; margin: 6px 0 2px; min-height: 38px; }
 #factor-note { font-size: 14px; margin-top: 10px; min-height: 42px; }
