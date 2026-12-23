@@ -59,19 +59,6 @@ class Series:
         return {f"{r['year']}-{int(r['quarter']) * 3:02}": int(r[file])
                 for r in self._innovation(file) if r["iso2_code"] == economy}
 
-    def yc(self, ref, old, item):
-        """Percent of each Y Combinator batch whose public profile mentions voice or speech."""
-        months, size, voice = {"Winter": 3, "Spring": 6, "Summer": 9, "Fall": 12}, Counter(), Counter()
-        for company in self.feeds.json("https://raw.githubusercontent.com/yc-oss/api/main/companies/all.json"):
-            season, _, year = company["batch"].partition(" ")
-            if season not in months or int(year) < 2020:
-                continue
-            period = f"{year}-{months[season]:02}"
-            profile = " ".join([company["one_liner"] or "", company["long_description"] or "", *company["tags"]])
-            size[period] += 1
-            voice[period] += bool(re.search(r"\b(voice|speech)\b", profile, re.I))
-        return {p: 100 * voice[p] / size[p] for p in size if size[p] >= 80 and p <= str(self.today)[:7]}
-
     # Voice agent frameworks --------------------------------------------------
     def livekit(self, ref, old, item):
         """Packages in LiveKit's plugin folder that ship a module of the given kind."""
@@ -301,22 +288,6 @@ class Series:
         everything = read(f"{base}aggregate/en.wikipedia/all-access/user/monthly/2015070100/{end}")
         pages = [read(f"{base}per-article/en.wikipedia/all-access/user/{quote(p, safe='')}/monthly/2015070100/{end}") for p in ref.split()]
         return {m: 1e6 * sum(p.get(m, 0) for p in pages) / everything[m] for m in everything if m <= last_closed_month(self.today)}
-
-    def yc_year(self, ref, old, item):
-        """Percent of the companies in the last twelve months of Y Combinator batches whose profile mentions voice or speech."""
-        ends, size, voice = {"Winter": 3, "Spring": 6, "Summer": 9, "Fall": 12}, Counter(), Counter()
-        for company in self.feeds.json("https://raw.githubusercontent.com/yc-oss/api/main/companies/all.json"):
-            season, _, year = company["batch"].partition(" ")
-            if season in ends:
-                month = int(year) * 12 + ends[season] - 1
-                size[month] += 1
-                voice[month] += bool(re.search(r"\b(voice|speech)\b", " ".join([company["one_liner"] or "", company["long_description"] or "", *company["tags"]]), re.I))
-        points = {}
-        for end in size:
-            window, period = range(end - 11, end + 1), f"{end // 12}-{end % 12 + 1:02}"
-            if "2010" <= period <= str(self.today)[:7]:
-                points[period] = 100 * sum(voice[m] for m in window) / sum(size[m] for m in window)
-        return points
 
     def toolkit_people(self, ref, old, item):
         logs = [self._closed(self._log(name)[1]) for name in ref.split()]

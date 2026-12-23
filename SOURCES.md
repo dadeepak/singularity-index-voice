@@ -34,6 +34,7 @@ These change only when someone reads the page again and updates `entries` and `a
 - **OpenRouter rankings.** Its terms do not allow the site to be scraped or copied. Its annual report is public and has a machine-readable copy, so a few of its figures are quoted with a link instead.
 - **MIVAS (Bluejay Labs).** Its terms do not allow automated reading or republishing.
 - **TTS Arena V2.** Its terms do not allow automated access, and protect its rankings.
+- **Y Combinator directory.** Its terms do not allow copying or data mining. Two measures that counted voice start-ups were taken out for that reason.
 - **Murf's own Falcon benchmark.** Run by Murf, with figures only in images.
 - **Full-Duplex-Bench.** Test code and papers, but no maintained ranking.
 
@@ -47,7 +48,6 @@ These change only when someone reads the page again and updates `entries` and `a
 | [Hugging Face Hub](https://huggingface.co/models) | New public models and datasets, by task | Deleted items disappear from past months. |
 | [OpenAlex](https://openalex.org/) | Papers whose title matches | The current year is still being indexed. |
 | [Wikimedia pageviews](https://pageviews.wmcloud.org/), [Hacker News](https://hn.algolia.com/) | Attention | Small counts swing widely. |
-| [Y Combinator directory](https://github.com/yc-oss/api) | Share of each batch whose profile says "voice" or "speech" | A keyword count. It is lower than the 22% Andreessen Horowitz [quoted from Cartesia](https://a16z.com/ai-voice-agents-2025-update/) for one recent batch, which used another method. |
 
 ### Only in the index and the safety section
 

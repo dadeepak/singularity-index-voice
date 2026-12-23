@@ -973,18 +973,6 @@
   "note": "Best average pass rate so far across airline, retail and telecom customer-service tasks, single attempt. Only runs against the same simulated caller (v1.0) count. Submitters run their own models and Sierra lists them."
  },
  {
-  "id": "yc-voice",
-  "title": "Y Combinator companies working on voice",
-  "section": "Adoption",
-  "source": "yc",
-  "ref": "voice",
-  "unit": "% of batch",
-  "step": 0,
-  "scope": "Each batch since 2020",
-  "note": "Our count: companies whose public Y Combinator profile contains the word “voice” or “speech”, as a share of the batch. Batches under 80 companies are left out. Profiles change as companies pivot, so past batches can move. Batches are placed at the end of their season.",
-  "murf": false
- },
- {
   "id": "share-papers-tts",
   "title": "Text to speech in research",
   "section": "Research & attention",
@@ -1173,17 +1161,6 @@
   "scope": "Worldwide",
   "note": "Downloads of the JavaScript packages for agents of LiveKit, Vapi, Retell, ElevenLabs and Pipecat for every 1,000 downloads of React, a package that much of the web uses. This takes out the general growth of downloads. Servers and automatic builds count too.",
   "start": "2023-07"
- },
- {
-  "id": "yc-year",
-  "title": "Voice start-ups at Y Combinator",
-  "section": "Developers",
-  "source": "yc_year",
-  "ref": "voice",
-  "unit": "% of companies",
-  "step": 0,
-  "scope": "Worldwide",
-  "note": "Share of the companies in the last twelve months of batches whose public profile mentions voice or speech. Profiles are read as they are today."
  },
  {
   "id": "toolkit-people",

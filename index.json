@@ -121,6 +121,9 @@
     },
     {
      "id": "share-dl-mcp"
+    },
+    {
+     "id": "toolkit-people"
     }
    ]
   },
@@ -152,19 +155,6 @@
     },
     {
      "id": "hf-models-text-to-audio"
-    }
-   ]
-  },
-  {
-   "id": "builders",
-   "name": "Builders",
-   "asks": "Are people betting their time on it?",
-   "measures": [
-    {
-     "id": "yc-year"
-    },
-    {
-     "id": "toolkit-people"
     }
    ]
   },

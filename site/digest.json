@@ -7,17 +7,17 @@
    "title": "Voice AI is accelerating",
    "facts": [
     "The index went from 59 to 100 in two years. That is more than a third of all the change on record.",
-    "One line merges 28 public measures in twelve factors, from research, chips and training data to speech APIs, agents, price and accuracy.",
+    "One line merges 27 public measures in eleven factors, from research, chips and training data to speech APIs, agents, price and accuracy.",
     "100 is the highest month so far, not a finish line.",
-    "Count only the nine measures with the longest history, and the last two years hold 22% of the change."
+    "Count only the eight measures with the longest history, and the last two years hold 22% of the change."
    ],
    "advice": []
   },
   {
    "id": "moved",
-   "title": "Voice agents, price and text to speech moved it most",
+   "title": "Price, voice agents and text to speech moved it most",
    "facts": [
-    "In the last two years, voice agents added 6 points to the line. Training added least.",
+    "In the last two years, price added 6 points to the line. Training added least.",
     "The most speech used to train one model went from 4.5 million hours in 2021 to 13 million in 2025.",
     "The best open model now gets 5% of words wrong on a standard test. In 2023 it was 8%."
    ],

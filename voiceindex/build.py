@@ -162,7 +162,6 @@ def origin(item):
         "asr_frontier": ("Open ASR Leaderboard", "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard"),
         "stt_price": ("LiteLLM price table", "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json"),
         "languages": ("Mozilla Common Voice", "https://github.com/common-voice/cv-dataset"),
-        "yc_year": ("Y Combinator directory", "https://www.ycombinator.com/companies?query=voice"),
         "toolkit_people": ("LiveKit Agents and Pipecat repositories", "https://github.com/livekit/agents/commits"),
         "hackernews_share": ("Hacker News", "https://hn.algolia.com/?" + urlencode({"query": "voice agent", "type": "story"})),
         "wikipedia_share": ("Wikimedia pageviews", "https://pageviews.wmcloud.org/?project=en.wikipedia.org&pages=" + ref.replace(" ", "|")),
@@ -173,7 +172,6 @@ def origin(item):
         "wikipedia": ("Wikimedia pageviews", f"https://pageviews.wmcloud.org/?project=en.wikipedia.org&pages={ref}"),
         "hackernews": ("Hacker News", "https://hn.algolia.com/?" + urlencode({"query": ref, "type": "story"})),
         "tau": ("τ-bench", "https://taubench.com/"),
-        "yc": ("Y Combinator directory", "https://www.ycombinator.com/companies?query=voice"),
     }[source]
 
 

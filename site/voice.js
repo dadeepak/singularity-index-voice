@@ -5,29 +5,29 @@ window.VOICE_CLIPS = {
 "654c945b.mp3",
 6.35
 ],
-"One line merges 28 public measures in twelve factors, from research, chips and training data to speech APIs, agents, price and accuracy.": [
-"2da1d685.mp3",
-8.8
+"One line merges 27 public measures in eleven factors, from research, chips and training data to speech APIs, agents, price and accuracy.": [
+"bc314491.mp3",
+9.23
 ],
 "100 is the highest month so far, not a finish line.": [
 "146fb184.mp3",
 3.25
 ],
-"Count only the nine measures with the longest history, and the last two years hold 22% of the change.": [
-"24614f20.mp3",
-6.2
+"Count only the eight measures with the longest history, and the last two years hold 22% of the change.": [
+"942866bf.mp3",
+5.79
 ],
 "Voice AI is accelerating": [
 "9a0cbf18.mp3",
 1.81
 ],
-"Voice agents, price and text to speech moved it most": [
-"3b8ffd51.mp3",
-3.65
+"Price, voice agents and text to speech moved it most": [
+"eaf20b4d.mp3",
+3.42
 ],
-"In the last two years, voice agents added 6 points to the line. Training added least.": [
-"cc8288c2.mp3",
-5.62
+"In the last two years, price added 6 points to the line. Training added least.": [
+"7ecdf9fb.mp3",
+5.23
 ],
 "The most speech used to train one model went from 4.5 million hours in 2021 to 13 million in 2025.": [
 "6de7ceb5.mp3",
@@ -421,9 +421,9 @@ window.VOICE_CLIPS = {
 "9a0cbf18.mp3",
 1.78
 ],
-"Voice agents, price and text to speech moved it most.": [
-"3b8ffd51.mp3",
-3.44
+"Price, voice agents and text to speech moved it most.": [
+"eaf20b4d.mp3",
+3.5
 ],
 "Protection is growing, but it still trails.": [
 "44b19fa6.mp3",
