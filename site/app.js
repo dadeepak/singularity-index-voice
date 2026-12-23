@@ -1,5 +1,5 @@
 (() => {
-  const { line, strip, rows, bars, multi, index, spark, show, html, when, number, amount, at, hush } = Charts;
+  const { line, strip, rows, bars, multi, index, spark, swatch, SLOTS, show, html, when, number, amount, at, hush } = Charts;
   const data = window.VOICE_DATA, story = data.story, $ = id => document.getElementById(id), all = (q, from = document) => [...from.querySelectorAll(q)];
   const SECTIONS = ["Text to speech", "Speech to text", "Speech to speech", "Voice agents", "Adoption", "Developers", "Research & attention"];
   const day = d => when(d, 1);
@@ -32,16 +32,24 @@
   function speak(title, label, elements, lines = elements.map(e => e.textContent)) { title.prepend(Briefing.playButton(label, () => lines, () => elements)); }
 
   // ---- first screen: one line, and the factors inside it
-  let picked = null, years = 5;
-  const note = $("factor-note"), hint = note.textContent, paint = () => index($("line"), data.index, { pick: picked, years }), small = [];
+  let years = 5;
+  const picks = SLOTS.map(() => null), note = $("factor-note"), hint = note.textContent, paint = () => index($("line"), data.index, { picks, years }), small = [], tiles = [];
+  function pick(id) {
+    const slot = picks.indexOf(id), free = picks.indexOf(null), full = slot < 0 && free < 0;
+    if (slot >= 0) picks[slot] = null; else if (!full) picks[free] = id;
+    tiles.forEach(({ f, button, mark }) => { const at = picks.indexOf(f.id); button.setAttribute("aria-pressed", String(at >= 0)); mark.replaceChildren(...(at >= 0 ? [swatch(at)] : [])); });
+    const shown = picks.filter(Boolean).map(id => data.index.factors.find(f => f.id === id)), clear = html("button", { type: "button" }, "Clear all");
+    clear.addEventListener("click", () => { picks.fill(null); pick(); });
+    note.replaceChildren(...(shown.length ? [
+      ...(full ? [html("p", {}, `${SLOTS.length} at a time, so that the lines stay readable. Unpick one first.`)] : []),
+      ...shown.map(f => html("p", {}, html("b", {}, `${f.name}. `), f.asks + " ", ...f.measures.flatMap((m, i) => [i ? ", " : "", html("a", { href: "#" + m.id }, byId[m.id].title)]), ".")), clear] : [hint]));
+    paint();
+  }
   for (const f of data.index.factors) {
-    const plot = html("span", { class: "plot" }), button = html("button", { "aria-pressed": "false", "aria-label": `${f.name}: ${f.lift >= 0 ? "plus" : "minus"} ${Math.abs(f.lift)} points in two years` }, html("b", {}, f.name), plot, html("small", {}, `${f.lift >= 0 ? "+" : "−"}${Math.abs(f.lift)} in two years`));
-    button.addEventListener("click", () => {
-      picked = picked === f.id ? null : f.id;
-      all("#factors button").forEach(b => b.setAttribute("aria-pressed", String(b === button && !!picked)));
-      note.replaceChildren(...(picked ? [html("b", {}, f.asks + " "), ...f.measures.flatMap((m, i) => [i ? ", " : "", html("a", { href: "#" + m.id }, byId[m.id].title)]), "."] : [hint])); paint();
-    });
-    $("factors").append(button); small.push(() => spark(plot, f.value, years));
+    const plot = html("span", { class: "plot" }), mark = html("span", { class: "mark" });
+    const button = html("button", { "aria-pressed": "false", "aria-label": `${f.name}: ${f.lift >= 0 ? "plus" : "minus"} ${Math.abs(f.lift)} points in two years` }, html("b", {}, f.name), plot, html("small", {}, `${f.lift >= 0 ? "+" : "−"}${Math.abs(f.lift)} in two years`), mark);
+    button.addEventListener("click", () => pick(f.id));
+    tiles.push({ f, button, mark }); $("factors").append(button); small.push(() => spark(plot, f.value, years));
   }
   for (const [name, y] of [["2 years", 2], ["5 years", 5], ["10 years", 10], [`Since ${data.index.months[0].slice(0, 4)}`, 0]]) {
     const button = html("button", { "aria-pressed": String(y === years) }, name);
@@ -60,7 +68,7 @@
   for (const c of story.chapters) {
     const section = document.querySelector(`[data-chapter="${c.id}"]`); if (!section) continue;
     const side = section.querySelector(".charts"), title = section.querySelector(".tell > :is(h2, h3)");
-    if (side && c.charts.length) side.append(...c.charts.map(s => sheet(s)));
+    if (side && c.charts.length) side.append(...c.charts.filter(s => !s.spoken).map(s => sheet(s)));  // "spoken": the page shows it another way
     if (c.id === "price") side.append(html("p", { class: "quiet" }, story.hero.note));
     speak(title, c.title, [title, ...all(".tell > p:not(.sources):not(.so)", section).slice(0, c.text.length)], [c.title, ...c.text]);
   }
@@ -165,6 +173,7 @@
     } else line(plot, [{ name: item.title, points: item.points, color: "var(--one)" }], { height: 320, step: item.step, unit: item.unit, gapsAllowed: !!item.gaps, labels: item.labels, frontier: item.id === "tau-frontier", log: !!item.log, ...(item.reported && { dots: true }) });
     parts.push(html("div", { class: "actions" }, ...(item.url ? [html("a", { href: item.url }, `Source: ${item.platform}`)] : []), save), html("p", {}, [item.note, item.context].filter(Boolean).join(" ")));
     if (item.provisional) parts.push(html("p", {}, `${when(item.provisional, item.step)} is still being indexed.`));
+    if (item.so_far) parts.push(html("p", {}, `${when(item.so_far, item.step)} covers the year so far.`));
     if (data.failed[id]) parts.push(html("p", {}, `The last check failed, so these are saved values from ${day(item.checked)}.`));
     if (!item.board) parts.push(table("Every reading", item.links ? ["Date", "Value", "Source"] : item.labels ? ["Date", "Value", "Model"] : ["Period", "Value"], keysOf(item).reverse().map(k => [when(k, item.step), item.unit.startsWith("$") || item.unit === "%" ? amount(item.points[k], item.unit) : item.points[k].toLocaleString("en-US"), ...(item.links ? [html("a", { href: item.links.find(p => p.date === k).url }, item.labels[k])] : item.labels ? [item.labels[k]] : [])])));
     body.replaceChildren(...parts);

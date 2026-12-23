@@ -1,9 +1,9 @@
 window.VOICE_CLIPS = {
 "voice": "Lydia",
 "clips": {
-"The index went from 59 to 100 in two years. That is more than a third of all the change on record.": [
-"654c945b.mp3",
-6.35
+"The index went from 57 to 100 in two years. That is more than a third of all the change on record.": [
+"ea708b15.mp3",
+6.02
 ],
 "One line merges 27 public measures in eleven factors, from research, chips and training data to speech APIs, agents, price and accuracy.": [
 "bc314491.mp3",
@@ -13,25 +13,29 @@ window.VOICE_CLIPS = {
 "146fb184.mp3",
 3.25
 ],
-"Count only the eight measures with the longest history, and the last two years hold 22% of the change.": [
-"942866bf.mp3",
-5.79
+"Count only the eight measures with the longest history, and the last two years hold 29% of the change.": [
+"c6d2353b.mp3",
+5.78
 ],
 "Voice AI is accelerating": [
 "9a0cbf18.mp3",
 1.81
 ],
-"Price, voice agents and text to speech moved it most": [
-"eaf20b4d.mp3",
-3.42
+"Price, voice agents and accuracy moved it most": [
+"d7c1814f.mp3",
+3.15
 ],
-"In the last two years, price added 6 points to the line. Training added least.": [
-"7ecdf9fb.mp3",
-5.23
+"In the last two years, price added 7 points to the line. Attention added least.": [
+"b14fbfa3.mp3",
+4.93
 ],
-"The most speech used to train one model went from 4.5 million hours in 2021 to 13 million in 2025.": [
-"6de7ceb5.mp3",
-7.58
+"The most speech used to train one model went from 4.5 million hours in 2021 to 100 million in 2025, by the makers’ own figures. The most stated for a 2026 model is 13 million, by iFlytek.": [
+"df9800ee.mp3",
+14.42
+],
+"Most makers now say little about training. Epoch AI lists 16 speech models released in 2026, and none has a known figure for computing power. In 2024 it was 6 of 34.": [
+"07b36aa9.mp3",
+12.44
 ],
 "The best open model now gets 5% of words wrong on a standard test. In 2023 it was 8%.": [
 "ee35c303.mp3",
@@ -40,42 +44,6 @@ window.VOICE_CLIPS = {
 "Test your suppliers again every quarter, and watch the factors you depend on, not only the line.": [
 "b97322fe.mp3",
 5.75
-],
-"Protection is growing, but it still trails": [
-"44b19fa6.mp3",
-2.55
-],
-"In 2025 there were 41 papers on spotting fake voices for every 100 on making them. Two years earlier there were 21.": [
-"af4e5ebe.mp3",
-8.79
-],
-"The AI Incident Database lists 57 incidents in 2025 that used a cloned or synthetic voice, against 24 in 2023. Many entries describe allegations.": [
-"4136435a.mp3",
-11.76
-],
-"US telephone call centres had 37% fewer jobs in October 2026 than in January 2020. The figures do not say why.": [
-"d7096f67.mp3",
-8.37
-],
-"Get clear consent before you copy a voice, and keep the record.": [
-"58f27aa8.mp3",
-3.6
-],
-"Say at the start of a call that the caller is talking to an AI.": [
-"f4b95d52.mp3",
-3.62
-],
-"Always offer a way to reach a person.": [
-"c642eb41.mp3",
-2.05
-],
-"Mark generated audio, so that others can detect it.": [
-"9ca7361e.mp3",
-3.12
-],
-"Publish failures as well as scores, in every language you sell in.": [
-"257b8098.mp3",
-3.6
 ],
 "A higher price does not mean a more natural voice": [
 "7df4a1e4.mp3",
@@ -421,13 +389,9 @@ window.VOICE_CLIPS = {
 "9a0cbf18.mp3",
 1.78
 ],
-"Price, voice agents and text to speech moved it most.": [
-"eaf20b4d.mp3",
-3.5
-],
-"Protection is growing, but it still trails.": [
-"44b19fa6.mp3",
-2.59
+"Price, voice agents and accuracy moved it most.": [
+"d7c1814f.mp3",
+3.24
 ],
 "A higher price does not mean a more natural voice.": [
 "7df4a1e4.mp3",
@@ -453,13 +417,45 @@ window.VOICE_CLIPS = {
 "6c9f1baf.mp3",
 13.34
 ],
-"The largest known training run for a speech model used 74,000 times the computing power of the record at the end of 2015, by Epoch AI’s count.": [
-"40bcac87.mp3",
-9.2
+"The largest known training run for a model that handles speech used 423,100 times the computing power of the record at the end of 2015, by Epoch AI’s count.": [
+"d92777b3.mp3",
+10.82
 ],
 "Nobody publishes how many chips are set aside for voice, so the index uses training runs, the efficiency of AI chips and the software that runs speech on them.": [
 "89f2bd8b.mp3",
 8.35
+],
+"Get clear consent before you copy a voice, and keep the record.": [
+"58f27aa8.mp3",
+3.6
+],
+"Say at the start of a call that the caller is talking to an AI.": [
+"f4b95d52.mp3",
+3.62
+],
+"Always offer a way to reach a person.": [
+"c642eb41.mp3",
+2.05
+],
+"Mark generated audio, so that others can detect it.": [
+"9ca7361e.mp3",
+3.12
+],
+"Publish failures as well as scores, in every language you sell in.": [
+"257b8098.mp3",
+3.6
+],
+"So far in 2026 there are 51 papers on spotting fake voices for every 100 on making them. Two years earlier there were 28.": [
+"77ca2eb0.mp3",
+8.39
+],
+"The AI Incident Database lists 57 incidents in 2025 that used a cloned or synthetic voice, against 24 in 2023. Many entries describe allegations.": [
+"4136435a.mp3",
+11.76
+],
+"US telephone call centres had 37% fewer jobs in October 2026 than in January 2020. The figures do not say why.": [
+"d7096f67.mp3",
+8.37
 ],
 "It depends on the test. Pine Voice 1.0 by Pine AI leads τ³-Voice in English with 87%.": [
 "fd954e45.mp3",

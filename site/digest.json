@@ -6,39 +6,24 @@
    "id": "index",
    "title": "Voice AI is accelerating",
    "facts": [
-    "The index went from 59 to 100 in two years. That is more than a third of all the change on record.",
+    "The index went from 57 to 100 in two years. That is more than a third of all the change on record.",
     "One line merges 27 public measures in eleven factors, from research, chips and training data to speech APIs, agents, price and accuracy.",
     "100 is the highest month so far, not a finish line.",
-    "Count only the eight measures with the longest history, and the last two years hold 22% of the change."
+    "Count only the eight measures with the longest history, and the last two years hold 29% of the change."
    ],
    "advice": []
   },
   {
    "id": "moved",
-   "title": "Price, voice agents and text to speech moved it most",
+   "title": "Price, voice agents and accuracy moved it most",
    "facts": [
-    "In the last two years, price added 6 points to the line. Training added least.",
-    "The most speech used to train one model went from 4.5 million hours in 2021 to 13 million in 2025.",
+    "In the last two years, price added 7 points to the line. Attention added least.",
+    "The most speech used to train one model went from 4.5 million hours in 2021 to 100 million in 2025, by the makers’ own figures. The most stated for a 2026 model is 13 million, by iFlytek.",
+    "Most makers now say little about training. Epoch AI lists 16 speech models released in 2026, and none has a known figure for computing power. In 2024 it was 6 of 34.",
     "The best open model now gets 5% of words wrong on a standard test. In 2023 it was 8%."
    ],
    "advice": [
     "Test your suppliers again every quarter, and watch the factors you depend on, not only the line."
-   ]
-  },
-  {
-   "id": "safety",
-   "title": "Protection is growing, but it still trails",
-   "facts": [
-    "In 2025 there were 41 papers on spotting fake voices for every 100 on making them. Two years earlier there were 21.",
-    "The AI Incident Database lists 57 incidents in 2025 that used a cloned or synthetic voice, against 24 in 2023. Many entries describe allegations.",
-    "US telephone call centres had 37% fewer jobs in October 2026 than in January 2020. The figures do not say why."
-   ],
-   "advice": [
-    "Get clear consent before you copy a voice, and keep the record.",
-    "Say at the start of a call that the caller is talking to an AI.",
-    "Always offer a way to reach a person.",
-    "Mark generated audio, so that others can detect it.",
-    "Publish failures as well as scores, in every language you sell in."
    ]
   },
   {
@@ -251,10 +236,10 @@
    "title": "Time to first audio, live",
    "platform": "Coval",
    "model": "Falcon 2",
-   "rank": 11,
+   "rank": 10,
    "joint": false,
    "of": 32,
-   "value": "100.3 ms"
+   "value": "98.4 ms"
   },
   {
    "id": "coval-tts-wer",
@@ -637,7 +622,7 @@
    "title": "Time to first audio, live",
    "platform": "Coval",
    "leader": "Palabra TTS V1",
-   "value": "32.1 ms",
+   "value": "31.8 ms",
    "as_of": "2026-12-23"
   },
   {

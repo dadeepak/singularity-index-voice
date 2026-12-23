@@ -1,6 +1,6 @@
 # Voice Singularity Index
 
-Is voice AI accelerating? This site merges 27 public measures into one line, for founders and leaders in text to speech, speech to text, speech to speech and voice agents. Below the line it asks whether protection keeps up, compares benchmarks from many publishers, covers nine regions and suggests what to do next. Every number links to its publisher. A narrator can read it aloud, and you can ask it questions.
+Is voice AI accelerating? This site merges 27 public measures into one line, for founders and leaders in text to speech, speech to text, speech to speech and voice agents. Below the line it compares benchmarks from many publishers, covers nine regions and suggests what to do next. Every number links to its publisher. A narrator can read it aloud, and you can ask it questions.
 
 `site/about.html` explains why the index exists, how the line is made, what it cannot show and who pays for it.
 

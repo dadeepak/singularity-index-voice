@@ -66,8 +66,9 @@ def measures(data):
         for i, m in enumerate(f["measures"]):
             s = data["series"][m["id"]]
             end, last = data["index"]["months"][1], max(s["points"])
-            first = max((p for p in s["points"] if p[:7] <= f"{int(end[:4]) - 2}{end[4:]}"), default=min(s["points"]))
-            year = lambda period: day(period[:7]) if s["step"] in (0, 1) else period[:4]
+            back = f"{int(end[:4]) - 2}-12" if s["step"] == 12 else f"{int(end[:4]) - 2}{end[4:]}"  # a year is compared with a year
+            first = max((p for p in s["points"] if p[:7] <= back), default=min(s["points"]))
+            year = lambda period: day(period[:7]) if s["step"] in (0, 1) else period[:4] + (" so far" if period == s.get("so_far") else "")
             lead = tag("th", escape(f["name"]) + tag("small", f"{f['lift']:+.1f} points in two years"), scope="rowgroup", rowspan=len(f["measures"])) if i == 0 else ""
             out.append(tag("tr", lead + tag("td", link(s["title"], "#" + m["id"])) + tag("td", escape(amount(s["points"][first], s["unit"])) + tag("small", year(first))) + tag("td", escape(amount(s["points"][last], s["unit"])) + tag("small", year(last))) + tag("td", link(s["platform"], s["url"])), **({"class_": "first"} if i == 0 else {})))
     return "".join(out)
@@ -190,7 +191,7 @@ def llms(data):
     story = data["story"]
     lines = ["# Voice Singularity Index", "", f"> {ABOUT}", "", f"Checked {day(data['checked'])}. Powered by Murf, which sells text to speech and speech to text and appears in some of these benchmarks. No Murf figure is a measure in the index.", "", "## Findings", ""]
     lines += [f"- {c['title'].rstrip('.')}. {' '.join(c['text'])}" for c in story["chapters"]]
-    lines += ["", "## Pages", "", f"- [The index]({SITE}): the merged line, safety, benchmarks, regions and advice", f"- [About]({SITE}about.html): purpose, principles, method, limits and interests", f"- [Every ranking]({SITE}rankings.html): full tables with dates and sources", f"- [Monthly digest]({SITE}digest.md): what changed in the last 35 days", f"- [Digest as JSON]({SITE}digest.json)", "", "## Questions", ""]
+    lines += ["", "## Pages", "", f"- [The index]({SITE}): the merged line, benchmarks, regions and advice", f"- [About]({SITE}about.html): purpose, principles, method, limits and interests", f"- [Every ranking]({SITE}rankings.html): full tables with dates and sources", f"- [Monthly digest]({SITE}digest.md): what changed in the last 35 days", f"- [Digest as JSON]({SITE}digest.json)", "", "## Questions", ""]
     lines += [f"- **{a['q']}** {' '.join(a['text'])}" for a in story["answers"]]
     return "\n".join(lines) + "\n"
 
@@ -203,7 +204,7 @@ def head(title, about, path, extra=""):
 
 def write(data, folder=ROOT / "site"):
     story, line = data["story"], data["index"]
-    index, safety = chapter(story, "index"), chapter(story, "safety")
+    index = chapter(story, "index")
     n = sum(len(f["measures"]) for f in line["factors"])
     lead = [b for b in data["boards"].values() if not b.get("group")]
     most = max({b["platform"] for b in lead}, key=lambda p: sum(b["platform"] == p for b in lead))
@@ -212,8 +213,7 @@ def write(data, folder=ROOT / "site"):
         "index.html": {
             "head": head(TITLE, ABOUT, "", structured(data)), "title": escape(index["title"]), "finding": tag("p", escape(" ".join(index["text"][:2])), id="finding"),
             "read": escape(" ".join(index["text"][2:])), "moved": telling(chapter(story, "moved"), "h2"), "measures": measures(data),
-            "safety": tag("h2", escape(safety["title"])) + "".join(tag("p", escape(t)) for t in safety["text"]) + tag("p", "Sources: " + ", ".join(link(a, u) for a, u in safety["sources"]) + ".", class_="sources"),
-            "duties": "".join(tag("li", escape(t)) for t in safety["so"]), "rules": rules(data), "findings": findings(story), "scoreboards": scoreboards(data),
+            "duties": "".join(tag("li", escape(t)) for t in story["duties"]), "rules": rules(data), "findings": findings(story), "scoreboards": scoreboards(data),
             "where": telling(chapter(story, "where"), "h2"), "region-table": region_table(data), "regions": regions(data), "decisions": decisions(story), "wrapped": companies(data), "checked": checked},
         "about.html": {
             "head": head("About the Voice Singularity Index: purpose, method and limits", "Why the Voice Singularity Index exists, what it asks of leaders, how the line is made, what it cannot show and who pays for it.", "about.html"),

@@ -4,8 +4,10 @@ import re
 import unittest
 from datetime import date
 from html import unescape
+from types import SimpleNamespace
 
 from voiceindex import build, digest, index, page, story, voice
+from voiceindex.series import Series
 
 BOARD = {"unit": "ms", "better": "lower"}
 
@@ -30,6 +32,12 @@ class Definitions(unittest.TestCase):
         build.check_reports(build.definitions("reports.json"))
         with self.assertRaises((ValueError, KeyError)):
             build.check_reports({"series": [], "facts": [{"figure": "9", "text": "x", "date": "2026-01", "url": ""}]})
+
+    def test_stated_hours_are_dated_linked_and_marked_as_the_makers_own(self):
+        hours = build.definitions("reports.json")["hours"]
+        self.assertTrue(hours["company"])
+        record = next(r for r in build.definitions("registry.json") if r["id"] == "hours-speech")["entries"][-1]["value"]
+        self.assertEqual(max(r["hours"] for r in hours["rows"]), record)
 
 
 class Boards(unittest.TestCase):
@@ -67,6 +75,26 @@ class SeriesChecks(unittest.TestCase):
         for points, old in (({"2026-01": 1, "2026-02": 1, "2026-04": 1}, {}), ({k: 100 for k in list(good)[1:]}, good), ({k: 1000 for k in good}, good)):
             with self.assertRaises(ValueError):
                 self.check(points, old)
+
+
+class OpenYear(unittest.TestCase):
+    """Shares may show the current year, because both sides cover the same months. Counts may not."""
+    def reader(self, today, text=""):
+        years = {"group_by": [{"key": str(y), "count": 10} for y in range(2000, 2027)]}
+        return Series(SimpleNamespace(today=today, json=lambda url: years, text=lambda url: text), [])
+
+    def test_shares_include_the_current_year_from_july(self):
+        self.assertEqual(max(self.reader(date(2026, 6, 30)).openalex_share("speech", {}, {})), "2025-12")
+        self.assertEqual(max(self.reader(date(2026, 7, 1)).openalex_share("speech", {}, {})), "2026-12")
+
+    def test_speech_models_with_and_without_a_training_figure(self):
+        rows = [("2026-01-02", "Speech", "Speech synthesis", "1e24", "Confident"), ("2026-02-03", '"Audio,Language"', "Chat", "", ""), ("2026-03-04", "Audio", "Speech recognition", "", ""),
+                ("2026-04-05", "Audio", "Music generation", "9e30", "Confident"), ("2026-05-06", '"Speech,Vision,Language"', "Chat", "2e25", "Likely"), ("2026-06-07", "Speech", "Chat", "9e29", "Speculative")]
+        text = "Publication date,Domain,Task,Training compute (FLOP),Confidence,Model,Organization\n" + "".join(",".join(r) + f",M{i},Maker\n" for i, r in enumerate(rows))
+        reader, item = self.reader(date(2026, 12, 23), text), {}
+        self.assertEqual(reader.epoch("all_ai_models", {}, {}), {"2026-01-02": 1e24, "2026-05-06": 2e25}, "music and speculative figures are left out")
+        reader.epoch_silent("all_ai_models", {}, item)
+        self.assertEqual(item["labels"], {"2026-12": "2 of 4 models"})
 
 
 class Digest(unittest.TestCase):

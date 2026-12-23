@@ -206,5 +206,66 @@
     "share": 0.92
    }
   ]
+ },
+ "hours": {
+  "note": "What the makers themselves say. “Over” counts as the number itself. “Weights public” means that anyone can download the model from Hugging Face. Licences differ.",
+  "checked": "2026-12-23",
+  "company": true,
+  "rows": [
+   {
+    "name": "MiMo-Audio",
+    "maker": "Xiaomi",
+    "hours": 100000000,
+    "date": "2025-09-18",
+    "weights": true,
+    "url": "https://arxiv.org/abs/2512.23808"
+   },
+   {
+    "name": "Spark-Audio 1.0",
+    "maker": "iFlytek",
+    "hours": 13000000,
+    "date": "2026-10-22",
+    "url": "https://arxiv.org/abs/2610.31292"
+   },
+   {
+    "name": "Fish Audio S2 Pro",
+    "maker": "Fish Audio",
+    "hours": 10000000,
+    "date": "2026-03-09",
+    "weights": true,
+    "url": "https://arxiv.org/abs/2603.08823"
+   },
+   {
+    "name": "Speech recognition study",
+    "maker": "Apple",
+    "hours": 10000000,
+    "date": "2026-12-10",
+    "url": "https://arxiv.org/abs/2612.15931"
+   },
+   {
+    "name": "Qwen3-TTS",
+    "maker": "Alibaba",
+    "hours": 5000000,
+    "date": "2026-01-22",
+    "weights": true,
+    "url": "https://arxiv.org/abs/2601.15621"
+   },
+   {
+    "name": "AuK",
+    "maker": "Tencent",
+    "hours": 1950000,
+    "date": "2026-08-18",
+    "weights": true,
+    "url": "https://arxiv.org/abs/2609.08936"
+   },
+   {
+    "name": "Raon-Speech",
+    "maker": "KRAFTON",
+    "hours": 1380000,
+    "date": "2026-03-30",
+    "weights": true,
+    "url": "https://arxiv.org/abs/2605.23912"
+   }
+  ]
  }
 }

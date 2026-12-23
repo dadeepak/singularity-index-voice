@@ -20,7 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "site" / "data.js"
 PREFIX = "window.VOICE_DATA = "
 MURF = re.compile(r"\bmurf\b", re.I)
-MEASURED = {"points", "labels", "provisional", "entries", "history", "as_of", "context", "checked", "changed"}
+THIS_YEAR = {"openalex", "openalex_share", "openalex_ratio", "epoch_silent"}  # may show the year in progress
+MEASURED = {"points", "labels", "provisional", "so_far", "entries", "history", "as_of", "context", "checked", "changed"}
 
 
 def load(path=OUTPUT):
@@ -36,7 +37,7 @@ def definitions(name):
 def check_series(item, points, old, today):
     clean, previous = {}, None
     for period, value in sorted(points.items()):
-        if item["step"] and item["source"] != "openalex" and period > last_closed(item["step"], today):
+        if item["step"] and item["source"] not in THIS_YEAR and period > last_closed(item["step"], today):
             continue
         if not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
             raise ValueError(f"bad value at {period}")
@@ -94,6 +95,9 @@ def check_reports(reports):
     tokens = reports["tokens"]
     if not tokens["url"].startswith("https://") or not tokens["date"] or not all(math.isfinite(r["price"]) and math.isfinite(r["share"]) for r in tokens["rows"]):
         raise ValueError("tokens: missing source link, date or value")
+    for row in reports["hours"]["rows"]:
+        if not row["url"].startswith("https://") or not row["date"] or not math.isfinite(row["hours"]):
+            raise ValueError(f"{row['name']}: missing source link, date or hours")
     return reports
 
 
@@ -157,6 +161,7 @@ def origin(item):
         "pypi_share": ("PyPI downloads", "https://clickpy.clickhouse.com/"),
         "npm_share": ("npm downloads", "https://github.com/npm/registry/blob/main/docs/download-counts.md"),
         "epoch": ("Epoch AI", "https://epoch.ai/data/ai-models"),
+        "epoch_silent": ("Epoch AI", "https://epoch.ai/data/ai-models"),
         "epoch_chips": ("Epoch AI", "https://epoch.ai/data/machine-learning-hardware"),
         "published": ("Published papers", ref),
         "asr_frontier": ("Open ASR Leaderboard", "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard"),
@@ -229,8 +234,8 @@ def refresh(today, only=None, output=OUTPUT):
                "changed": saved["changed"] if saved.get("points") == points else str(today)}
         if labels:
             row["labels"] = labels
-        if item["source"] == "openalex" and f"{today.year}-12" in points:
-            row["provisional"] = f"{today.year}-12"
+        if item["source"] in THIS_YEAR and f"{today.year}-12" in points:  # a count is still filling up, a share is a fair reading so far
+            row["provisional" if item["source"] == "openalex" else "so_far"] = f"{today.year}-12"
         data["series"][item["id"]] = row
 
     for board in board_rows:

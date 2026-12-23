@@ -140,7 +140,7 @@ class Boards:
             for r in data["benchmark"]["results"] if r.get(field) is not None]}
 
     def cekura_turn(self, ref):
-        day, data = self._latest(CEKURA, "ck-turn-real/results/", "results.json")
+        day, data = self._latest(CEKURA, "ck-turn/results/", "results.json")
         entries = []
         for m in data["models"]:
             split = m["private"]

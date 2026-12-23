@@ -981,7 +981,7 @@
   "unit": "papers per million",
   "step": 12,
   "scope": "Worldwide",
-  "note": "Papers on text to speech for every million articles and preprints of that year in OpenAlex, by words in the title. Counting against all papers takes out the general growth of publishing. Only finished years count."
+  "note": "Papers on text to speech for every million articles and preprints of that year in OpenAlex, by words in the title. Counting against all papers takes out the general growth of publishing. The current year counts papers so far."
  },
  {
   "id": "share-papers-asr",
@@ -992,7 +992,7 @@
   "unit": "papers per million",
   "step": 12,
   "scope": "Worldwide",
-  "note": "Papers on speech recognition for every million articles and preprints of that year in OpenAlex, by words in the title. Counting against all papers takes out the general growth of publishing. Only finished years count."
+  "note": "Papers on speech recognition for every million articles and preprints of that year in OpenAlex, by words in the title. Counting against all papers takes out the general growth of publishing. The current year counts papers so far."
  },
  {
   "id": "share-papers-talk",
@@ -1003,30 +1003,41 @@
   "unit": "papers per million",
   "step": 12,
   "scope": "Worldwide",
-  "note": "Papers on spoken dialogue, voice assistants and agents, and speech-to-speech models for every million articles and preprints of that year in OpenAlex, by words in the title. Counting against all papers takes out the general growth of publishing. Only finished years count."
+  "note": "Papers on spoken dialogue, voice assistants and agents, and speech-to-speech models for every million articles and preprints of that year in OpenAlex, by words in the title. Counting against all papers takes out the general growth of publishing. The current year counts papers so far."
  },
  {
-  "id": "compute-speech",
-  "title": "Largest training run for a speech model",
+  "id": "compute-voice",
+  "title": "Largest training run for a model that handles speech",
   "section": "Research & attention",
   "source": "epoch",
   "ref": "all_ai_models",
   "unit": "FLOP",
   "step": 0,
   "scope": "Worldwide",
-  "note": "The most computing power used so far to train a published model that only handles speech or audio, as recorded or estimated by Epoch AI. Models without a published or estimated figure, which includes most commercial ones, are missing. Licence: CC BY.",
+  "note": "The most computing power used so far to train one model that takes in or produces speech, alone or together with text, images and video, as published or estimated by Epoch AI. In mixed models most of that power goes to text and images. Estimates that Epoch AI marks as speculative are left out. Most commercial models are missing, because their makers give no figure. Licence: CC BY.",
   "log": true
+ },
+ {
+  "id": "training-told",
+  "title": "Speech models with a known training figure",
+  "section": "Research & attention",
+  "source": "epoch_silent",
+  "ref": "all_ai_models",
+  "unit": "% of models",
+  "step": 12,
+  "scope": "Worldwide",
+  "note": "The share of each year’s speech models in Epoch AI’s list for which the computing power used in training is published or can be estimated. Models that also handle images are left out. The current year counts models so far, and Epoch AI may still add figures. Licence: CC BY."
  },
  {
   "id": "wer-phone",
   "title": "Errors on recorded phone calls, best published",
   "section": "Speech to text",
   "source": "published",
-  "ref": "https://doi.org/10.21437/interspeech.2020-1488",
+  "ref": "https://arxiv.org/abs/2105.00982",
   "unit": "% of words wrong",
   "step": 0,
   "scope": "English",
-  "note": "Word error rate on the Switchboard half of the NIST 2000 phone-call test. Each value is the best result claimed in a paper’s own summary at the time. People make about 5% errors on it, so research has moved to other tests.",
+  "note": "Word error rate on the Switchboard half of the NIST 2000 phone-call test. Each value is the best result claimed in a paper at the time. The last paper calls 4.3% close to the limit of the test, since people make about 5% errors on it. We found no better published result since, and research has moved to other tests.",
   "entries": [
    {
     "date": "2015-09-06",
@@ -1057,6 +1068,12 @@
     "value": 4.8,
     "source": "Tüske and others, IBM, 2020",
     "url": "https://doi.org/10.21437/interspeech.2020-1488"
+   },
+   {
+    "date": "2021-05-03",
+    "value": 4.3,
+    "source": "Tüske and others, IBM, 2021",
+    "url": "https://arxiv.org/abs/2105.00982"
    }
   ]
  },
@@ -1204,7 +1221,7 @@
   "unit": "papers",
   "step": 12,
   "scope": "Worldwide",
-  "note": "Articles and preprints about detecting synthetic or cloned speech for every 100 about producing speech, by words in the title. Only finished years count."
+  "note": "Articles and preprints about detecting synthetic or cloned speech for every 100 about producing speech, by words in the title. The current year counts papers so far."
  },
  {
   "id": "fake-voice-incidents",
@@ -1233,12 +1250,12 @@
   "title": "Hours of recordings used to train one speech model",
   "section": "Research & attention",
   "source": "published",
-  "ref": "https://doi.org/10.48550/arxiv.2504.18425",
+  "ref": "https://doi.org/10.48550/arxiv.2512.23808",
   "unit": "hours",
   "step": 0,
   "scope": "Worldwide",
   "log": true,
-  "note": "The largest amount of recorded speech or audio that a team said it trained one model on, as each was published. Much of it is unlabelled or labelled by machines. Mixed audio and video sets are left out, such as the 100 million hours reported for Qwen3.5-Omni. Most vendors do not say what they train on.",
+  "note": "The largest amount of recorded speech or audio that a team said it trained one model on, as each was published. “Over 100 million” counts as 100 million. Much of it is unlabelled or labelled by machines. Mixed audio and video sets are left out, such as the 100 million hours reported for Qwen3.5-Omni. Most vendors do not say what they train on.",
   "entries": [
    {
     "date": "2005-03-18",
@@ -1287,6 +1304,12 @@
     "value": 13000000,
     "source": "Moonshot AI, Kimi-Audio",
     "url": "https://doi.org/10.48550/arxiv.2504.18425"
+   },
+   {
+    "date": "2025-09-18",
+    "value": 100000000,
+    "source": "Xiaomi, MiMo-Audio",
+    "url": "https://doi.org/10.48550/arxiv.2512.23808"
    }
   ]
  },
@@ -1346,7 +1369,7 @@
   "unit": "papers per million",
   "step": 12,
   "scope": "Worldwide",
-  "note": "Papers on making music, singing, dubbing and sound for film and games for every million articles and preprints of that year in OpenAlex, by words in the title. Counting against all papers takes out the general growth of publishing. Only finished years count."
+  "note": "Papers on making music, singing, dubbing and sound for film and games for every million articles and preprints of that year in OpenAlex, by words in the title. Counting against all papers takes out the general growth of publishing. The current year counts papers so far."
  },
  {
   "id": "hf-models-text-to-audio",

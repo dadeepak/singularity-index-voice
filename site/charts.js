@@ -44,11 +44,19 @@
     return Array.from({ length: Math.ceil(max / step - 1e-9) + 1 }, (_, i) => +(i * step).toPrecision(12));
   }
 
-  function hint(event, title, lines) {
+  function hint(event, title, lines, look = "") {
     (event.target.closest("dialog") || document.body).append(tip);
-    tip.replaceChildren(html("b", {}, title), ...lines.map(l => html("div", {}, l)));
+    tip.className = look;
+    tip.replaceChildren(html("b", {}, title), ...lines.map(l => typeof l === "string" ? html("div", {}, l) : l));
     tip.hidden = false;
     const box = tip.getBoundingClientRect();
+    if (look === "table") {  // tall, so beside the pointer where there is room, and always whole
+      const beside = [event.clientX + 20, event.clientX - box.width - 20].find(x => x >= 8 && x + box.width <= innerWidth - 8);
+      const y = beside != null ? event.clientY - box.height / 2 : event.clientY - box.height - 28 >= 8 ? event.clientY - box.height - 28 : event.clientY + 28;
+      tip.style.left = (beside ?? Math.max(8, Math.min(innerWidth - box.width - 8, event.clientX - box.width / 2))) + "px";
+      tip.style.top = Math.max(8, Math.min(innerHeight - box.height - 8, y)) + "px";
+      return;
+    }
     tip.style.left = Math.max(8, Math.min(innerWidth - box.width - 8, event.clientX + 14)) + "px";
     tip.style.top = (event.clientY - box.height - 14 < 8 ? event.clientY + 18 : event.clientY - box.height - 14) + "px";
   }
@@ -182,7 +190,7 @@
   // Bars for one plain list: [[name, value, note]].
   function bars(host, list, unit = "") {
     const top = Math.max(...list.map(l => l[1]));
-    host.append(html("div", { class: "rows plain" }, ...list.map(([name, v, note]) => hover(html("div", { class: "row" }, html("span", { class: "name" }, name), html("span", { class: "bar" }, html("i", { style: `width:${v / top * 100}%` })), html("span", { class: "v" }, amount(v, unit))), name, [note || amount(v, unit)]))));
+    host.append(html("div", { class: "rows plain" }, ...list.map(([name, v, note, url]) => hover(html("div", { class: "row" }, html("span", { class: "name" }, url ? html("a", { href: url }, name) : name), html("span", { class: "bar" }, html("i", { style: `width:${v / top * 100}%` })), html("span", { class: "v" }, amount(v, unit))), name, [note || amount(v, unit)]))));
   }
 
   // Price against speed. Known names are labelled where there is room, and Murf always is.
@@ -212,8 +220,10 @@
     });
   }
 
-  // The opening chart: every factor merged into one line, on the coral band.
-  function index(host, data, { pick, years } = {}) {
+  // The opening chart: every factor merged into one line, on the coral band. `picks` lays factors over it, each in its own slot.
+  const SLOTS = ["", "11 6", "2 6", "14 5 2 5"];
+  const swatch = slot => { const s = node("svg", { width: 26, height: 8, class: "swatch", "aria-hidden": "true" }); s.append(node("line", { x1: 2, x2: 24, y1: 4, y2: 4, stroke: `var(--pick-${slot + 1})`, "stroke-width": 3, "stroke-linecap": "round", "stroke-dasharray": SLOTS[slot] })); return s; };
+  function index(host, data, { picks = [], years } = {}) {
     const start = at(data.months[0]), month = i => { const m = +data.months[0].slice(5) - 1 + i; return `${+data.months[0].slice(0, 4) + Math.floor(m / 12)}-${String(m % 12 + 1).padStart(2, "0")}`; }, n = data.value.length, lo = years ? Math.max(0, n - 1 - 12 * years) : 0;
     draw(host, width => {
       const small = width < 600, height = small ? 320 : 400, left = 34, right = small ? 40 : 60, top = 26, bottom = 46, ink = "var(--on-field)", step = !years ? small ? 10 : 5 : years > 5 && small ? 3 : 1;
@@ -226,8 +236,15 @@
       svg.append(node("path", { d: path(data.high) + "L" + data.low.map((v, i) => [X(i).toFixed(1), Y(v).toFixed(1)]).slice(lo).reverse().map(p => p.join(" ")).join("L") + "Z", fill: ink, "fill-opacity": .16 }));
       svg.append(node("path", { d: path(data.long), fill: "none", stroke: ink, "stroke-width": 1.5, "stroke-dasharray": "1 5", "stroke-linecap": "round" }));
       svg.append(node("path", { d: path(data.value), fill: "none", stroke: ink, "stroke-width": small ? 3 : 4, "stroke-linejoin": "round", "stroke-linecap": "round" }));
-      const factor = data.factors.find(f => f.id === pick), lead = factor && factor.value.findIndex((v, i) => i >= lo && v != null), last = factor && factor.value.findLastIndex(v => v != null);
-      if (factor && lead >= 0) svg.append(node("path", { d: path(factor.value), fill: "none", stroke: "var(--mark)", "stroke-width": 3, "stroke-linejoin": "round" }), node("text", { x: X(lead) < 200 ? X(lead) + 4 : X(lead) - 8, y: Math.max(top + 14, Y(factor.value[lead]) - (X(lead) < 200 ? 12 : 0)), "text-anchor": X(lead) < 200 ? "start" : "end", style: "font-size:15px;font-weight:650;fill:var(--mark)" }, factor.name));
+      const laid = picks.map((id, slot) => ({ slot, factor: data.factors.find(f => f.id === id) })).filter(l => l.factor), names = [];
+      for (const { slot, factor } of laid) {
+        const lead = factor.value.findIndex((v, i) => i >= lo && v != null), right = X(lead) > width / 2;
+        svg.append(node("path", { d: path(factor.value), fill: "none", stroke: `var(--pick-${slot + 1})`, "stroke-width": 3, "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": SLOTS[slot] }));
+        names.push({ text: factor.name, x: X(lead) + (right ? -8 : 6), y: Y(factor.value[lead]) - (right ? -4 : 9), anchor: right ? "end" : "start" });
+      }
+      names.sort((a, b) => a.y - b.y).forEach((l, i) => { l.y = Math.max(top + 12, l.y, i ? names[i - 1].y + 17 : 0); });
+      const over = Math.max(0, (names.at(-1)?.y || 0) - (height - bottom - 5));
+      for (const l of names) svg.append(node("text", { x: l.x, y: l.y - over, "text-anchor": l.anchor, class: "laid" }, l.text));
       const say = (i, text, dx, dy, anchor) => svg.append(node("circle", { cx: X(i), cy: Y(data.value[i]), r: 5, fill: ink, stroke: "var(--field)", "stroke-width": 2 }), node("text", { x: X(i) + dx, y: Y(data.value[i]) + dy, "text-anchor": anchor, style: "font-size:17px;font-weight:650" }, text));
       const ago = n - 25, then = years ? lo : (2015 - +data.months[0].slice(0, 4)) * 12 + 11;
       if (then < ago) say(then, Math.round(data.value[then]), 0, 26, years ? "start" : "middle"); say(ago, Math.round(data.value[ago]), 8, 22, "start"); say(n - 1, Math.round(data.value.at(-1)), 10, 6, "start");
@@ -235,10 +252,12 @@
       svg.addEventListener("pointermove", event => {
         const i = Math.max(lo, Math.min(n - 1, lo + Math.round((event.clientX - svg.getBoundingClientRect().left - left) / (width - left - right) * (n - 1 - lo))));
         guide.setAttribute("x1", X(i)); guide.setAttribute("x2", X(i)); guide.setAttribute("visibility", "visible");
-        hint(event, when(month(i), 1), [`Index ${data.value[i].toFixed(0)}, ${data.low[i].toFixed(0)} to ${data.high[i].toFixed(0)} with any one factor left out`, ...(factor && factor.value[i] != null ? [`${factor.name} ${factor.value[i].toFixed(0)}`] : []), `${data.count[i]} ${data.count[i] === 1 ? "measure" : "measures"} counted`]);
+        const row = f => { const l = laid.find(l => l.factor === f), v = f.value[i]; return html("div", l ? { class: "on" } : {}, html("span", {}, f.name), html("b", {}, v == null ? "–" : v.toFixed(0))); };
+        hint(event, when(month(i), 1), [html("div", { class: "total" }, html("span", {}, "Index"), html("b", {}, data.value[i].toFixed(0))), ...data.factors.map(row),
+          html("small", {}, `Every line runs from 0, its lowest month, to 100, its highest. ${data.factors.some(f => f.value[i] == null) ? "A dash means no data that month. " : ""}${data.count[i]} ${data.count[i] === 1 ? "measure" : "measures"} counted. Without any one factor, the index is ${data.low[i].toFixed(0)} to ${data.high[i].toFixed(0)}.`)], "table");
       });
       svg.addEventListener("pointerleave", () => { guide.setAttribute("visibility", "hidden"); hush(); });
-      host.replaceChildren(svg, html("div", { class: "legend" }, html("span", {}, html("i", { style: "border-top-width:4px" }), "Index"), html("span", {}, html("i", { class: "patch" }), "Range with any one factor left out"), html("span", {}, html("i", { style: "border-top-style:dotted" }), "Only the measures with the longest history"), html("span", {}, "Small numbers: measures counted")));
+      host.replaceChildren(svg, html("div", { class: "legend" }, html("span", {}, html("i", { style: "border-top-width:4px" }), "Index"), html("span", {}, html("i", { class: "patch" }), "Range with any one factor left out"), html("span", {}, html("i", { style: "border-top-style:dotted" }), "Only the measures with the longest history"), html("span", {}, "Small numbers: measures counted"), ...laid.map(l => html("span", {}, swatch(l.slot), l.factor.name))));
     });
   }
   // One factor as a small line, over the same years as the index above it.
@@ -271,5 +290,5 @@
     else if (series) line(host, [{ name: series.title, points: spec.since ? Object.fromEntries(Object.entries(series.points).filter(([p]) => p >= spec.since)) : series.points, color: "var(--one)" }], { height: 280, step: series.step, unit: series.unit, gapsAllowed: !!series.gaps, labels: series.labels, frontier: spec.id === "tau-frontier", log: !!series.log, dots: series.step === 12 && Object.keys(series.points).length < 12 });
   }
 
-  window.Charts = { line, strip, rows, bars, gaps, multi, index, spark, show, html, when, number, amount, at, hush };
+  window.Charts = { line, strip, rows, bars, gaps, multi, index, spark, swatch, SLOTS, show, html, when, number, amount, at, hush };
 })();

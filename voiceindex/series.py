@@ -197,15 +197,19 @@ class Series:
     def _closed_years(self, first=2000):
         return range(first, int(last_closed(12, self.today)[:4]) + 1)
 
+    def _share_years(self):
+        """Finished years, and from July this one so far: a share compares papers from the same months, so it needs no full year."""
+        return [*self._closed_years(), *([self.today.year] if self.today.month > 6 else [])]
+
     def openalex_share(self, ref, old, item):
         """Papers with these words in the title, for every million papers of that year."""
         found, everything = self._years(ref), self._years()
-        return {f"{y}-12": 1e6 * found.get(y, 0) / everything[y] for y in self._closed_years()}
+        return {f"{y}-12": 1e6 * found.get(y, 0) / everything[y] for y in self._share_years()}
 
     def openalex_ratio(self, ref, old, item):
         """Papers on the first subject for every 100 on the second."""
         first, second = (self._years(part) for part in ref.split(" / "))
-        return {f"{y}-12": 100 * first.get(y, 0) / second[y] for y in self._closed_years()}
+        return {f"{y}-12": 100 * first.get(y, 0) / second[y] for y in self._share_years()}
 
     def published(self, ref, old, item):
         item["labels"] = {p["date"]: p["source"] for p in item["entries"]}
@@ -252,16 +256,31 @@ class Series:
                     points[month] = 1000 * sum(p.get(month, 0) for p in parts) / every[month]
         return points
 
+    @cache
+    def _epoch_models(self):
+        """Models that handle speech, in the order of release, as Epoch AI labels them."""
+        rows = csv.DictReader(io.StringIO(self.feeds.text("https://epoch.ai/data/all_ai_models.csv")))
+        found = [(row["Publication date"], {d.strip() for d in row["Domain"].split(",")}, row) for row in rows if re.fullmatch(r"\d{4}-\d{2}-\d{2}", row["Publication date"])]
+        return sorted(((day, kinds, row) for day, kinds, row in found if day <= str(self.today) and ("Speech" in kinds or "Audio" in kinds and ("Language" in kinds or re.search(r"speech|transcription", row["Task"], re.I)))), key=lambda r: r[0])
+
     def epoch(self, ref, old, item):
-        """The most computing power used so far to train a published model that only handles speech or audio."""
+        """The most computing power used so far to train a model that handles speech, alone or with text and images."""
         points, item["labels"] = {}, {}
-        found = [(row["Publication date"], float(row["Training compute (FLOP)"]), row["Model"]) for row in csv.DictReader(io.StringIO(self.feeds.text("https://epoch.ai/data/all_ai_models.csv")))
-                 if row["Training compute (FLOP)"] and {d.strip() for d in row["Domain"].split(",")} <= {"Speech", "Audio"}
-                 and re.search(r"speech|transcription", row["Task"], re.I) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", row["Publication date"])]
-        for day, value, name in sorted(found):
-            if day <= str(self.today) and value > max(points.values(), default=0):
-                points[day], item["labels"][day] = value, name
+        for day, _, row in self._epoch_models():
+            value = float(row["Training compute (FLOP)"] or 0)
+            if row["Confidence"] != "Speculative" and value > max(points.values(), default=0):
+                points[day], item["labels"][day] = value, f"{row['Model']}, {row['Organization']}"
         return points
+
+    def epoch_silent(self, ref, old, item):
+        """Percent of each year's speech models with a published or estimated training figure. Models that also handle images are left out."""
+        listed, told = Counter(), Counter()
+        for day, kinds, row in self._epoch_models():
+            if kinds <= {"Speech", "Audio", "Language"} and day >= "2015":
+                listed[day[:4]] += 1
+                told[day[:4]] += bool(row["Training compute (FLOP)"])
+        item["labels"] = {f"{y}-12": f"{told[y]} of {listed[y]} models" for y in listed}
+        return {f"{y}-12": 100 * told[y] / listed[y] for y in sorted(listed)}
 
     def epoch_chips(self, ref, old, item):
         """The best energy efficiency of any AI chip released so far."""

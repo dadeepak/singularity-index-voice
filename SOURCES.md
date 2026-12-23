@@ -46,15 +46,15 @@ These change only when someone reads the page again and updates `entries` and `a
 | LiveKit Agents and Pipecat repositories | Speech providers supported, commits, contributors | Counted at the end of each month. |
 | [PyPI downloads](https://pypistats.org/) through ClickHouse, and [npm](https://www.npmjs.com/) | Package downloads | Includes automated builds, which cause spikes. Not a count of users. |
 | [Hugging Face Hub](https://huggingface.co/models) | New public models and datasets, by task | Deleted items disappear from past months. |
-| [OpenAlex](https://openalex.org/) | Papers whose title matches | The current year is still being indexed. |
+| [OpenAlex](https://openalex.org/) | Papers whose title matches | The current year is still being indexed. Counts of papers leave it out. Shares of all papers include it from July, marked “so far”. |
 | [Wikimedia pageviews](https://pageviews.wmcloud.org/), [Hacker News](https://hn.algolia.com/) | Attention | Small counts swing widely. |
 
-### Only in the index and the safety section
+### Only in the index and the library
 
 | Source | What it gives | Limits |
 | --- | --- | --- |
-| [Epoch AI, notable models](https://epoch.ai/data/ai-models) and [chips](https://epoch.ai/data/machine-learning-hardware) | The largest training run for a speech model, and the most efficient AI chip | Creative Commons attribution. Many figures are Epoch AI's own estimates. The chips run all AI, not only voice. |
-| Papers with a DOI, read in OpenAlex | The most hours of speech used to train one model, and the best error rate on recorded phone calls | Entered by hand. Only what the makers published. Audio-visual hours are left out. |
+| [Epoch AI, notable models](https://epoch.ai/data/ai-models) and [chips](https://epoch.ai/data/machine-learning-hardware) | The largest training run for a model that handles speech, the share of each year’s speech models with a known figure, and the most efficient AI chip | Creative Commons attribution. A model counts if Epoch AI lists speech, or audio with language or a speech task, among its fields. Figures that Epoch AI calls speculative are left out. Many figures are Epoch AI's own estimates. The chips run all AI, not only voice. |
+| Papers, read in OpenAlex, on arXiv or on the publisher’s page | The most hours of speech used to train one model, and the best error rate on recorded phone calls | Entered by hand. Only what the makers published. Audio-visual hours are left out. Hours of recent models are in `reports.json`. |
 | [LiteLLM price table](https://github.com/BerriAI/litellm) | The lowest list price of an hour of speech to text | A community file. It starts in March 2024 and may miss services. |
 | [Common Voice](https://github.com/common-voice/cv-dataset) | Languages with open speech data | Counts releases, not quality. |
 | [AI Incident Database](https://incidentdatabase.ai/) | Incidents whose title or summary mentions a cloned or synthetic voice | Attribution and share-alike licence. Only the yearly count is shown. Entries come from news reports and often describe allegations. |

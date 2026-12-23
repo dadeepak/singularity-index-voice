@@ -4,6 +4,7 @@ const file = name => "file://" + path.join(__dirname, "../site", name);
 
 async function check(browser, width, scheme) {
   const tab = await browser.newPage({ viewport: { width, height: 800 }, colorScheme: scheme }), errors = [];
+  tab.setDefaultTimeout(8000);
   tab.on("pageerror", e => errors.push(e.message)); tab.on("console", m => m.type() === "error" && errors.push(m.text()));
   await tab.goto(file("index.html"));
   // The line, its factors, and a play button and drawn charts for every finding.
@@ -14,6 +15,23 @@ async function check(browser, width, scheme) {
   await tab.click("#factors button >> nth=3");
   assert.equal(await tab.locator("#line path").count(), lines + 1, "a factor is laid over the index");
   assert.ok(await tab.locator("#factor-note a").count());
+  // Up to four factors at once, and every factor in the hint.
+  for (const n of [0, 5, 7, 9]) await tab.click(`#factors button >> nth=${n}`);
+  assert.equal(await tab.locator("#line path").count(), lines + 4, "four factors at most");
+  assert.equal(await tab.locator('#factors button[aria-pressed="true"]').count(), 4);
+  assert.match(await tab.textContent("#factor-note"), /4 at a time/);
+  await tab.evaluate(() => document.querySelector("#line svg").scrollIntoView({ block: "center", behavior: "instant" }));
+  await tab.waitForTimeout(100);
+  const plot = await tab.locator("#line svg").first().boundingBox();
+  for (const part of [.25, .9]) {
+    await tab.mouse.move(plot.x + plot.width * part, plot.y + plot.height / 2);
+    assert.equal(await tab.locator("#tip > div").count(), await tab.evaluate(() => VOICE_DATA.index.factors.length + 1), "the index and all its factors");
+    const box = await tab.locator("#tip").boundingBox();
+    assert.ok(box.x >= 0 && box.y >= 0 && box.x + box.width <= width && box.y + box.height <= 800, `the hint fits at ${width}`);
+  }
+  await tab.mouse.move(0, 0);
+  await tab.click("#factor-note button");
+  assert.equal(await tab.locator("#line path").count(), lines, "all cleared");
   assert.equal(await tab.locator("[data-chapter] .tell .play:not(.region *)").count(), await tab.evaluate(() => VOICE_DATA.story.chapters.length - 1), "every finding can be played");
   assert.equal(await tab.locator("#measures tbody tr:visible").count(), await tab.locator("#factors button").count());
   await tab.click("#every-measure");
@@ -46,7 +64,7 @@ async function check(browser, width, scheme) {
   // The briefing: every page of it, then a question.
   await tab.click(".launch >> nth=0");
   assert.ok(await tab.evaluate(() => document.getElementById("player").open));
-  for (let i = 0; i < 9; i++) await tab.click("#player-next");
+  while (await tab.isEnabled("#player-next")) await tab.click("#player-next");
   await tab.keyboard.press("Escape");
   await tab.fill(".start input", "which text to speech is cheapest?"); await tab.keyboard.press("Enter");
   await tab.waitForFunction(() => /lowest list price/.test(document.getElementById("player-words").textContent));
@@ -56,7 +74,7 @@ async function check(browser, width, scheme) {
 
 async function answers(browser) {
   const tab = await browser.newPage(); await tab.goto(file("index.html"));
-  const asked = { "who is the fastest tts": "fast-tts", "what is happening in europe": "region-emea", "middle east": "region-mena", "what about japan": "region-apac", "is it safe to let an agent run alone": "reliable", "what should a voice agent startup do": "do-agents", "background noise": "noise", "2026 wrapped": "wrapped", "eu ai act": "rules", "who made this, murf?": "murf" };
+  const asked = { "who is the fastest tts": "fast-tts", "what is happening in europe": "region-emea", "middle east": "region-mena", "what about japan": "region-apac", "is it safe to let an agent run alone": "reliable", "what should a voice agent startup do": "do-agents", "background noise": "noise", "are deepfakes growing": "fakes", "jobs in call centres": "jobs", "2026 wrapped": "wrapped", "eu ai act": "rules", "who made this, murf?": "murf" };
   const got = await tab.evaluate(qs => qs.map(q => Briefing.answer(q).id || "none"), Object.keys(asked));
   assert.deepEqual(got, Object.values(asked));
   assert.ok(await tab.evaluate(() => Briefing.answer("weather in paris").none), "says so when it does not know");

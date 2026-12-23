@@ -24,7 +24,7 @@
    "asks": "How much computing and recorded speech goes into one model?",
    "measures": [
     {
-     "id": "compute-speech",
+     "id": "compute-voice",
      "log": true,
      "holds": true
     },

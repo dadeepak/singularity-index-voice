@@ -4,6 +4,7 @@ Every number is read from the collected data at build time. A headline that make
 data no longer supports it, the plainer headline is used and the refresh prints a warning. Text under "What to do" is
 this site's own reading, and the page says so.
 """
+import re
 import statistics
 import sys
 
@@ -147,36 +148,41 @@ class Story:
         low = lambda f: {"apis": "voice APIs", "agents": "voice agents"}.get(f["id"], f["name"].lower())
         s = lambda key: self.series[key]["points"]
         first, now = lambda key: s(key)[min(s(key))], lambda key: s(key)[max(s(key))]
-        hours = s("hours-speech")
+        hours, known = s("hours-speech"), s("training-told")
+        end = max(known)
+        then, (told, listed) = f"{int(end[:4]) - 2}-12", [int(w) for w in re.findall(r"\d+", self.series["training-told"]["labels"][end])]
+        stated = sorted(self.data["reports"]["hours"]["rows"], key=lambda r: -r["hours"])
+        new = [r for r in stated if r["date"][:4] == self.data["index"]["months"][1][:4]]
         early = max(d for d in hours if d < f"{int(self.data['index']['months'][1][:4]) - 4}-01")  # the record five years ago
         return {
             "title": capital(join([low(f) for f in ranked[:3]])) + " moved it most",
             "text": [f"In the last two years, {low(ranked[0])} added {ranked[0]['lift']:.0f} points to the line. {capital(low(ranked[-1]))} added least.",
-                     f"The most speech used to train one model went from {count(hours[early])} hours in {early[:4]} to {count(hours[max(hours)])} in {max(hours)[:4]}.",
+                     f"The most speech used to train one model went from {count(hours[early])} hours in {early[:4]} to {count(hours[max(hours)])} in {max(hours)[:4]}, by the makers’ own figures.{f" The most stated for a {new[0]['date'][:4]} model is {count(new[0]['hours'])}, by {new[0]['maker']}." if new and new[0]['hours'] < hours[max(hours)] else ''}",
+                     *([f"Most makers now say little about training. Epoch AI lists {listed} speech models released in {end[:4]}, and {'none has' if not told else f'only {told} have' if told > 1 else 'only one has'} a known figure for computing power. In {then[:4]} it was {self.series['training-told']['labels'][then].removesuffix(' models')}."] if known[end] < known[then] and known[end] < 50 else []),
                      f"The best open model now gets {now('wer-open'):.0f}% of words wrong on a standard test. In {min(s('wer-open'))[:4]} it was {first('wer-open'):.0f}%."],
             "so": ["Test your suppliers again every quarter, and watch the factors you depend on, not only the line."],
             "sources": [["Every measure and its method", "about.html#measures-list"]],
-            "charts": [{"kind": "bars", "title": "Points each factor added in two years", "caption": "The whole index runs from 0 to 100.", "unit": "", "rows": [[f["name"], max(f["lift"], 0), f"{f['lift']:+.1f} points"] for f in ranked]}]}
+            "charts": [{"kind": "bars", "title": "Points each factor added in two years", "caption": "The whole index runs from 0 to 100.", "unit": "", "spoken": True, "rows": [[f["name"], max(f["lift"], 0), f"{f['lift']:+.1f} points"] for f in ranked]},
+                       {"kind": "bars", "title": "Hours of audio used to train recent models", "caption": f"As the makers state them, {min(r['date'] for r in stated)[:4]} to {max(r['date'] for r in stated)[:4]}. Each name links to its paper.", "unit": "", "id": "hours-speech",
+                        "rows": [[f"{r['name']}, {r['maker']}", r["hours"], f"{int(r['date'][8:])} {month_name(r['date'])}. {'Weights public.' if r.get('weights') else 'Reported in a paper.'}", r["url"]] for r in stated]}]}
 
-    def safety(self):
+    def care(self):
+        """Not part of the index: what leaders owe the people they call, and two figures for the question box."""
         s = lambda key: self.series[key]["points"]
         detect, cases, jobs = s("detect-per-make"), s("fake-voice-incidents"), s("callcentre-jobs")
         year, back = max(detect)[:4], f"{int(max(detect)[:4]) - 2}-12"
+        so_far, before = self.series["detect-per-make"].get("so_far") == max(detect), f"{int(max(cases)[:4]) - 2}-12"
         end, start = max(jobs), "2020-01"
         fell = 100 * (1 - jobs[end] / jobs[start])
         return {
-            "title": self.claim("safety", detect[back] < detect[f"{year}-12"] < 100, "Protection is growing, but it still trails", "Is protection keeping up?"),
-            "text": [f"In {year} there were {detect[f'{year}-12']:.0f} papers on spotting fake voices for every 100 on making them. Two years earlier there were {detect[back]:.0f}.",
-                     f"The AI Incident Database lists {cases[max(cases)]:.0f} incidents in {max(cases)[:4]} that used a cloned or synthetic voice, against {cases[back]:.0f} in {back[:4]}. Many entries describe allegations.",
-                     f"US telephone call centres had {abs(fell):.0f}% {'fewer' if fell > 0 else 'more'} jobs in {month_name(end)} than in {month_name(start)}. The figures do not say why."],
-            "so": ["Get clear consent before you copy a voice, and keep the record.",
-                   "Say at the start of a call that the caller is talking to an AI.",
-                   "Always offer a way to reach a person.",
-                   "Mark generated audio, so that others can detect it.",
-                   "Publish failures as well as scores, in every language you sell in."],
-            "sources": [["OpenAlex", "#detect-per-make"], ["AI Incident Database", "#fake-voice-incidents"], ["US Bureau of Labor Statistics", "#callcentre-jobs"]],
-            "charts": [{"kind": "series", "id": "detect-per-make", "since": "2015", "title": "Papers on spotting fake voices, for every 100 on making them", "caption": "By words in the title. OpenAlex."},
-                       {"kind": "series", "id": "fake-voice-incidents", "title": "Reported incidents with a cloned or synthetic voice", "caption": "By year. AI Incident Database."}]}
+            "fakes": [f"{f'So far in {year} there are' if so_far else f'In {year} there were'} {detect[f'{year}-12']:.0f} papers on spotting fake voices for every 100 on making them. Two years earlier there were {detect[back]:.0f}.",
+                      f"The AI Incident Database lists {cases[max(cases)]:.0f} incidents in {max(cases)[:4]} that used a cloned or synthetic voice, against {cases[before]:.0f} in {before[:4]}. Many entries describe allegations."],
+            "jobs": f"US telephone call centres had {abs(fell):.0f}% {'fewer' if fell > 0 else 'more'} jobs in {month_name(end)} than in {month_name(start)}. The figures do not say why.",
+            "duties": ["Get clear consent before you copy a voice, and keep the record.",
+                       "Say at the start of a call that the caller is talking to an AI.",
+                       "Always offer a way to reach a person.",
+                       "Mark generated audio, so that others can detect it.",
+                       "Publish failures as well as scores, in every language you sell in."]}
 
     def price(self):
         points = self.hero()["points"]
@@ -352,7 +358,7 @@ class Story:
     # Prepared answers --------------------------------------------------------------------------
     def answers(self, chapters, briefs):
         b, m = self.best, self.median
-        by = {c["id"]: c for c in chapters}
+        by, care = {c["id"]: c for c in chapters}, self.care()
         say = lambda board, unit="": (lambda e: f"{e['name']}{' by ' + e['maker'] if e.get('maker') and e['maker'] not in e['name'] else ''}")(b(board))
         out = []
 
@@ -365,11 +371,12 @@ class Story:
         add("growth", "How fast is voice growing?", "growth demand adoption market downloads trend increase growing fast", [f"In {month_name(self.month)}, developers downloaded voice agent toolkits {times(grew['agents'])} as often as a year before.", f"Speech to text libraries were at {times(grew['stt'])} last year’s level, and text to speech at {times(grew['tts'])}."], "share-dl-agents")
         add("funding", "How much money is going into voice?", "funding raised investment investors venture capital money round valuation deals crunchbase", f"Voice companies raised ${now['raised']} billion in {now['year']} by {now['until']}, against ${last['raised']} billion in all of {last['year']}, in {now['deals']} deals instead of {last['deals']}. That is Crunchbase’s count.")
         add("mcp", "How widely are voice MCP servers used?", "mcp server servers tool tools assistant plug connector", f"Python packages with both MCP and a voice word in their name had {list(self.series['share-dl-mcp']['points'].values())[-1]:.2f} downloads for every 1,000 of a common building block in {month_name(max(self.series['share-dl-mcp']['points']))}. That is small, but there were none before November 2024.", "share-dl-mcp")
-        run = self.series["compute-speech"]["points"]
-        add("hardware", "What hardware does voice AI run on?", "hardware gpu gpus chip chips compute computing nvidia infrastructure infra training power", [f"The largest known training run for a speech model used {count(run[max(run)] / run[max(d for d in run if d < '2016')])} times the computing power of the record at the end of 2015, by Epoch AI’s count.", "Nobody publishes how many chips are set aside for voice, so the index uses training runs, the efficiency of AI chips and the software that runs speech on them."], "compute-speech")
+        run = self.series["compute-voice"]["points"]
+        add("hardware", "What hardware does voice AI run on?", "hardware gpu gpus chip chips compute computing nvidia infrastructure infra training power", [f"The largest known training run for a model that handles speech used {count(run[max(run)] / run[max(d for d in run if d < '2016')])} times the computing power of the record at the end of 2015, by Epoch AI’s count.", "Nobody publishes how many chips are set aside for voice, so the index uses training runs, the efficiency of AI chips and the software that runs speech on them."], "compute-voice")
         add("tokens", "How much do people spend on speech tokens?", "token tokens openrouter media video image generation game spend usage", by["tokens"]["text"])
-        add("consent", "How do we use AI voices responsibly?", "ethics ethical moral responsible consent clone cloning disclose honest fair people trust duty", by["safety"]["so"], "detect-per-make")
-        add("jobs", "Is voice AI replacing call centre jobs?", "jobs job work employment replace replacing call centre center people staff", by["safety"]["text"][2], "callcentre-jobs")
+        add("consent", "How do we use AI voices responsibly?", "ethics ethical moral responsible consent clone cloning disclose honest fair people trust duty", care["duties"])
+        add("fakes", "Are faked voices a growing problem?", "fake fakes faked deepfake deepfakes scam scams fraud impersonation incident incidents detect detection spot protection", care["fakes"], "detect-per-make")
+        add("jobs", "Is voice AI replacing call centre jobs?", "jobs job work employment replace replacing call centre center people staff", care["jobs"], "callcentre-jobs")
         add("best-agent", "Which voice agent is best right now?", "best top leading voice agent agents leader model winner strongest", [f"It depends on the test. {say('tau-voice')} leads τ³-Voice in English with {b('tau-voice')['value']:.0f}%.",
             f"{say('audio-agent-bench')} leads AudioAgentBench, {say('cekura-task-every')} leads Cekura’s repeat calls, and {say('vamos-billing')} leads Veris’s billing calls."], "tau-voice")
         add("reliable", "Can I trust an agent without supervision?", "trust reliable reliability consistent supervision unattended unsupervised alone run let safe safely production ready autonomy human", [by["able"]["text"][1], "Put limits, confirmation steps and a route to a person around anything that moves money or changes a record."], "cekura-task-every")
@@ -410,6 +417,6 @@ class Story:
         return join(names) if len(names) < 4 else f"{len(names)} services"
 
     def tell(self):
-        chapters = [{"id": name, **getattr(self, name)()} for name in ("index", "moved", "safety", "price", "able", "wait", "errors", "tokens", "where")]
+        chapters = [{"id": name, **getattr(self, name)()} for name in ("index", "moved", "price", "able", "wait", "errors", "tokens", "where")]
         briefs = self.briefs()
-        return {"headline": chapters[0]["text"], "hero": self.hero(), "chapters": chapters, "scoreboards": self.scoreboards(), "briefs": briefs, "decisions": self.decisions(), "answers": self.answers(chapters, briefs), "softened": self.softened}
+        return {"headline": chapters[0]["text"], "hero": self.hero(), "chapters": chapters, "scoreboards": self.scoreboards(), "briefs": briefs, "decisions": self.decisions(), "duties": self.care()["duties"], "answers": self.answers(chapters, briefs), "softened": self.softened}

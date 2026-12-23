@@ -5,7 +5,8 @@
   --ink: light-dark(#161210, #f4efec); --soft: light-dark(#645c58, #aaa19c); --line: light-dark(#e6dfdb, #35302d);
   --field: light-dark(#ff7452, #c94a2b); --on-field: light-dark(#161210, #fff);
   --one: light-dark(#257de0, #338ced); --two: light-dark(#f47230, #e76624); --three: light-dark(#00b894, #00a888); --four: light-dark(#f2a600, #d28e05);
-  --murf: light-dark(#6a4ce2, #9887ef); --rest: light-dark(#cfc7c3, #57504c); --rest-dark: light-dark(#8b817c, #8f8580); --mark: light-dark(#fff, #161210); --glow: light-dark(#ffe0d6, #4a2a20);
+  --murf: light-dark(#6a4ce2, #9887ef); --rest: light-dark(#cfc7c3, #57504c); --rest-dark: light-dark(#8b817c, #8f8580); --glow: light-dark(#ffe0d6, #4a2a20);
+  --pick-1: light-dark(#fff, #161210); --pick-2: light-dark(#1439b5, #ffe27a); --pick-3: light-dark(#006246, #a9dcff); --pick-4: light-dark(#5a0a4a, #2b1a6b);
 }
 :root[data-theme=light] { color-scheme: light; }
 :root[data-theme=dark] { color-scheme: dark; }
@@ -43,9 +44,11 @@ figcaption span, .figcaption span { display: block; font-size: 14px; }
 .patch { width: 20px; height: 12px !important; border: 0 !important; background: currentColor; opacity: .22; }
 #factors { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; margin-top: 16px; padding-block: 1px; overflow: hidden; }
 #factors button { box-shadow: 0 0 0 1px color-mix(in srgb, var(--on-field) 25%, var(--field)); display: block; text-align: left; padding: 10px 12px 8px; border: 0; background: var(--field); color: inherit; cursor: pointer; }
-#factors button:hover { background: color-mix(in srgb, var(--field) 88%, var(--on-field)); } #factors button[aria-pressed=true] { background: var(--on-field); color: var(--field); } #factors button[aria-pressed=true] small { color: inherit; }
+#factors button:hover { background: color-mix(in srgb, var(--field) 88%, var(--on-field)); } #factors button[aria-pressed=true] { background: color-mix(in srgb, var(--field) 80%, var(--on-field)); box-shadow: inset 0 0 0 2px var(--on-field); }
+#factors button { position: relative; } #factors .mark { position: absolute; right: 12px; bottom: 11px; } .swatch { display: inline-block; vertical-align: middle; margin-right: 8px; } #factors .swatch { margin: 0; }
+#line .laid { font-size: 15px; font-weight: 650; fill: var(--on-field); paint-order: stroke; stroke: var(--field); stroke-width: 5px; stroke-linejoin: round; }
 #factors b { display: block; font-size: 15px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #factors small { font-size: 13px; } #factors .plot { display: block; margin: 6px 0 2px; min-height: 38px; }
-#factor-note { font-size: 14px; margin-top: 10px; min-height: 42px; }
+#factor-note { font-size: 14px; margin-top: 10px; min-height: 42px; } #factor-note p + p { margin-top: 4px; } #factor-note button { border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 8px 0; }
 
 /* Listening and asking */
 .start { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -224,6 +227,7 @@ pre { white-space: pre-wrap; background: var(--card); border: 1px solid var(--li
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; padding-block: 28px; font-size: 15px; }
 #tip { position: fixed; z-index: 5; pointer-events: none; background: var(--ink); color: var(--bg); border-radius: 8px; padding: 8px 12px; font-size: 14px; max-width: 280px; line-height: 1.4; }
 #tip b { display: block; font-size: 16px; }
+#tip.table { width: 264px; } #tip.table div { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid color-mix(in srgb, var(--bg) 18%, transparent); line-height: 1.55; } #tip.table div b { font-size: inherit; font-weight: 500; font-variant-numeric: tabular-nums; } #tip.table .total, #tip.table .total b, #tip.table .on, #tip.table .on b { font-weight: 700; } #tip.table .total { font-size: 16px; border: 0; } #tip.table small { display: block; margin-top: 6px; font-size: 12px; line-height: 1.4; color: inherit; opacity: .8; }
 
 .about main section { max-width: 1000px; margin-bottom: clamp(36px, 5vw, 60px); } .about h2 { margin-bottom: 12px; } .about main p, .about main li { font-size: 17px; max-width: 74ch; margin-bottom: 10px; } .about main h3 { margin: 18px 0 6px; } .duties h3 { font-size: 20px; margin-top: 0 !important; } .about .directory { font-size: 15px; } @media (min-width: 761px) { #measures-list td:last-child { width: 15%; } #measures-list th { width: 26%; } } .about h1 { font-size: clamp(36px, 5vw, 60px); }
 .plain-page main { padding-top: 24px; } .plain-page h1 { font-size: clamp(32px, 4vw, 52px); margin-bottom: 12px; } .plain-page h2 { margin: 48px 0 8px; } .plain-page h3 { margin: 30px 0 4px; } .plain-page main p { color: var(--soft); max-width: 90ch; margin-bottom: 6px; }
