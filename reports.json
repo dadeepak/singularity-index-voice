@@ -1,0 +1,128 @@
+{
+ "series": [
+  {
+   "id": "elevenlabs-arr",
+   "title": "ElevenLabs annual recurring revenue",
+   "section": "Adoption",
+   "platform": "ElevenLabs",
+   "unit": "$M",
+   "scope": "Company reported",
+   "url": "https://elevenlabs.io/blog/500m-arr-and-new-investors",
+   "note": "Figures from ElevenLabs’ own posts, placed on the date each was published or refers to. The first and last are “surpassed” figures, so the true values were at least this high. An earlier post put the end of 2025 at “over $330 million”; the later figure of $350 million is used here.",
+   "points": [
+    {
+     "date": "2025-09-08",
+     "value": 200,
+     "source": "ElevenLabs, employee tender",
+     "url": "https://elevenlabs.io/blog/announcing-an-employee-tender"
+    },
+    {
+     "date": "2025-12-31",
+     "value": 350,
+     "source": "ElevenLabs, $500M ARR post",
+     "url": "https://elevenlabs.io/blog/500m-arr-and-new-investors"
+    },
+    {
+     "date": "2026-05-05",
+     "value": 500,
+     "source": "ElevenLabs, $500M ARR post",
+     "url": "https://elevenlabs.io/blog/500m-arr-and-new-investors"
+    }
+   ]
+  },
+  {
+   "id": "elevenlabs-valuation",
+   "title": "ElevenLabs valuation",
+   "section": "Adoption",
+   "platform": "ElevenLabs",
+   "unit": "$B",
+   "scope": "Company reported",
+   "url": "https://elevenlabs.io/blog/tender-22bn",
+   "note": "Two funding rounds and two employee share sales, as announced by the company.",
+   "points": [
+    {
+     "date": "2025-01-30",
+     "value": 3.3,
+     "source": "ElevenLabs, Series C",
+     "url": "https://elevenlabs.io/blog/series-c"
+    },
+    {
+     "date": "2025-09-08",
+     "value": 6.6,
+     "source": "ElevenLabs, employee tender",
+     "url": "https://elevenlabs.io/blog/announcing-an-employee-tender"
+    },
+    {
+     "date": "2026-02-04",
+     "value": 11,
+     "source": "ElevenLabs, Series D",
+     "url": "https://elevenlabs.io/blog/series-d"
+    },
+    {
+     "date": "2026-09-30",
+     "value": 22,
+     "source": "ElevenLabs, employee tender",
+     "url": "https://elevenlabs.io/blog/tender-22bn"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "figure": "$9.5B",
+   "text": "raised by companies building or offering voice AI in 2026 up to 11 November, already 67% more than all of 2025. Deals fell to 154, from 273.",
+   "source": "Crunchbase News",
+   "url": "https://news.crunchbase.com/venture/voice-ai-startup-funding-peaks-2026/",
+   "date": "2026-11-18"
+  },
+  {
+   "figure": "150M+",
+   "text": "people talk to ChatGPT using features such as Voice and Dictation, according to OpenAI.",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/07/08/openai-releases-new-voice-models-for-more-natural-live-conversations/",
+   "date": "2026-07-08"
+  },
+  {
+   "figure": "100M+",
+   "text": "calls a month run on Retell, which reports 4,000 customers and a $100 million annual run rate.",
+   "source": "Retell AI",
+   "url": "https://www.retellai.com/blog/retell-100m-revenue-run-rate",
+   "date": "2026-11-12"
+  },
+  {
+   "figure": "15M+",
+   "text": "conversations a week handled by ElevenLabs agents, three times February’s level.",
+   "source": "ElevenLabs",
+   "url": "https://elevenlabs.io/blog/tender-22bn",
+   "date": "2026-09-30"
+  },
+  {
+   "figure": "1M to 5M",
+   "text": "calls a day run on Vapi, which says it has passed one billion in total.",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/05/12/vapi-hits-500m-valuation-as-amazon-ring-chose-its-ai-platform-over-40-rivals/",
+   "date": "2026-05-12"
+  },
+  {
+   "figure": "0.07%",
+   "text": "of classified tokens on OpenRouter went to speech: 0.036% transcription and 0.030% synthesis. They were also among the costliest, at $10.87 and $9.53 per million tokens.",
+   "source": "OpenRouter, State of AI 2026, Fig. V.9",
+   "url": "https://openrouter.ai/state-of-ai/2026#fig-V.9",
+   "date": "2026-11-30"
+  },
+  {
+   "figure": "95%",
+   "text": "of 455 people building with voice AI had been frustrated by a voice agent at some point. AssemblyAI, which ran the survey, sells to this group.",
+   "source": "AssemblyAI",
+   "url": "https://www.assemblyai.com/voice-agent-report",
+   "date": "2026-02"
+  },
+  {
+   "figure": "200,000+",
+   "text": "calls a day handled by Bolna, a voice agent platform built for India.",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/01/20/bolna-nabs-6-3-million-from-general-catalyst-for-its-india-focused-voice-orchestration-platform/",
+   "date": "2026-01-20"
+  }
+ ]
+}

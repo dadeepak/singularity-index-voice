@@ -1,0 +1,18 @@
+[
+ {"name": "Cekura", "url": "https://benchmarks.cekura.ai/about", "measures": "TTS and STT speed, accuracy and price; speech-to-speech turn-taking, safety and emotional intelligence"},
+ {"name": "Coval", "url": "https://benchmarks.coval.ai/", "measures": "TTS, STT and speech-to-speech speed and accuracy, rerun around the clock"},
+ {"name": "Voice of India", "url": "https://voiceofindia.ai/", "measures": "STT on real phone calls in 15 Indian languages; blind votes on Hindi voices"},
+ {"name": "τ-voice (Sierra)", "url": "https://taubench.com/", "measures": "Customer service tasks completed by voice agents"},
+ {"name": "EVA (ServiceNow)", "url": "https://github.com/ServiceNow/eva", "measures": "Voice agent accuracy and experience"},
+ {"name": "Pipecat", "url": "https://github.com/pipecat-ai/stt-benchmark", "measures": "Streaming STT errors and speed inside a voice agent"},
+ {"name": "aiewf-eval (Daily)", "url": "https://github.com/kwindla/aiewf-eval", "measures": "Long conversations with language and speech models"},
+ {"name": "Open ASR Leaderboard", "url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard", "measures": "Transcription of recorded audio, by Hugging Face"},
+ {"name": "VoiceBench", "url": "https://matthewcym.github.io/VoiceBench/", "measures": "Quality of answers to spoken questions"},
+ {"name": "Picovoice", "url": "https://github.com/Picovoice/speech-to-text-benchmark", "measures": "STT errors and TTS speed, by a vendor that also competes"},
+ {"name": "AssemblyAI", "url": "https://www.assemblyai.com/benchmarks", "measures": "STT errors, by a vendor that also competes"},
+ {"name": "Artificial Analysis", "url": "https://artificialanalysis.ai/text-to-speech/models", "measures": "TTS, STT and speech-to-speech quality, speed and price", "why": "Its terms do not allow its results to be republished without a licence.", "murf": "Lists Falcon 2.1, Falcon 2 and Speech Gen 2"},
+ {"name": "OpenRouter", "url": "https://openrouter.ai/rankings/speech", "measures": "Which speech and transcription models developers use most", "why": "Its terms do not allow its rankings to be copied. Its published annual report is cited above.", "murf": "See the site"},
+ {"name": "TTS Arena V2", "url": "https://tts-agi-tts-arena-v2.hf.space/leaderboard", "measures": "Blind votes on English voices", "why": "Its terms do not allow automated reading and protect its rankings.", "murf": "See the site"},
+ {"name": "Murf Falcon benchmarks", "url": "https://murf.ai/falcon/benchmarks", "measures": "TTS speed by region, run by Murf", "why": "Its figures appear only in images, and Murf ran the tests itself.", "murf": "Run by Murf"},
+ {"name": "Full-Duplex-Bench", "url": "https://github.com/DanielLin94144/Full-Duplex-Bench", "measures": "How speech models handle interruptions and overlap", "why": "It publishes test code and papers but no maintained ranking.", "murf": "No ranking to list it"}
+]

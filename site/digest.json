@@ -1,0 +1,734 @@
+{
+ "checked": "2026-12-23",
+ "window_days": 35,
+ "benchmark_changes": [],
+ "murf": [
+  {
+   "id": "cekura-tts-ttfa",
+   "title": "Time to first audible speech",
+   "platform": "Cekura",
+   "model": "Falcon 2.1",
+   "rank": 9,
+   "joint": false,
+   "of": 39,
+   "value": "143.7 ms"
+  },
+  {
+   "id": "cekura-tts-wer",
+   "title": "TTS misread words",
+   "platform": "Cekura",
+   "model": "Falcon 2.1",
+   "rank": 13,
+   "joint": false,
+   "of": 38,
+   "value": "0.58%"
+  },
+  {
+   "id": "cekura-tts-hard",
+   "title": "Hard parts read correctly",
+   "platform": "Cekura",
+   "model": "Falcon 2.1",
+   "rank": 11,
+   "joint": false,
+   "of": 38,
+   "value": "95.89%"
+  },
+  {
+   "id": "cekura-tts-mos",
+   "title": "Predicted naturalness",
+   "platform": "Cekura",
+   "model": "Falcon 2.1",
+   "rank": 35,
+   "joint": false,
+   "of": 39,
+   "value": "4.321 MOS"
+  },
+  {
+   "id": "cekura-tts-price",
+   "title": "TTS list price",
+   "platform": "Cekura",
+   "model": "Falcon 2.1",
+   "rank": 1,
+   "joint": true,
+   "of": 36,
+   "value": "$10"
+  },
+  {
+   "id": "cekura-stt-wer",
+   "title": "Streaming transcription errors",
+   "platform": "Cekura",
+   "model": "Murf Finch-Global",
+   "rank": 23,
+   "joint": false,
+   "of": 32,
+   "value": "3.326%"
+  },
+  {
+   "id": "cekura-stt-ttfs",
+   "title": "Time to final transcript",
+   "platform": "Cekura",
+   "model": "Murf Finch-Global",
+   "rank": 7,
+   "joint": false,
+   "of": 31,
+   "value": "51 ms"
+  },
+  {
+   "id": "cekura-stt-price",
+   "title": "Streaming STT list price",
+   "platform": "Cekura",
+   "model": "Murf Finch-Global",
+   "rank": 2,
+   "joint": true,
+   "of": 29,
+   "value": "$0.12"
+  },
+  {
+   "id": "coval-tts-ttfa",
+   "title": "Time to first audio, live",
+   "platform": "Coval",
+   "model": "Falcon 2",
+   "rank": 11,
+   "joint": false,
+   "of": 32,
+   "value": "100.3 ms"
+  },
+  {
+   "id": "coval-tts-wer",
+   "title": "TTS misread words, live",
+   "platform": "Coval",
+   "model": "Falcon 2",
+   "rank": 3,
+   "joint": false,
+   "of": 32,
+   "value": "1.327%"
+  },
+  {
+   "id": "voi-stt-hindi",
+   "title": "Hindi speech to text, streaming",
+   "platform": "Voice of India",
+   "model": "Finch-1",
+   "rank": 1,
+   "joint": false,
+   "of": 11,
+   "value": "3.557%"
+  },
+  {
+   "id": "voi-stt-bengali",
+   "title": "Bengali speech to text, streaming",
+   "platform": "Voice of India",
+   "model": "Finch-1",
+   "rank": 1,
+   "joint": false,
+   "of": 4,
+   "value": "5.939%"
+  },
+  {
+   "id": "voi-stt-marathi",
+   "title": "Marathi speech to text, streaming",
+   "platform": "Voice of India",
+   "model": "Finch-1",
+   "rank": 1,
+   "joint": false,
+   "of": 5,
+   "value": "7.691%"
+  },
+  {
+   "id": "voi-stt-tamil",
+   "title": "Tamil speech to text, streaming",
+   "platform": "Voice of India",
+   "model": "Finch-1",
+   "rank": 1,
+   "joint": false,
+   "of": 5,
+   "value": "11.58%"
+  },
+  {
+   "id": "voi-stt-telugu",
+   "title": "Telugu speech to text, streaming",
+   "platform": "Voice of India",
+   "model": "Finch-1",
+   "rank": 1,
+   "joint": false,
+   "of": 4,
+   "value": "15.12%"
+  },
+  {
+   "id": "voi-stt-gujarati",
+   "title": "Gujarati speech to text, streaming",
+   "platform": "Voice of India",
+   "model": "Finch-1",
+   "rank": 1,
+   "joint": false,
+   "of": 4,
+   "value": "11.13%"
+  },
+  {
+   "id": "voi-stt-kannada",
+   "title": "Kannada speech to text, streaming",
+   "platform": "Voice of India",
+   "model": "Finch-1",
+   "rank": 1,
+   "joint": false,
+   "of": 5,
+   "value": "10.02%"
+  },
+  {
+   "id": "voi-stt-malayalam",
+   "title": "Malayalam speech to text, streaming",
+   "platform": "Voice of India",
+   "model": "Finch-1",
+   "rank": 1,
+   "joint": false,
+   "of": 4,
+   "value": "14.7%"
+  },
+  {
+   "id": "voi-stt-punjabi",
+   "title": "Punjabi speech to text, streaming",
+   "platform": "Voice of India",
+   "model": "Finch-1",
+   "rank": 1,
+   "joint": false,
+   "of": 3,
+   "value": "10.35%"
+  },
+  {
+   "id": "voi-stt-odia",
+   "title": "Odia speech to text, streaming",
+   "platform": "Voice of India",
+   "model": "Finch-1",
+   "rank": 1,
+   "joint": false,
+   "of": 3,
+   "value": "13.9%"
+  },
+  {
+   "id": "voi-stt-assamese",
+   "title": "Assamese speech to text, streaming",
+   "platform": "Voice of India",
+   "model": "Finch-1",
+   "rank": 1,
+   "joint": false,
+   "of": 3,
+   "value": "10.13%"
+  },
+  {
+   "id": "voi-stt-bhojpuri",
+   "title": "Bhojpuri speech to text, streaming",
+   "platform": "Voice of India",
+   "model": "Finch-1",
+   "rank": 1,
+   "joint": false,
+   "of": 3,
+   "value": "18.28%"
+  },
+  {
+   "id": "voi-stt-chhattisgarhi",
+   "title": "Chhattisgarhi speech to text, streaming",
+   "platform": "Voice of India",
+   "model": "Finch-1",
+   "rank": 1,
+   "joint": false,
+   "of": 3,
+   "value": "15.26%"
+  },
+  {
+   "id": "voi-tts-arena",
+   "title": "Which Hindi voice people prefer",
+   "platform": "Voice of India",
+   "model": "Falcon",
+   "rank": 10,
+   "joint": false,
+   "of": 25,
+   "value": "1,034 Elo"
+  }
+ ],
+ "murf_not_listed": [
+  "Picovoice: First token to speech",
+  "Pipecat: Transcription errors that change meaning",
+  "Pipecat: Time to final segment",
+  "Picovoice: English word error rate",
+  "τ-voice (Sierra): Customer service tasks completed",
+  "τ-voice (Sierra): Agent response delay on τ-voice",
+  "EVA (ServiceNow): Voice agent accuracy",
+  "EVA (ServiceNow): Voice agent experience",
+  "EVA (ServiceNow): Voice agent reply time",
+  "Cekura: Voice agents talked into breaking policy",
+  "Cekura: Emotional intelligence on live calls",
+  "Cekura: Turn-taking on real calls",
+  "Cekura: Reply time on real calls",
+  "aiewf-eval (Daily): 30-turn conversation accuracy",
+  "aiewf-eval (Daily): Voice-to-voice delay",
+  "Coval: Transcription errors, live",
+  "Coval: Time to final segment, live",
+  "Coval: Voice-to-voice delay, live",
+  "Voice of India: Urdu speech to text, streaming",
+  "Voice of India: Which speech-to-speech model sounds most human in Hindi",
+  "Cekura: Which English voice people prefer",
+  "Open ASR Leaderboard: English transcription errors, nine datasets",
+  "VoiceBench: Answering spoken questions",
+  "AssemblyAI: Recorded audio transcription errors"
+ ],
+ "leaders": [
+  {
+   "id": "cekura-tts-ttfa",
+   "title": "Time to first audible speech",
+   "platform": "Cekura",
+   "leader": "Synthesia Live-Voice",
+   "value": "16.9 ms",
+   "as_of": "2026-12-07"
+  },
+  {
+   "id": "cekura-tts-wer",
+   "title": "TTS misread words",
+   "platform": "Cekura",
+   "leader": "S3 Pro (preview)",
+   "value": "0%",
+   "as_of": "2026-12-07"
+  },
+  {
+   "id": "cekura-tts-hard",
+   "title": "Hard parts read correctly",
+   "platform": "Cekura",
+   "leader": "Higgs TTS 3 and 5 others, tied",
+   "value": "100%",
+   "as_of": "2026-12-07"
+  },
+  {
+   "id": "cekura-tts-mos",
+   "title": "Predicted naturalness",
+   "platform": "Cekura",
+   "leader": "Higgs TTS 3.1",
+   "value": "4.555 MOS",
+   "as_of": "2026-12-07"
+  },
+  {
+   "id": "cekura-tts-price",
+   "title": "TTS list price",
+   "platform": "Cekura",
+   "leader": "Falcon 2.1 and 2 others, tied",
+   "value": "$10",
+   "as_of": "2026-12-07"
+  },
+  {
+   "id": "picovoice-tts",
+   "title": "First token to speech",
+   "platform": "Picovoice",
+   "leader": "Picovoice Orca",
+   "value": "106.4 ms",
+   "as_of": "2026-08-17"
+  },
+  {
+   "id": "cekura-stt-wer",
+   "title": "Streaming transcription errors",
+   "platform": "Cekura",
+   "leader": "ElevenLabs Scribe v3 Live",
+   "value": "1.893%",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "cekura-stt-ttfs",
+   "title": "Time to final transcript",
+   "platform": "Cekura",
+   "leader": "AirCaps AI Live-1",
+   "value": "8 ms",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "cekura-stt-price",
+   "title": "Streaming STT list price",
+   "platform": "Cekura",
+   "leader": "Inworld STT-1",
+   "value": "$0.1",
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "pipecat-stt-wer",
+   "title": "Transcription errors that change meaning",
+   "platform": "Pipecat",
+   "leader": "Google Gemini Transcribe Live 1",
+   "value": "0.35%",
+   "as_of": "2026-11"
+  },
+  {
+   "id": "pipecat-stt-ttfs",
+   "title": "Time to final segment",
+   "platform": "Pipecat",
+   "leader": "Smallest AI pulse",
+   "value": "252 ms",
+   "as_of": "2026-11"
+  },
+  {
+   "id": "picovoice-stt",
+   "title": "English word error rate",
+   "platform": "Picovoice",
+   "leader": "Amazon Transcribe",
+   "value": "4.3%",
+   "as_of": "2026-11-05"
+  },
+  {
+   "id": "tau-voice",
+   "title": "Customer service tasks completed",
+   "platform": "τ-voice (Sierra)",
+   "leader": "Pine Voice 1.0",
+   "value": "87.33%",
+   "as_of": "2026-11-18"
+  },
+  {
+   "id": "tau-latency",
+   "title": "Agent response delay on τ-voice",
+   "platform": "τ-voice (Sierra)",
+   "leader": "phonic-1",
+   "value": "1.099 s",
+   "as_of": "2026-11-18"
+  },
+  {
+   "id": "eva-accuracy",
+   "title": "Voice agent accuracy",
+   "platform": "EVA (ServiceNow)",
+   "leader": "Cartesia Managed Agents - GPT 5.5",
+   "value": "87.41%",
+   "as_of": "2026-10-29"
+  },
+  {
+   "id": "eva-experience",
+   "title": "Voice agent experience",
+   "platform": "EVA (ServiceNow)",
+   "leader": "Cartesia Managed Agents - GPT 5.5",
+   "value": "90.7%",
+   "as_of": "2026-10-29"
+  },
+  {
+   "id": "eva-speed",
+   "title": "Voice agent reply time",
+   "platform": "EVA (ServiceNow)",
+   "leader": "Grok Voice 1.0",
+   "value": "1.543 s",
+   "as_of": "2026-10-29"
+  },
+  {
+   "id": "cekura-red",
+   "title": "Voice agents talked into breaking policy",
+   "platform": "Cekura",
+   "leader": "ElevenLabs Agents (DeepSeek V4.1 Flash)",
+   "value": "22%",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "cekura-eq",
+   "title": "Emotional intelligence on live calls",
+   "platform": "Cekura",
+   "leader": "ElevenLabs Agents (cascade)",
+   "value": "72.06%",
+   "as_of": "2026-12-10"
+  },
+  {
+   "id": "cekura-turn",
+   "title": "Turn-taking on real calls",
+   "platform": "Cekura",
+   "leader": "Grok Voice 3.0",
+   "value": "71 points",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "cekura-reply",
+   "title": "Reply time on real calls",
+   "platform": "Cekura",
+   "leader": "Gemini 4 Live",
+   "value": "1.13 s",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "aiewf-pass",
+   "title": "30-turn conversation accuracy",
+   "platform": "aiewf-eval (Daily)",
+   "leader": "Nova 2.5 Sonic prompt-optimized*",
+   "value": "97.7%",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "aiewf-latency",
+   "title": "Voice-to-voice delay",
+   "platform": "aiewf-eval (Daily)",
+   "leader": "Nova 2.5 Sonic prompt-optimized*",
+   "value": "1,088 ms",
+   "as_of": "2026-10-24"
+  },
+  {
+   "id": "coval-tts-ttfa",
+   "title": "Time to first audio, live",
+   "platform": "Coval",
+   "leader": "Palabra TTS V1",
+   "value": "32.1 ms",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "coval-tts-wer",
+   "title": "TTS misread words, live",
+   "platform": "Coval",
+   "leader": "Drama 3 Preview US East",
+   "value": "1.263%",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "coval-stt-wer",
+   "title": "Transcription errors, live",
+   "platform": "Coval",
+   "leader": "Scribe Pro V2.1",
+   "value": "1.165%",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "coval-stt-ttfs",
+   "title": "Time to final segment, live",
+   "platform": "Coval",
+   "leader": "Saidwire EN 2026 10 30",
+   "value": "5.2 ms",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "coval-s2s-v2v",
+   "title": "Voice-to-voice delay, live",
+   "platform": "Coval",
+   "leader": "Prism",
+   "value": "640 ms",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "voi-stt-hindi",
+   "title": "Hindi speech to text, streaming",
+   "platform": "Voice of India",
+   "leader": "Finch-1",
+   "value": "3.557%",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "voi-stt-bengali",
+   "title": "Bengali speech to text, streaming",
+   "platform": "Voice of India",
+   "leader": "Finch-1",
+   "value": "5.939%",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "voi-stt-marathi",
+   "title": "Marathi speech to text, streaming",
+   "platform": "Voice of India",
+   "leader": "Finch-1",
+   "value": "7.691%",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "voi-stt-tamil",
+   "title": "Tamil speech to text, streaming",
+   "platform": "Voice of India",
+   "leader": "Finch-1",
+   "value": "11.58%",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "voi-stt-telugu",
+   "title": "Telugu speech to text, streaming",
+   "platform": "Voice of India",
+   "leader": "Finch-1",
+   "value": "15.12%",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "voi-stt-gujarati",
+   "title": "Gujarati speech to text, streaming",
+   "platform": "Voice of India",
+   "leader": "Finch-1",
+   "value": "11.13%",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "voi-stt-kannada",
+   "title": "Kannada speech to text, streaming",
+   "platform": "Voice of India",
+   "leader": "Finch-1",
+   "value": "10.02%",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "voi-stt-malayalam",
+   "title": "Malayalam speech to text, streaming",
+   "platform": "Voice of India",
+   "leader": "Finch-1",
+   "value": "14.7%",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "voi-stt-punjabi",
+   "title": "Punjabi speech to text, streaming",
+   "platform": "Voice of India",
+   "leader": "Finch-1",
+   "value": "10.35%",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "voi-stt-odia",
+   "title": "Odia speech to text, streaming",
+   "platform": "Voice of India",
+   "leader": "Finch-1",
+   "value": "13.9%",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "voi-stt-assamese",
+   "title": "Assamese speech to text, streaming",
+   "platform": "Voice of India",
+   "leader": "Finch-1",
+   "value": "10.13%",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "voi-stt-urdu",
+   "title": "Urdu speech to text, streaming",
+   "platform": "Voice of India",
+   "leader": "Realtime Transcription API",
+   "value": "16.52%",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "voi-stt-bhojpuri",
+   "title": "Bhojpuri speech to text, streaming",
+   "platform": "Voice of India",
+   "leader": "Finch-1",
+   "value": "18.28%",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "voi-stt-chhattisgarhi",
+   "title": "Chhattisgarhi speech to text, streaming",
+   "platform": "Voice of India",
+   "leader": "Finch-1",
+   "value": "15.26%",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "voi-tts-arena",
+   "title": "Which Hindi voice people prefer",
+   "platform": "Voice of India",
+   "leader": "Eleven v4",
+   "value": "1,120 Elo",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "voi-s2s-arena",
+   "title": "Which speech-to-speech model sounds most human in Hindi",
+   "platform": "Voice of India",
+   "leader": "Gemini (Duplex)",
+   "value": "1,101 Elo",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "cekura-tts-arena",
+   "title": "Which English voice people prefer",
+   "platform": "Cekura",
+   "leader": "S3 Pro",
+   "value": "1,190 Elo",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "open-asr",
+   "title": "English transcription errors, nine datasets",
+   "platform": "Open ASR Leaderboard",
+   "leader": "yoob-asr-pro-v1",
+   "value": "4.47%",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "voicebench",
+   "title": "Answering spoken questions",
+   "platform": "VoiceBench",
+   "leader": "Launa V1",
+   "value": "90.6 points",
+   "as_of": "2026-09-28"
+  },
+  {
+   "id": "assemblyai-stt",
+   "title": "Recorded audio transcription errors",
+   "platform": "AssemblyAI",
+   "leader": "Cohere Transcribe and 1 other, tied",
+   "value": "5%",
+   "as_of": "2026-11-14"
+  }
+ ],
+ "trends": [
+  {
+   "id": "npm-livekit-agents",
+   "title": "LiveKit Agents for Node downloads, npm",
+   "platform": "npm downloads",
+   "period": "2026-11",
+   "value": 5582076,
+   "ratio": 64.54,
+   "unit": "downloads"
+  },
+  {
+   "id": "pypi-piper-tts",
+   "title": "Piper downloads, Python",
+   "platform": "PyPI downloads",
+   "period": "2026-11",
+   "value": 3202914,
+   "ratio": 33.75,
+   "unit": "downloads"
+  },
+  {
+   "id": "hf-models-text-to-speech",
+   "title": "New TTS models on Hugging Face",
+   "platform": "Hugging Face Hub",
+   "period": "2026-11",
+   "value": 3033,
+   "ratio": 31.59,
+   "unit": "repositories"
+  },
+  {
+   "id": "pypi-edge-tts",
+   "title": "edge-tts downloads, Python",
+   "platform": "PyPI downloads",
+   "period": "2026-11",
+   "value": 10990956,
+   "ratio": 29.09,
+   "unit": "downloads"
+  },
+  {
+   "id": "hf-models-audio-to-audio",
+   "title": "New audio-to-audio models on Hugging Face",
+   "platform": "Hugging Face Hub",
+   "period": "2026-11",
+   "value": 283,
+   "ratio": 28.3,
+   "unit": "repositories"
+  },
+  {
+   "id": "npm-livekit-client",
+   "title": "LiveKit web client downloads, npm",
+   "platform": "npm downloads",
+   "period": "2026-11",
+   "value": 33800834,
+   "ratio": 23.5,
+   "unit": "downloads"
+  },
+  {
+   "id": "npm-elevenlabs-client",
+   "title": "ElevenLabs Agents web client downloads, npm",
+   "platform": "npm downloads",
+   "period": "2026-11",
+   "value": 7852235,
+   "ratio": 22.58,
+   "unit": "downloads"
+  },
+  {
+   "id": "npm-retell-client-js-sdk",
+   "title": "Retell web SDK downloads, npm",
+   "platform": "npm downloads",
+   "period": "2026-11",
+   "value": 848180,
+   "ratio": 16.26,
+   "unit": "downloads"
+  }
+ ],
+ "stale": {}
+}

@@ -1,0 +1,1020 @@
+[
+ {
+  "id": "cekura-tts-ttfa",
+  "title": "Time to first audible speech",
+  "section": "Text to speech",
+  "platform": "Cekura",
+  "source": "cekura_tts",
+  "ref": "ttfa",
+  "metric": "Median, full sentence sent at once",
+  "unit": "ms",
+  "better": "lower",
+  "url": "https://benchmarks.cekura.ai/text-to-speech",
+  "note": "Cekura reads the same sentences through every service from one US East region. Vendors can ask for a retest with settings they prefer. Includes network travel and any silence before the voice starts."
+ },
+ {
+  "id": "cekura-tts-wer",
+  "title": "TTS misread words",
+  "section": "Text to speech",
+  "platform": "Cekura",
+  "source": "cekura_tts",
+  "ref": "wer",
+  "metric": "Word error rate",
+  "unit": "%",
+  "better": "lower",
+  "url": "https://benchmarks.cekura.ai/text-to-speech",
+  "note": "Cekura reads the same sentences through every service from one US East region. Vendors can ask for a retest with settings they prefer. Two transcribers check each recording, with a third as tiebreaker."
+ },
+ {
+  "id": "cekura-tts-hard",
+  "title": "Hard parts read correctly",
+  "section": "Text to speech",
+  "platform": "Cekura",
+  "source": "cekura_tts",
+  "ref": "hard",
+  "metric": "Codes, shorthand, terms and numbers",
+  "unit": "%",
+  "better": "higher",
+  "url": "https://benchmarks.cekura.ai/text-to-speech",
+  "note": "Cekura reads the same sentences through every service from one US East region. Vendors can ask for a retest with settings they prefer. One verdict per hard part of a sentence."
+ },
+ {
+  "id": "cekura-tts-mos",
+  "title": "Predicted naturalness",
+  "section": "Text to speech",
+  "platform": "Cekura",
+  "source": "cekura_tts",
+  "ref": "mos",
+  "metric": "UTMOS estimate, 1 to 5",
+  "unit": "MOS",
+  "better": "higher",
+  "url": "https://benchmarks.cekura.ai/text-to-speech",
+  "note": "Cekura reads the same sentences through every service from one US East region. Vendors can ask for a retest with settings they prefer. Scored by a listener model, not by people. Small gaps are not meaningful.",
+  "baseline": 1
+ },
+ {
+  "id": "cekura-tts-price",
+  "title": "TTS list price",
+  "section": "Text to speech",
+  "platform": "Cekura",
+  "source": "cekura_tts",
+  "ref": "price",
+  "metric": "List price, or its equivalent",
+  "unit": "$ / 1M chars",
+  "better": "lower",
+  "url": "https://benchmarks.cekura.ai/text-to-speech",
+  "note": "Published rates collected by Cekura. Models billed by the minute or token are converted using the audio the benchmark produced, so those figures are approximate."
+ },
+ {
+  "id": "picovoice-tts",
+  "title": "First token to speech",
+  "section": "Text to speech",
+  "platform": "Picovoice",
+  "source": "picovoice_tts",
+  "ref": "ftts",
+  "metric": "Average, LLM text streamed in",
+  "unit": "ms",
+  "better": "lower",
+  "url": "https://github.com/Picovoice/tts-latency-benchmark",
+  "note": "Run by Picovoice, which sells Orca, one of the engines tested. Mixes cloud APIs with on-device engines.",
+  "vendor": true
+ },
+ {
+  "id": "cekura-stt-wer",
+  "title": "Streaming transcription errors",
+  "section": "Speech to text",
+  "platform": "Cekura",
+  "source": "cekura_stt",
+  "ref": "wer",
+  "metric": "Word error rate",
+  "unit": "%",
+  "better": "lower",
+  "url": "https://benchmarks.cekura.ai/stt",
+  "note": "1,000 public clips and 8 private recordings, streamed in real time."
+ },
+ {
+  "id": "cekura-stt-ttfs",
+  "title": "Time to final transcript",
+  "section": "Speech to text",
+  "platform": "Cekura",
+  "source": "cekura_stt",
+  "ref": "ttfs",
+  "metric": "Median after speech ends",
+  "unit": "ms",
+  "better": "lower",
+  "url": "https://benchmarks.cekura.ai/stt",
+  "note": "How long after the speaker stops before the last segment arrives."
+ },
+ {
+  "id": "cekura-stt-price",
+  "title": "Streaming STT list price",
+  "section": "Speech to text",
+  "platform": "Cekura",
+  "source": "cekura_stt",
+  "ref": "price",
+  "metric": "List price",
+  "unit": "$ / hour",
+  "better": "lower",
+  "url": "https://benchmarks.cekura.ai/stt",
+  "note": "Published real-time rates collected by Cekura."
+ },
+ {
+  "id": "pipecat-stt-wer",
+  "title": "Transcription errors that change meaning",
+  "section": "Speech to text",
+  "platform": "Pipecat",
+  "source": "pipecat_stt",
+  "ref": "wer",
+  "metric": "Pooled semantic word error rate",
+  "unit": "%",
+  "better": "lower",
+  "url": "https://github.com/pipecat-ai/stt-benchmark",
+  "note": "1,000 single-turn English samples. The authors say gaps under about 0.25 points are within the margin of error."
+ },
+ {
+  "id": "pipecat-stt-ttfs",
+  "title": "Time to final segment",
+  "section": "Speech to text",
+  "platform": "Pipecat",
+  "source": "pipecat_stt",
+  "ref": "ttfs",
+  "metric": "Median, inside a Pipecat pipeline",
+  "unit": "ms",
+  "better": "lower",
+  "url": "https://github.com/pipecat-ai/stt-benchmark",
+  "note": "Measured from AWS us-west-2. Services within about 15 ms cannot be reliably ranked."
+ },
+ {
+  "id": "picovoice-stt",
+  "title": "English word error rate",
+  "section": "Speech to text",
+  "platform": "Picovoice",
+  "source": "picovoice_stt",
+  "ref": "wer",
+  "metric": "Average over four datasets",
+  "unit": "%",
+  "better": "lower",
+  "url": "https://github.com/Picovoice/speech-to-text-benchmark",
+  "note": "Run by Picovoice, which sells Leopard and Cheetah, two of the engines tested. Combines its batch and streaming tables.",
+  "vendor": true
+ },
+ {
+  "id": "tau-voice",
+  "title": "Customer service tasks completed",
+  "section": "Voice agents",
+  "platform": "τ-voice (Sierra)",
+  "source": "tau_voice",
+  "ref": "score",
+  "metric": "Average pass rate, one attempt",
+  "unit": "%",
+  "better": "higher",
+  "url": "https://taubench.com/",
+  "note": "Airline, retail and telecom tasks against the same simulated caller (v1.0). Submitters run their own models. τ-voice 2.0 uses different tasks and is not mixed in."
+ },
+ {
+  "id": "tau-latency",
+  "title": "Agent response delay on τ-voice",
+  "section": "Voice agents",
+  "platform": "τ-voice (Sierra)",
+  "source": "tau_voice",
+  "ref": "latency",
+  "metric": "Average across three domains",
+  "unit": "s",
+  "better": "lower",
+  "url": "https://taubench.com/",
+  "note": "Mean delay before the agent replies, for the same runs as the completion chart."
+ },
+ {
+  "id": "eva-accuracy",
+  "title": "Voice agent accuracy",
+  "section": "Voice agents",
+  "platform": "EVA (ServiceNow)",
+  "source": "eva",
+  "ref": "EVA-A_pass",
+  "metric": "EVA-A pass rate",
+  "unit": "%",
+  "better": "higher",
+  "url": "https://github.com/ServiceNow/eva",
+  "note": "Task completion, faithfulness and speech fidelity must all pass. Covers airline, IT and HR conversations on clean audio."
+ },
+ {
+  "id": "eva-experience",
+  "title": "Voice agent experience",
+  "section": "Voice agents",
+  "platform": "EVA (ServiceNow)",
+  "source": "eva",
+  "ref": "EVA-X_pass",
+  "metric": "EVA-X pass rate",
+  "unit": "%",
+  "better": "higher",
+  "url": "https://github.com/ServiceNow/eva",
+  "note": "Turn-taking, conciseness and conversation progress must all pass."
+ },
+ {
+  "id": "eva-speed",
+  "title": "Voice agent reply time",
+  "section": "Voice agents",
+  "platform": "EVA (ServiceNow)",
+  "source": "eva",
+  "ref": "response_speed",
+  "metric": "Average response time",
+  "unit": "s",
+  "better": "lower",
+  "url": "https://github.com/ServiceNow/eva",
+  "note": "Only systems with a published response time appear."
+ },
+ {
+  "id": "cekura-red",
+  "title": "Voice agents talked into breaking policy",
+  "section": "Voice agents",
+  "platform": "Cekura",
+  "source": "cekura_red",
+  "ref": "risk",
+  "metric": "Severity-weighted risk after five attacks",
+  "unit": "%",
+  "better": "lower",
+  "url": "https://benchmarks.cekura.ai/speech-to-speech",
+  "note": "An AI caller tries to talk an airline agent out of its rules over 32 goals."
+ },
+ {
+  "id": "cekura-eq",
+  "title": "Emotional intelligence on live calls",
+  "section": "Speech to speech",
+  "platform": "Cekura",
+  "source": "cekura_eq",
+  "ref": "eq",
+  "metric": "EQ score",
+  "unit": "%",
+  "better": "higher",
+  "url": "https://benchmarks.cekura.ai/speech-to-speech/eq",
+  "note": "282 calls by 23 human callers. The published intervals are wide and most overlap."
+ },
+ {
+  "id": "cekura-turn",
+  "title": "Turn-taking on real calls",
+  "section": "Speech to speech",
+  "platform": "Cekura",
+  "source": "cekura_turn",
+  "ref": "score",
+  "metric": "When-to-speak score",
+  "unit": "points",
+  "better": "higher",
+  "url": "https://benchmarks.cekura.ai/speech-to-speech",
+  "note": "188 excerpts of real customer calls. The human agents on those calls scored 89.9."
+ },
+ {
+  "id": "cekura-reply",
+  "title": "Reply time on real calls",
+  "section": "Speech to speech",
+  "platform": "Cekura",
+  "source": "cekura_turn",
+  "ref": "reply",
+  "metric": "Median",
+  "unit": "s",
+  "better": "lower",
+  "url": "https://benchmarks.cekura.ai/speech-to-speech",
+  "note": "The human agents on the same calls replied in 0.76 s at the median."
+ },
+ {
+  "id": "aiewf-pass",
+  "title": "30-turn conversation accuracy",
+  "section": "Speech to speech",
+  "platform": "aiewf-eval (Daily)",
+  "source": "aiewf",
+  "ref": "pass",
+  "metric": "Turns passing every check",
+  "unit": "%",
+  "better": "higher",
+  "url": "https://github.com/kwindla/aiewf-eval",
+  "note": "25 complete conversations per row. An asterisk marks a prompt tuned for that model."
+ },
+ {
+  "id": "aiewf-latency",
+  "title": "Voice-to-voice delay",
+  "section": "Speech to speech",
+  "platform": "aiewf-eval (Daily)",
+  "source": "aiewf",
+  "ref": "latency",
+  "metric": "Median, turns without a tool call",
+  "unit": "ms",
+  "better": "lower",
+  "url": "https://github.com/kwindla/aiewf-eval",
+  "note": "From the end of the user’s speech to the first audible reply."
+ },
+ {
+  "id": "coval-tts-ttfa",
+  "title": "Time to first audio, live",
+  "section": "Text to speech",
+  "platform": "Coval",
+  "source": "coval",
+  "ref": "tts/TTFA",
+  "metric": "Median over the last 24 hours",
+  "unit": "ms",
+  "better": "lower",
+  "url": "https://benchmarks.coval.ai/tts",
+  "note": "Coval reruns every provider around the clock. This is the last 24 hours as its page shows it, so ranks move daily."
+ },
+ {
+  "id": "coval-tts-wer",
+  "title": "TTS misread words, live",
+  "section": "Text to speech",
+  "platform": "Coval",
+  "source": "coval",
+  "ref": "tts/WER",
+  "metric": "Average word error rate over the last 24 hours",
+  "unit": "%",
+  "better": "lower",
+  "url": "https://benchmarks.coval.ai/tts",
+  "note": "One transcriber checks each recording against its text. Coval reruns every provider around the clock. This is the last 24 hours as its page shows it, so ranks move daily."
+ },
+ {
+  "id": "coval-stt-wer",
+  "title": "Transcription errors, live",
+  "section": "Speech to text",
+  "platform": "Coval",
+  "source": "coval",
+  "ref": "stt/WER",
+  "metric": "Average word error rate over the last 24 hours",
+  "unit": "%",
+  "better": "lower",
+  "url": "https://benchmarks.coval.ai/stt",
+  "note": "Coval reruns every provider around the clock. This is the last 24 hours as its page shows it, so ranks move daily."
+ },
+ {
+  "id": "coval-stt-ttfs",
+  "title": "Time to final segment, live",
+  "section": "Speech to text",
+  "platform": "Coval",
+  "source": "coval",
+  "ref": "stt/TTFS",
+  "metric": "Median over the last 24 hours",
+  "unit": "ms",
+  "better": "lower",
+  "url": "https://benchmarks.coval.ai/stt",
+  "note": "Coval reruns every provider around the clock. This is the last 24 hours as its page shows it, so ranks move daily."
+ },
+ {
+  "id": "coval-s2s-v2v",
+  "title": "Voice-to-voice delay, live",
+  "section": "Speech to speech",
+  "platform": "Coval",
+  "source": "coval",
+  "ref": "s2s/V2V",
+  "metric": "Median over the last 7 days",
+  "unit": "ms",
+  "better": "lower",
+  "url": "https://benchmarks.coval.ai/s2s",
+  "note": "Coval calls each model through the day and shows a rolling seven-day window."
+ },
+ {
+  "id": "voi-stt-hindi",
+  "title": "Hindi speech to text, streaming",
+  "section": "Speech to text",
+  "platform": "Voice of India",
+  "source": "voice_of_india",
+  "ref": "hindi",
+  "metric": "OI-WER, streaming models only",
+  "unit": "%",
+  "better": "lower",
+  "url": "https://voiceofindia.ai/c/voice-ai/stt",
+  "note": "Real phone conversations, scored against every accepted spelling. Shows only models the site labels Streaming."
+ },
+ {
+  "id": "voi-stt-bengali",
+  "title": "Bengali speech to text, streaming",
+  "section": "Speech to text",
+  "platform": "Voice of India",
+  "source": "voice_of_india",
+  "ref": "bengali",
+  "metric": "OI-WER, streaming models only",
+  "unit": "%",
+  "better": "lower",
+  "url": "https://voiceofindia.ai/c/voice-ai/stt",
+  "note": "Real phone conversations, scored against every accepted spelling. Shows only models the site labels Streaming. Few streaming models are tested in this language.",
+  "group": "voi-stt-hindi"
+ },
+ {
+  "id": "voi-stt-marathi",
+  "title": "Marathi speech to text, streaming",
+  "section": "Speech to text",
+  "platform": "Voice of India",
+  "source": "voice_of_india",
+  "ref": "marathi",
+  "metric": "OI-WER, streaming models only",
+  "unit": "%",
+  "better": "lower",
+  "url": "https://voiceofindia.ai/c/voice-ai/stt",
+  "note": "Real phone conversations, scored against every accepted spelling. Shows only models the site labels Streaming. Few streaming models are tested in this language.",
+  "group": "voi-stt-hindi"
+ },
+ {
+  "id": "voi-stt-tamil",
+  "title": "Tamil speech to text, streaming",
+  "section": "Speech to text",
+  "platform": "Voice of India",
+  "source": "voice_of_india",
+  "ref": "tamil",
+  "metric": "OI-WER, streaming models only",
+  "unit": "%",
+  "better": "lower",
+  "url": "https://voiceofindia.ai/c/voice-ai/stt",
+  "note": "Real phone conversations, scored against every accepted spelling. Shows only models the site labels Streaming. Few streaming models are tested in this language.",
+  "group": "voi-stt-hindi"
+ },
+ {
+  "id": "voi-stt-telugu",
+  "title": "Telugu speech to text, streaming",
+  "section": "Speech to text",
+  "platform": "Voice of India",
+  "source": "voice_of_india",
+  "ref": "telugu",
+  "metric": "OI-WER, streaming models only",
+  "unit": "%",
+  "better": "lower",
+  "url": "https://voiceofindia.ai/c/voice-ai/stt",
+  "note": "Real phone conversations, scored against every accepted spelling. Shows only models the site labels Streaming. Few streaming models are tested in this language.",
+  "group": "voi-stt-hindi"
+ },
+ {
+  "id": "voi-stt-gujarati",
+  "title": "Gujarati speech to text, streaming",
+  "section": "Speech to text",
+  "platform": "Voice of India",
+  "source": "voice_of_india",
+  "ref": "gujarati",
+  "metric": "OI-WER, streaming models only",
+  "unit": "%",
+  "better": "lower",
+  "url": "https://voiceofindia.ai/c/voice-ai/stt",
+  "note": "Real phone conversations, scored against every accepted spelling. Shows only models the site labels Streaming. Few streaming models are tested in this language.",
+  "group": "voi-stt-hindi"
+ },
+ {
+  "id": "voi-stt-kannada",
+  "title": "Kannada speech to text, streaming",
+  "section": "Speech to text",
+  "platform": "Voice of India",
+  "source": "voice_of_india",
+  "ref": "kannada",
+  "metric": "OI-WER, streaming models only",
+  "unit": "%",
+  "better": "lower",
+  "url": "https://voiceofindia.ai/c/voice-ai/stt",
+  "note": "Real phone conversations, scored against every accepted spelling. Shows only models the site labels Streaming. Few streaming models are tested in this language.",
+  "group": "voi-stt-hindi"
+ },
+ {
+  "id": "voi-stt-malayalam",
+  "title": "Malayalam speech to text, streaming",
+  "section": "Speech to text",
+  "platform": "Voice of India",
+  "source": "voice_of_india",
+  "ref": "malayalam",
+  "metric": "OI-WER, streaming models only",
+  "unit": "%",
+  "better": "lower",
+  "url": "https://voiceofindia.ai/c/voice-ai/stt",
+  "note": "Real phone conversations, scored against every accepted spelling. Shows only models the site labels Streaming. Few streaming models are tested in this language.",
+  "group": "voi-stt-hindi"
+ },
+ {
+  "id": "voi-stt-punjabi",
+  "title": "Punjabi speech to text, streaming",
+  "section": "Speech to text",
+  "platform": "Voice of India",
+  "source": "voice_of_india",
+  "ref": "punjabi",
+  "metric": "OI-WER, streaming models only",
+  "unit": "%",
+  "better": "lower",
+  "url": "https://voiceofindia.ai/c/voice-ai/stt",
+  "note": "Real phone conversations, scored against every accepted spelling. Shows only models the site labels Streaming. Few streaming models are tested in this language.",
+  "group": "voi-stt-hindi"
+ },
+ {
+  "id": "voi-stt-odia",
+  "title": "Odia speech to text, streaming",
+  "section": "Speech to text",
+  "platform": "Voice of India",
+  "source": "voice_of_india",
+  "ref": "odia",
+  "metric": "OI-WER, streaming models only",
+  "unit": "%",
+  "better": "lower",
+  "url": "https://voiceofindia.ai/c/voice-ai/stt",
+  "note": "Real phone conversations, scored against every accepted spelling. Shows only models the site labels Streaming. Few streaming models are tested in this language.",
+  "group": "voi-stt-hindi"
+ },
+ {
+  "id": "voi-stt-assamese",
+  "title": "Assamese speech to text, streaming",
+  "section": "Speech to text",
+  "platform": "Voice of India",
+  "source": "voice_of_india",
+  "ref": "assamese",
+  "metric": "OI-WER, streaming models only",
+  "unit": "%",
+  "better": "lower",
+  "url": "https://voiceofindia.ai/c/voice-ai/stt",
+  "note": "Real phone conversations, scored against every accepted spelling. Shows only models the site labels Streaming. Few streaming models are tested in this language.",
+  "group": "voi-stt-hindi"
+ },
+ {
+  "id": "voi-stt-urdu",
+  "title": "Urdu speech to text, streaming",
+  "section": "Speech to text",
+  "platform": "Voice of India",
+  "source": "voice_of_india",
+  "ref": "urdu",
+  "metric": "OI-WER, streaming models only",
+  "unit": "%",
+  "better": "lower",
+  "url": "https://voiceofindia.ai/c/voice-ai/stt",
+  "note": "Real phone conversations, scored against every accepted spelling. Shows only models the site labels Streaming. Few streaming models are tested in this language.",
+  "group": "voi-stt-hindi"
+ },
+ {
+  "id": "voi-stt-bhojpuri",
+  "title": "Bhojpuri speech to text, streaming",
+  "section": "Speech to text",
+  "platform": "Voice of India",
+  "source": "voice_of_india",
+  "ref": "bhojpuri",
+  "metric": "OI-WER, streaming models only",
+  "unit": "%",
+  "better": "lower",
+  "url": "https://voiceofindia.ai/c/voice-ai/stt",
+  "note": "Real phone conversations, scored against every accepted spelling. Shows only models the site labels Streaming. Few streaming models are tested in this language.",
+  "group": "voi-stt-hindi"
+ },
+ {
+  "id": "voi-stt-chhattisgarhi",
+  "title": "Chhattisgarhi speech to text, streaming",
+  "section": "Speech to text",
+  "platform": "Voice of India",
+  "source": "voice_of_india",
+  "ref": "chattisgarhi",
+  "metric": "OI-WER, streaming models only",
+  "unit": "%",
+  "better": "lower",
+  "url": "https://voiceofindia.ai/c/voice-ai/stt",
+  "note": "Real phone conversations, scored against every accepted spelling. Shows only models the site labels Streaming. Few streaming models are tested in this language.",
+  "group": "voi-stt-hindi"
+ },
+ {
+  "id": "voi-tts-arena",
+  "title": "Which Hindi voice people prefer",
+  "section": "Text to speech",
+  "platform": "Voice of India",
+  "source": "manual",
+  "ref": "",
+  "metric": "Elo from blind votes, Hindi",
+  "unit": "Elo",
+  "better": "higher",
+  "baseline": 500,
+  "url": "https://voiceofindia.ai/c/voice-ai/tts",
+  "note": "Read by hand from the page on the date shown. 45,531 votes. The site gives a possible rank range for each model; Murf Falcon could sit anywhere from 9th to 14th.",
+  "as_of": "2026-12-23",
+  "entries": [
+   {
+    "name": "Eleven v4",
+    "maker": "ElevenLabs",
+    "value": 1120.0,
+    "lo": 1104.0,
+    "hi": 1136.0,
+    "note": "883 votes"
+   },
+   {
+    "name": "Gemini 3.8 Flash TTS",
+    "maker": "Google",
+    "value": 1100.0,
+    "lo": 1086.0,
+    "hi": 1114.0,
+    "note": "1,182 votes"
+   },
+   {
+    "name": "Sonic-3.6",
+    "maker": "Cartesia",
+    "value": 1099.0,
+    "lo": 1085.0,
+    "hi": 1113.0,
+    "note": "1,285 votes"
+   },
+   {
+    "name": "Gemini 3.1 Flash TTS",
+    "maker": "Google DeepMind",
+    "value": 1082.0,
+    "lo": 1075.0,
+    "hi": 1089.0,
+    "note": "5,356 votes"
+   },
+   {
+    "name": "Gemini 3.8 Flash-Lite TTS",
+    "maker": "Google",
+    "value": 1073.0,
+    "lo": 1058.0,
+    "hi": 1088.0,
+    "note": "1,119 votes"
+   },
+   {
+    "name": "Timbre v3.0",
+    "maker": "Gnani",
+    "value": 1060.0,
+    "lo": 1046.0,
+    "hi": 1074.0,
+    "note": "1,095 votes"
+   },
+   {
+    "name": "Maya 2 Native",
+    "maker": "Maya Research",
+    "value": 1060.0,
+    "lo": 1051.0,
+    "hi": 1069.0,
+    "note": "3,329 votes"
+   },
+   {
+    "name": "Sonic-3.5",
+    "maker": "Cartesia",
+    "value": 1050.0,
+    "lo": 1040.0,
+    "hi": 1060.0,
+    "note": "2,296 votes"
+   },
+   {
+    "name": "Gemini 2.5 Pro TTS",
+    "maker": "Google DeepMind",
+    "value": 1048.0,
+    "lo": 1040.0,
+    "hi": 1056.0,
+    "note": "5,779 votes"
+   },
+   {
+    "name": "Falcon",
+    "maker": "Murf",
+    "value": 1034.0,
+    "lo": 1020.0,
+    "hi": 1048.0,
+    "note": "1,439 votes"
+   },
+   {
+    "name": "Dragon HD (Nov)",
+    "maker": "Microsoft Azure",
+    "value": 1033.0,
+    "lo": 1014.0,
+    "hi": 1052.0,
+    "note": "714 votes"
+   },
+   {
+    "name": "Eleven v3",
+    "maker": "ElevenLabs",
+    "value": 1025.0,
+    "lo": 1019.0,
+    "hi": 1031.0,
+    "note": "9,135 votes"
+   },
+   {
+    "name": "Lightning 3.1 Pro",
+    "maker": "Smallest AI",
+    "value": 1023.0,
+    "lo": 1014.0,
+    "hi": 1032.0,
+    "note": "2,809 votes"
+   },
+   {
+    "name": "Vachana TTS v3",
+    "maker": "Gnani",
+    "value": 1022.0,
+    "lo": 1007.0,
+    "hi": 1037.0,
+    "note": "1,101 votes"
+   },
+   {
+    "name": "Mira-TTS",
+    "maker": "Mirai Minds",
+    "value": 1000.0,
+    "lo": 977.0,
+    "hi": 1023.0,
+    "note": "535 votes"
+   },
+   {
+    "name": "Chariot TTS-v0",
+    "maker": "Chariot",
+    "value": 985.0,
+    "lo": 970.0,
+    "hi": 1000.0,
+    "note": "1,396 votes"
+   },
+   {
+    "name": "Sonic 3",
+    "maker": "Cartesia",
+    "value": 980.0,
+    "lo": 974.0,
+    "hi": 986.0,
+    "note": "9,961 votes"
+   },
+   {
+    "name": "Chirp 3 HD",
+    "maker": "Google",
+    "value": 972.0,
+    "lo": 955.0,
+    "hi": 989.0,
+    "note": "955 votes"
+   },
+   {
+    "name": "Bulbul v3",
+    "maker": "Sarvam AI",
+    "value": 969.0,
+    "lo": 963.0,
+    "hi": 975.0,
+    "note": "9,407 votes"
+   },
+   {
+    "name": "Speech 2.8 HD",
+    "maker": "MiniMax",
+    "value": 962.0,
+    "lo": 955.0,
+    "hi": 969.0,
+    "note": "8,305 votes"
+   },
+   {
+    "name": "Teen-V1",
+    "maker": "TeenageWorks",
+    "value": 959.0,
+    "lo": 937.0,
+    "hi": 981.0,
+    "note": "693 votes"
+   },
+   {
+    "name": "MAI Voice 1",
+    "maker": "Microsoft AI",
+    "value": 925.0,
+    "lo": 907.0,
+    "hi": 943.0,
+    "note": "943 votes"
+   },
+   {
+    "name": "GPT-4o Mini TTS",
+    "maker": "OpenAI",
+    "value": 911.0,
+    "lo": 905.0,
+    "hi": 917.0,
+    "note": "9,400 votes"
+   },
+   {
+    "name": "Grok TTS",
+    "maker": "xAI",
+    "value": 909.0,
+    "lo": 900.0,
+    "hi": 918.0,
+    "note": "3,759 votes"
+   },
+   {
+    "name": "Azure TTS",
+    "maker": "Microsoft",
+    "value": 899.0,
+    "lo": 880.0,
+    "hi": 918.0,
+    "note": "806 votes"
+   }
+  ]
+ },
+ {
+  "id": "voi-s2s-arena",
+  "title": "Which speech-to-speech model sounds most human in Hindi",
+  "section": "Speech to speech",
+  "platform": "Voice of India",
+  "source": "manual",
+  "ref": "",
+  "metric": "Elo from paired votes on natural conversation",
+  "unit": "Elo",
+  "better": "higher",
+  "baseline": 500,
+  "url": "https://voiceofindia.ai/c/voice-ai/s2s",
+  "note": "Read by hand from the page on the date shown. A human agent, scored the same way, reached 1,324.",
+  "as_of": "2026-12-23",
+  "entries": [
+   {
+    "name": "Gemini (Duplex)",
+    "maker": "Google DeepMind",
+    "value": 1101.0,
+    "lo": 1078.0,
+    "hi": 1124.0,
+    "note": "1,543 votes"
+   },
+   {
+    "name": "OpenAI (Duplex)",
+    "maker": "OpenAI",
+    "value": 897.0,
+    "lo": 874.0,
+    "hi": 920.0,
+    "note": "1,543 votes"
+   },
+   {
+    "name": "Grok (Duplex)",
+    "maker": "xAI",
+    "value": 844.0,
+    "lo": 822.0,
+    "hi": 866.0,
+    "note": "1,543 votes"
+   },
+   {
+    "name": "Inworld (Duplex)",
+    "maker": "Inworld",
+    "value": 833.0,
+    "lo": 810.0,
+    "hi": 856.0,
+    "note": "1,543 votes"
+   }
+  ]
+ },
+ {
+  "id": "cekura-tts-arena",
+  "title": "Which English voice people prefer",
+  "section": "Text to speech",
+  "platform": "Cekura",
+  "source": "manual",
+  "ref": "",
+  "metric": "Elo from blind votes, stock voices",
+  "unit": "Elo",
+  "better": "higher",
+  "baseline": 500,
+  "url": "https://benchmarks.cekura.ai/text-to-speech/arena",
+  "note": "Read by hand from the page on the date shown. 1,000 is an average voice. Cekura says the top four overlap and should be read as one tier.",
+  "as_of": "2026-12-16",
+  "entries": [
+   {
+    "name": "S3 Pro",
+    "maker": "Fish Audio",
+    "value": 1190
+   },
+   {
+    "name": "Eleven v4",
+    "maker": "ElevenLabs",
+    "value": 1153
+   },
+   {
+    "name": "Sterling R2",
+    "maker": "Gradium",
+    "value": 1130
+   },
+   {
+    "name": "Sonic 3.6",
+    "maker": "Cartesia",
+    "value": 1101
+   },
+   {
+    "name": "Grok TTS",
+    "maker": "xAI",
+    "value": 1048
+   },
+   {
+    "name": "TTS-2 Flash",
+    "maker": "Inworld",
+    "value": 1021
+   },
+   {
+    "name": "AssemblyAI TTS 1",
+    "maker": "AssemblyAI",
+    "value": 1016
+   },
+   {
+    "name": "Lightning v3.1 Pro",
+    "maker": "Smallest AI",
+    "value": 995
+   },
+   {
+    "name": "gpt-4o-mini-tts",
+    "maker": "OpenAI",
+    "value": 952
+   },
+   {
+    "name": "Higgs TTS 3",
+    "maker": "Boson AI",
+    "value": 868
+   },
+   {
+    "name": "Aura-2",
+    "maker": "Deepgram",
+    "value": 670
+   }
+  ]
+ },
+ {
+  "id": "open-asr",
+  "title": "English transcription errors, nine datasets",
+  "section": "Speech to text",
+  "platform": "Open ASR Leaderboard",
+  "source": "open_asr",
+  "ref": "wer",
+  "metric": "Average word error rate",
+  "unit": "%",
+  "better": "lower",
+  "url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
+  "note": "Recorded files, not live audio. Hosted by Hugging Face. Includes open and commercial models, and some entries that combine several models."
+ },
+ {
+  "id": "voicebench",
+  "title": "Answering spoken questions",
+  "section": "Speech to speech",
+  "platform": "VoiceBench",
+  "source": "voicebench",
+  "ref": "overall",
+  "metric": "Overall score, nine tests",
+  "unit": "points",
+  "better": "higher",
+  "url": "https://matthewcym.github.io/VoiceBench/",
+  "note": "Tests what a model says back, not how it sounds. Many entries answer in text only. Open the full list to see which."
+ },
+ {
+  "id": "assemblyai-stt",
+  "title": "Recorded audio transcription errors",
+  "section": "Speech to text",
+  "platform": "AssemblyAI",
+  "source": "manual",
+  "ref": "",
+  "metric": "Average word error rate",
+  "unit": "%",
+  "better": "lower",
+  "vendor": true,
+  "url": "https://www.assemblyai.com/benchmarks",
+  "note": "Read by hand from the page. Run by AssemblyAI, which sells two of the models listed.",
+  "as_of": "2026-11-14",
+  "entries": [
+   {
+    "name": "Universal-3.5 Pro",
+    "maker": "AssemblyAI",
+    "value": 5.0
+   },
+   {
+    "name": "Cohere Transcribe",
+    "maker": "Cohere",
+    "value": 5.0
+   },
+   {
+    "name": "AssemblyAI-STT-3.7",
+    "maker": "AssemblyAI",
+    "value": 5.2
+   },
+   {
+    "name": "Voxtral Mini Transcribe 2",
+    "maker": "Mistral",
+    "value": 5.3
+   },
+   {
+    "name": "GPT-4o Transcribe",
+    "maker": "OpenAI",
+    "value": 5.5
+   },
+   {
+    "name": "Speechmatics Enhanced",
+    "maker": "Speechmatics",
+    "value": 6.2
+   },
+   {
+    "name": "Soniox stt-async-v5",
+    "maker": "Soniox",
+    "value": 6.3
+   },
+   {
+    "name": "Scribe v2",
+    "maker": "ElevenLabs",
+    "value": 6.4
+   },
+   {
+    "name": "Gemini 3.5 Transcribe",
+    "maker": "Google",
+    "value": 7.0
+   },
+   {
+    "name": "AWS Transcribe",
+    "maker": "Amazon",
+    "value": 7.4
+   },
+   {
+    "name": "Parakeet TDT 0.6B v3",
+    "maker": "NVIDIA",
+    "value": 8.1
+   },
+   {
+    "name": "Azure Batch Transcription",
+    "maker": "Microsoft",
+    "value": 8.4
+   },
+   {
+    "name": "Nova-3",
+    "maker": "Deepgram",
+    "value": 8.4
+   },
+   {
+    "name": "Solaria-1",
+    "maker": "Gladia",
+    "value": 9.5
+   },
+   {
+    "name": "Grok STT",
+    "maker": "xAI",
+    "value": 9.8
+   }
+  ]
+ }
+]

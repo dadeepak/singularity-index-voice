@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice Singularity Index</title>
+  <meta name="claude:search" content="A dashboard of charts tracking voice AI: text to speech, speech to text, speech to speech and voice agents. Benchmarks from 11 platforms sit beside developer activity, downloads, research and adoption, with Murf marked on every benchmark. White cards under a coral band, with search, section filters and a source on every chart.">
+  <meta name="description" content="Is voice AI accelerating? Benchmarks, developer activity, research and adoption for text to speech, speech to text, speech to speech and voice agents.">
+  <meta name="theme-color" content="#ff7452">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="band field">
+    <nav aria-label="Page">
+      <a class="brand" href="#top"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 11v6M8.5 6v16M14 2v24M19.5 8v12M25 11.5v5"/></svg>Voice Singularity Index</a>
+      <span><a href="#murf">Murf</a><a href="#charts">Charts</a><a href="#method">Method</a></span>
+    </nav>
+    <div class="lead">
+      <div>
+        <h1 id="top">Is voice accelerating?</h1>
+        <p id="finding"></p>
+        <dl id="figures"></dl>
+      </div>
+      <figure>
+        <figcaption><b>Customer service tasks a voice agent completes</b><span>τ-voice, percent of tasks, one attempt. Each dot is a new best score.</span></figcaption>
+        <div id="hero" class="plot"></div>
+      </figure>
+    </div>
+  </header>
+  <main>
+    <section class="band" id="murf">
+      <div class="heading"><h2 id="murf-title">Murf across the benchmarks</h2><p id="murf-intro"></p></div>
+      <div id="strips"></div>
+      <details id="absent"><summary></summary><ul></ul></details>
+    </section>
+    <section class="band tint" id="developers">
+      <div class="heading"><h2 id="dev-title">Voice projects against GitHub overall</h2>
+      <p>US developers pushing to public projects with each topic, relative to Q4 2024. The dashed line is every GitHub account in the US.</p></div>
+      <div id="overview" class="plot"></div>
+      <div id="overview-legend" class="legend"></div>
+    </section>
+    <section class="band" id="reports">
+      <div class="heading"><h2>What founders, investors and surveys report</h2>
+      <p>Self-reported or surveyed figures, collected by hand. Each links to its source.</p></div>
+      <ul id="facts"></ul>
+    </section>
+    <section class="band" id="charts">
+      <div class="heading"><h2 id="charts-title">All charts</h2></div>
+      <div class="tools">
+        <div id="sections" role="group" aria-label="Filter by section"></div>
+        <select id="platform" aria-label="Filter by source"><option value="">Every source</option></select>
+        <input id="search" type="search" placeholder="Search charts and models" aria-label="Search charts and models" autocomplete="off">
+      </div>
+      <p id="count" role="status"></p>
+      <div id="grid"></div>
+    </section>
+    <section class="band" id="platforms">
+      <div class="heading"><h2>Where the rankings come from</h2>
+      <p>Every platform followed here, including those that can only be linked to.</p></div>
+      <div class="scroll"><table class="directory"><thead><tr><th scope="col">Platform</th><th scope="col">What it measures</th><th scope="col">On this page</th><th scope="col">Murf</th></tr></thead><tbody></tbody></table></div>
+    </section>
+    <section class="band tint" id="agent">
+      <div class="heading"><h2>Have your agent watch it</h2>
+      <p>Paste this into Claude or any agent that can schedule tasks. It reads one short file each month and tells you what moved.</p></div>
+      <pre id="prompt"></pre>
+      <button id="copy-prompt">Copy prompt</button>
+    </section>
+    <section class="band" id="method">
+      <div class="heading"><h2>How to read this</h2></div>
+      <div class="columns">
+        <div><h3>Benchmarks</h3><p>Every figure is the benchmark publisher’s own. We copy it, rank it and link to it. Ranks compare models inside one benchmark only, because each uses its own audio, location and scoring. Tied values share a rank.</p></div>
+        <div><h3>Murf</h3><p>Murf is marked wherever a benchmark includes it, whether the result is good or bad. Where it is missing, the chart says “Murf not listed”. That means only that the publisher has not listed it. Murf was chosen by this site’s maintainer, so read the selection accordingly.</p></div>
+        <div><h3>Trends</h3><p>Trends show complete months, quarters or years. A gap in a GitHub topic line means fewer than 100 developers, which GitHub withholds. Downloads include automated builds. No chart here shows what caused a change.</p></div>
+        <div><h3>Updates</h3><p>A weekly job checks every automatic source. If one fails, the last good values stay and the chart says “saved data”. Founder and survey figures, and the few rankings whose note says “read by hand”, change only when someone updates them.</p></div>
+      </div>
+      <p id="sources-line"></p>
+    </section>
+  </main>
+  <footer class="band field"><p>Inspired by <a href="https://singularity-index.org/">Will DePue’s Singularity Index</a> and <a href="https://paraschopra.github.io/singularity-index-india/">Paras Chopra’s index for India</a>. Independent of both, and of every benchmark shown.</p><p id="checked"></p></footer>
+  <dialog aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" aria-label="Close">Close</button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+  <div id="tip" role="status" hidden></div>
+  <noscript>The charts need JavaScript. The data is in <a href="data.js">data.js</a>.</noscript>
+  <script src="data.js"></script>
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
