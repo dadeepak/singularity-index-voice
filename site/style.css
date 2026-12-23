@@ -26,32 +26,34 @@ h3 { font-size: 17px; line-height: 1.25; font-weight: 650; }
 svg { display: block; max-width: 100%; }
 svg text { font: 13px "Instrument Sans", system-ui, sans-serif; fill: var(--soft); font-variant-numeric: tabular-nums; }
 
-nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: clamp(24px, 3vw, 44px); }
+nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: clamp(20px, 2.4vw, 34px); }
 nav a { text-decoration: none; padding: 10px 0; }
 nav a:hover { text-decoration: underline; }
 nav span { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; }
 .brand svg { width: 26px; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
 header.band { padding-top: 18px; padding-bottom: clamp(20px, 3vw, 36px); }
-.lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px clamp(28px, 5vw, 72px); align-items: end; margin-bottom: 24px; }
-#finding { margin-top: 18px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.42; max-width: 34em; }
+.lead, .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 27%); gap: 18px clamp(28px, 3.4vw, 48px); } .lead { align-items: center; margin-bottom: clamp(24px, 2.6vw, 34px); } .lead h1 { grid-column: 1 / -1; }
+#finding { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.42; max-width: 40em; }
 figcaption b, .figcaption b { display: block; font-size: 18px; line-height: 1.3; }
 figcaption span, .figcaption span { display: block; font-size: 14px; }
 .field svg text { fill: var(--on-field); }
 .y-title { font-size: 13px; margin: 10px 0 2px; }
 #line { min-height: 300px; margin-top: 6px; }
+.hero { align-items: start; } #index figcaption b { line-height: 44px; } #index figcaption span, .inside p { padding-top: 4px; } #index figcaption span { clear: both; }
 #index { position: relative; } #ranges { float: right; display: flex; gap: 2px; margin-left: 24px; } #ranges button { min-height: 44px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: inherit; font-size: 15px; cursor: pointer; } #ranges button:hover { border-color: color-mix(in srgb, currentColor 40%, transparent); } #ranges button[aria-pressed=true] { border-color: currentColor; font-weight: 650; }
 .patch { width: 20px; height: 12px !important; border: 0 !important; background: currentColor; opacity: .22; }
-#factors { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; margin-top: 16px; padding-block: 1px; overflow: hidden; }
-#factors button { box-shadow: 0 0 0 1px color-mix(in srgb, var(--on-field) 25%, var(--field)); display: block; text-align: left; padding: 10px 12px 8px; border: 0; background: var(--field); color: inherit; cursor: pointer; }
-#factors button:hover { background: color-mix(in srgb, var(--field) 88%, var(--on-field)); } #factors button[aria-pressed=true] { background: color-mix(in srgb, var(--field) 80%, var(--on-field)); box-shadow: inset 0 0 0 2px var(--on-field); }
-#factors button { position: relative; } #factors .mark { position: absolute; right: 12px; bottom: 11px; } .swatch { display: inline-block; vertical-align: middle; margin-right: 8px; } #factors .swatch { margin: 0; }
+.inside h2 { font-size: 18px; line-height: 44px; letter-spacing: 0; } .inside p { text-wrap: balance; display: flex; justify-content: space-between; gap: 16px; font-size: 14px; } .inside p span { text-align: right; }
+#factors { margin-top: 8px; border-bottom: 1px solid color-mix(in srgb, var(--on-field) 30%, var(--field)); }
+#factors button { display: grid; grid-template-columns: 26px minmax(0, 1fr) 72px 2.5em; align-items: center; gap: 0 10px; width: 100%; min-height: 42px; padding: 4px 8px 4px 6px; border: 0; border-top: 1px solid color-mix(in srgb, var(--on-field) 30%, var(--field)); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+#factors button:hover { background: color-mix(in srgb, var(--field) 90%, var(--on-field)); } #factors button[aria-pressed=true] { background: color-mix(in srgb, var(--field) 80%, var(--on-field)); }
+#factors .mark { display: grid; place-items: center; height: 18px; } #factors .mark:empty { width: 16px; height: 16px; margin-left: 5px; border: 1.5px solid currentColor; border-radius: 4px; opacity: .7; } .swatch { display: inline-block; vertical-align: middle; margin-right: 8px; } #factors .swatch { margin: 0; }
 #line .laid { font-size: 15px; font-weight: 650; fill: var(--on-field); paint-order: stroke; stroke: var(--field); stroke-width: 5px; stroke-linejoin: round; }
-#factors b { display: block; font-size: 15px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #factors small { font-size: 13px; } #factors .plot { display: block; margin: 6px 0 2px; min-height: 38px; }
-#factor-note { font-size: 14px; margin-top: 10px; min-height: 42px; } #factor-note p + p { margin-top: 4px; } #factor-note button { border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 8px 0; }
+#factors b { font-size: 15.5px; font-weight: 600; line-height: 1.2; } #factors .plot { min-height: 26px; } #factors .lift { text-align: right; font-size: 15px; font-variant-numeric: tabular-nums; }
+#factor-note { font-size: 14px; } #factor-note:not(:empty) { margin-top: 16px; } #factor-note p + p { margin-top: 4px; } #factor-note button { border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 8px 0; }
 
 /* Listening and asking */
-.start { display: flex; flex-wrap: wrap; gap: 12px; }
+.start { display: flex; flex-wrap: wrap; gap: 12px; } @media (min-width: 1001px) { .start .launch { flex: 1 1 100%; justify-content: center; } }
 .launch { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 24px 0 18px; border: 0; border-radius: 26px; background: #161210; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
 .launch:hover { background: #322a27; }
 .launch i { width: 20px; height: 20px; background: currentColor; clip-path: polygon(10% 12%, 90% 12%, 90% 28%, 10% 28%, 10% 42%, 90% 42%, 90% 58%, 10% 58%, 10% 72%, 90% 72%, 90% 88%, 10% 88%); }
@@ -232,6 +234,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12
 .about main section { max-width: 1000px; margin-bottom: clamp(36px, 5vw, 60px); } .about h2 { margin-bottom: 12px; } .about main p, .about main li { font-size: 17px; max-width: 74ch; margin-bottom: 10px; } .about main h3 { margin: 18px 0 6px; } .duties h3 { font-size: 20px; margin-top: 0 !important; } .about .directory { font-size: 15px; } @media (min-width: 761px) { #measures-list td:last-child { width: 15%; } #measures-list th { width: 26%; } } .about h1 { font-size: clamp(36px, 5vw, 60px); }
 .plain-page main { padding-top: 24px; } .plain-page h1 { font-size: clamp(32px, 4vw, 52px); margin-bottom: 12px; } .plain-page h2 { margin: 48px 0 8px; } .plain-page h3 { margin: 30px 0 4px; } .plain-page main p { color: var(--soft); max-width: 90ch; margin-bottom: 6px; }
 
+@media (max-width: 1000px) { .lead, .hero { grid-template-columns: minmax(0, 1fr); } .start { max-width: 560px; } #factors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; } }
 @media (max-width: 860px) {
   .lead, .split, .split.even, .finding, .region { grid-template-columns: minmax(0, 1fr); }
   .tools { grid-template-columns: minmax(0, 1fr); }
@@ -248,7 +251,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12
 }
 @media (max-width: 600px) {
   nav { flex-wrap: wrap; } nav span { gap: 0 14px; font-size: 15px; }
-  #ranges { float: none; margin: 0 0 8px -14px; } #measures :is(th, td):nth-last-child(1), #rules td:last-child { display: none; } #measures small { white-space: normal; } #factors { grid-template-columns: repeat(3, minmax(0, 1fr)); } #factors button { padding: 8px 8px 6px; } #factors b { font-size: 13px; white-space: normal; min-height: 32px; } #factors small { font-size: 12px; }
+  #ranges { float: none; margin: 0 0 8px -14px; } #measures :is(th, td):nth-last-child(1), #rules td:last-child { display: none; } #measures small { white-space: normal; } #factors { display: block; } #factors button { min-height: 44px; }
   #region-table, #player-side table { font-size: 14px; } #region-table th, #region-table td { padding: 10px 5px; } #region-table thead th { font-size: 13px; }
   #region-table :is(th, td):nth-child(n+6), #player-side table :is(th, td):nth-child(n+6) { display: none; }
   .gap-row, .scale { grid-template-columns: minmax(9em, 4fr) minmax(0, 5fr) 5.8em; gap: 8px; } .gap-row { padding: 3px 0; }

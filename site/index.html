@@ -23,22 +23,26 @@
       <span><a href="#choose">Benchmarks</a><a href="#regions">Regions</a><a href="#decisions">Advice</a><a href="about.html">About</a></span>
     </nav>
     <div class="lead">
-      <div>
-        <h1 id="top"><!--title-->Voice AI is accelerating<!--/title--></h1>
-        <!--finding--><p id="finding">The index went from 57 to 100 in two years. That is more than a third of all the change on record. One line merges 27 public measures in eleven factors, from research, chips and training data to speech APIs, agents, price and accuracy.</p><!--/finding-->
-      </div>
+      <h1 id="top"><!--title-->Voice AI is accelerating<!--/title--></h1>
+      <!--finding--><p id="finding">The index went from 57 to 100 in two years. That is more than a third of all the change on record. One line merges 27 public measures in eleven factors, from research, chips and training data to speech APIs, agents, price and accuracy.</p><!--/finding-->
       <div class="start">
         <button class="launch"><i aria-hidden="true"></i><span>Open the briefing</span></button>
         <form class="ask" role="search"><input name="question" aria-label="Ask the report a question" placeholder="Ask: which voice is cheapest?" autocomplete="off" maxlength="200"><button type="button" class="mic" aria-label="Ask by voice" aria-pressed="false" hidden></button><button class="send">Ask</button></form>
       </div>
     </div>
-    <figure id="index">
-      <div id="ranges" role="group" aria-label="Years shown"></div>
-      <figcaption><b>All of voice AI in one line</b><span><!--read-->100 is the highest month so far, not a finish line. Count only the eight measures with the longest history, and the last two years hold 29% of the change.<!--/read--> <a href="about.html#method">How it is made</a></span></figcaption>
-      <div id="line" class="plot"></div>
-      <div id="factors" role="group" aria-label="Factors in the index"></div>
-      <p id="factor-note" role="status">Pick up to four factors to lay their lines over the index.</p>
-    </figure>
+    <div class="hero">
+      <figure id="index">
+        <div id="ranges" role="group" aria-label="Years shown"></div>
+        <figcaption><b>All of voice AI in one line</b><span><!--read-->100 is the highest month so far, not a finish line. Count only the eight measures with the longest history, and the last two years hold 29% of the change.<!--/read--> <a href="about.html#method">How it is made</a></span></figcaption>
+        <div id="line" class="plot"></div>
+      </figure>
+      <section class="inside" aria-labelledby="inside">
+        <h2 id="inside">The factors inside it</h2>
+        <p>Pick up to four to lay over the line.<span>Points added in two years</span></p>
+        <div id="factors"></div>
+      </section>
+    </div>
+    <div id="factor-note" role="status"></div>
   </header>
   <main>
     <section class="band" id="moved" data-chapter="moved">

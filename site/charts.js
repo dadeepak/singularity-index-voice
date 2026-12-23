@@ -264,7 +264,7 @@
   function spark(host, all, years) {
     draw(host, width => {
       const values = years ? all.slice(-1 - 12 * years) : all;
-      const height = 38, X = i => i / (values.length - 1) * (width - 6) + 1, Y = v => height - 4 - v / 100 * (height - 8);
+      const height = 26, X = i => i / (values.length - 1) * (width - 6) + 1, Y = v => height - 4 - v / 100 * (height - 8);
       let d = ""; values.forEach((v, i) => { if (v != null) d += `${d ? "L" : "M"}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`; });
       const end = values.findLastIndex(v => v != null);
       host.replaceChildren((s => { s.append(node("line", { x1: 0, x2: width, y1: height - 2, y2: height - 2, stroke: "currentColor", "stroke-opacity": .35 }), node("path", { d, fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linejoin": "round" }), node("circle", { cx: X(end), cy: Y(values[end]), r: 3, fill: "currentColor" })); return s; })(node("svg", { width, height, "aria-hidden": "true" })));

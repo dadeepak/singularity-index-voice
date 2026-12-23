@@ -33,7 +33,7 @@
 
   // ---- first screen: one line, and the factors inside it
   let years = 5;
-  const picks = SLOTS.map(() => null), note = $("factor-note"), hint = note.textContent, paint = () => index($("line"), data.index, { picks, years }), small = [], tiles = [];
+  const picks = SLOTS.map(() => null), note = $("factor-note"), paint = () => index($("line"), data.index, { picks, years }), small = [], tiles = [];
   function pick(id) {
     const slot = picks.indexOf(id), free = picks.indexOf(null), full = slot < 0 && free < 0;
     if (slot >= 0) picks[slot] = null; else if (!full) picks[free] = id;
@@ -42,12 +42,12 @@
     clear.addEventListener("click", () => { picks.fill(null); pick(); });
     note.replaceChildren(...(shown.length ? [
       ...(full ? [html("p", {}, `${SLOTS.length} at a time, so that the lines stay readable. Unpick one first.`)] : []),
-      ...shown.map(f => html("p", {}, html("b", {}, `${f.name}. `), f.asks + " ", ...f.measures.flatMap((m, i) => [i ? ", " : "", html("a", { href: "#" + m.id }, byId[m.id].title)]), ".")), clear] : [hint]));
+      ...shown.map(f => html("p", {}, html("b", {}, `${f.name}. `), f.asks + " ", ...f.measures.flatMap((m, i) => [i ? ", " : "", html("a", { href: "#" + m.id }, byId[m.id].title)]), ".")), clear] : []));
     paint();
   }
   for (const f of data.index.factors) {
     const plot = html("span", { class: "plot" }), mark = html("span", { class: "mark" });
-    const button = html("button", { "aria-pressed": "false", "aria-label": `${f.name}: ${f.lift >= 0 ? "plus" : "minus"} ${Math.abs(f.lift)} points in two years` }, html("b", {}, f.name), plot, html("small", {}, `${f.lift >= 0 ? "+" : "−"}${Math.abs(f.lift)} in two years`), mark);
+    const button = html("button", { "aria-pressed": "false", "aria-label": `${f.name}: ${f.lift >= 0 ? "plus" : "minus"} ${Math.abs(f.lift)} points in two years` }, mark, html("b", {}, f.name), plot, html("span", { class: "lift" }, `${f.lift >= 0 ? "+" : "−"}${Math.abs(f.lift).toFixed(1)}`));
     button.addEventListener("click", () => pick(f.id));
     tiles.push({ f, button, mark }); $("factors").append(button); small.push(() => spark(plot, f.value, years));
   }
