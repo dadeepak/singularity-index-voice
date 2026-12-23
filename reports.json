@@ -80,28 +80,40 @@
    "text": "people talk to ChatGPT using features such as Voice and Dictation, according to OpenAI.",
    "source": "TechCrunch",
    "url": "https://techcrunch.com/2026/07/08/openai-releases-new-voice-models-for-more-natural-live-conversations/",
-   "date": "2026-07-08"
+   "date": "2026-07-08",
+   "company": true
   },
   {
    "figure": "100M+",
-   "text": "calls a month run on Retell, which reports 4,000 customers and a $100 million annual run rate.",
+   "text": "calls a month run on Retell. It reports 4,000 customers and a $100 million annual run rate, on $4.6 million raised.",
    "source": "Retell AI",
    "url": "https://www.retellai.com/blog/retell-100m-revenue-run-rate",
-   "date": "2026-11-12"
+   "date": "2026-11-12",
+   "company": true
+  },
+  {
+   "id": "tv-noise",
+   "figure": "39% to 9%",
+   "text": "is how far task completion fell when a television played behind the caller, across fourteen agents tested by Veris.",
+   "source": "Veris AI",
+   "url": "https://veris.ai/leaderboard/vamos-pro",
+   "date": "2026-10-12"
   },
   {
    "figure": "15M+",
    "text": "conversations a week handled by ElevenLabs agents, three times February’s level.",
    "source": "ElevenLabs",
    "url": "https://elevenlabs.io/blog/tender-22bn",
-   "date": "2026-09-30"
+   "date": "2026-09-30",
+   "company": true
   },
   {
    "figure": "1M to 5M",
    "text": "calls a day run on Vapi, which says it has passed one billion in total.",
    "source": "TechCrunch",
    "url": "https://techcrunch.com/2026/05/12/vapi-hits-500m-valuation-as-amazon-ring-chose-its-ai-platform-over-40-rivals/",
-   "date": "2026-05-12"
+   "date": "2026-05-12",
+   "company": true
   },
   {
    "figure": "0.07%",
@@ -118,11 +130,45 @@
    "date": "2026-02"
   },
   {
-   "figure": "200,000+",
-   "text": "calls a day handled by Bolna, a voice agent platform built for India.",
-   "source": "TechCrunch",
-   "url": "https://techcrunch.com/2026/01/20/bolna-nabs-6-3-million-from-general-catalyst-for-its-india-focused-voice-orchestration-platform/",
-   "date": "2026-01-20"
+   "figure": "35M",
+   "text": "calls handled by Bolna of India in October 2026, up from about 150,000 a year earlier.",
+   "source": "The CapTable",
+   "url": "https://the-captable.com/2026/11/voice-ai-is-booming-but-can-startups-make-money/",
+   "date": "2026-11-23",
+   "company": true
+  },
+  {
+   "id": "krisp-regions",
+   "figure": "40%",
+   "text": "of 815 customer experience leaders in 12 countries named hiring agents in the right regions and languages as a top challenge. Krisp, which ran the survey, sells voice tools.",
+   "source": "Krisp",
+   "url": "https://krisp.ai/blog/the-2026-state-of-voice-in-cx/",
+   "date": "2026-08-12"
+  },
+  {
+   "figure": "7.4M",
+   "text": "minutes of voice AI conversations in India’s Listen at Scale programme, which Sarvam, EkStep Foundation and AI4Bharat ran with 20 organisations. It reached 5 million people.",
+   "company": true,
+   "source": "Analytics India Magazine",
+   "url": "https://analyticsindiamag.com/ai-features/how-voice-ai-grew-up-in-india-in-2026",
+   "date": "2026-12-11"
+  },
+  {
+   "id": "shop-calls",
+   "figure": "39%",
+   "text": "of 90,777 calls to 232 online shops in November were solved by the AI from start to finish, and 35% went to a person. Consio, which sells the agents, had an AI judge score them.",
+   "source": "Consio Voice AI Index",
+   "url": "https://www.consio.ai/data/ai-voice-agent-benchmarks",
+   "date": "2026-12-01",
+   "company": true
+  },
+  {
+   "id": "india-adoption",
+   "figure": "13%",
+   "text": "of organisations in a Nasscom survey of India had scaled voice AI across several customer journeys. Another 31% ran it in limited production. Krisp, which sells voice tools, co-produced it.",
+   "source": "Analytics India Magazine",
+   "url": "https://analyticsindiamag.com/ai-features/how-voice-ai-grew-up-in-india-in-2026",
+   "date": "2026-12-11"
   }
  ]
 }

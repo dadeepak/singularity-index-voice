@@ -3,8 +3,9 @@ import json
 import re
 import unittest
 from datetime import date
+from html import unescape
 
-from voiceindex import build, digest
+from voiceindex import build, digest, page, story, voice
 
 BOARD = {"unit": "ms", "better": "lower"}
 
@@ -78,8 +79,8 @@ class Digest(unittest.TestCase):
         board = {"title": "T", "platform": "P", "unit": "ms", "history": [
             {"date": "2026-01-01", "n": 9, "leader": "a", "leader_value": 50, "murf": "F", "murf_rank": 4, "murf_value": 90},
             {"date": "2026-03-01", "n": 10, "leader": "b", "leader_value": 40, "murf": "F", "murf_rank": 2, "murf_value": 60}]}
-        lines = digest.board_changes({"x": board}, date(2026, 3, 5))[0]["changes"]
-        self.assertEqual(lines, ["New leader: b (40 ms), was a (50 ms).", "Murf: 2 of 10, was 4 of 9."])
+        moved = digest.board_changes({"x": board}, date(2026, 3, 5))[0]
+        self.assertEqual((moved["changes"], moved["murf"]), (["New leader: b (40 ms), was a (50 ms)."], ["Now 2 of 10, was 4 of 9."]))
         self.assertEqual(digest.board_changes({"x": board}, date(2026, 6, 1)), [])
 
 
@@ -103,6 +104,99 @@ class Snapshot(unittest.TestCase):
         saved = json.loads((build.ROOT / "site" / "digest.json").read_text(encoding="utf-8"))
         self.assertEqual(saved["checked"], self.data["checked"])
         self.assertEqual(len(saved["leaders"]), len(self.data["boards"]))
+
+
+class Stories(unittest.TestCase):
+    data = build.load()
+
+    def test_headlines_soften_when_the_data_turns(self):
+        self.assertEqual(self.data["story"], json.loads(json.dumps(story.Story(self.data).tell())), "run refresh.py: the saved story is old")
+        turned = copy.deepcopy(self.data)
+        for points in turned["regions"]["rows"]["world"]["downloads"].values():
+            for month in points:
+                points[month] = 100
+        told = story.Story(turned).tell()
+        self.assertIn("demand", told["softened"])
+        self.assertEqual(told["chapters"][0]["title"], "How fast voice is growing")
+
+    def test_correlation(self):
+        self.assertAlmostEqual(story.rank_correlation([(1, 10), (2, 20), (3, 40)]), 1)
+        self.assertAlmostEqual(story.rank_correlation([(1, 3), (1, 3), (2, 2), (3, 1)]), -1)
+
+    def test_every_chart_named_in_the_story_exists(self):
+        known = self.data["boards"].keys() | self.data["series"].keys()
+        for chapter in self.data["story"]["chapters"]:
+            named = [c["id"] for c in chapter["charts"] if "id" in c] + [r["id"] for c in chapter["charts"] for r in c.get("rows", []) if "id" in r] + [u[1:] for _, u in chapter["sources"] if u.startswith("#")]
+            self.assertLessEqual(set(named), known, chapter["id"])
+        self.assertLessEqual({a["chart"] for a in self.data["story"]["answers"] if "chart" in a} | {d[2] for r in self.data["story"]["decisions"] for d in r["do"] if d[2]}, known)
+
+    def test_murf_is_only_named_where_it_is_declared(self):
+        """Murf powers the site, so the story may not single it out. It may only appear as any other maker does, tied for a lead."""
+        for chapter in self.data["story"]["chapters"]:
+            self.assertNotIn("Murf", " ".join(chapter["text"] + chapter["so"] + [chapter["title"]]))
+        self.assertIn("Murf powers this site", self.data["story"]["hero"]["note"])
+
+
+class Regions(unittest.TestCase):
+    data = build.load()["regions"]
+
+    def test_three_regions_make_the_world(self):
+        for segment, points in self.data["rows"]["world"]["downloads"].items():
+            month = self.data["month"]
+            self.assertAlmostEqual(sum(self.data["rows"][r]["downloads"][segment][month] for r in ("amer", "emea", "apac")) / points[month], 1, delta=.01, msg=segment)
+
+    def test_every_region_is_measured_and_every_fact_has_a_source(self):
+        self.assertEqual({r["id"] for r in self.data["regions"]}, self.data["rows"].keys())
+        build.check_regions(build.definitions("regions.json"))
+
+
+class Pages(unittest.TestCase):
+    data, site = build.load(), build.ROOT / "site"
+
+    def test_the_page_holds_the_story_without_scripts(self):
+        text = unescape((self.site / "index.html").read_text(encoding="utf-8"))
+        for passage in voice.passages(self.data["story"]):
+            for sentence in re.split(r"(?<=\.) ", passage):
+                self.assertIn(sentence.rstrip("."), text)
+
+    def test_search_engines_get_valid_data(self):
+        text = (self.site / "index.html").read_text(encoding="utf-8")
+        graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)[1])["@graph"]
+        self.assertEqual([g["@type"] for g in graph], ["WebSite", "Dataset", "FAQPage"])
+        self.assertEqual(graph[1]["dateModified"], self.data["checked"])
+        for name in ("canonical", "og:image", "twitter:card", 'name="description"'):
+            self.assertIn(name, text)
+        self.assertTrue((self.site / "card.png").exists())
+        self.assertIn(page.SITE + "rankings.html", (self.site / "sitemap.xml").read_text(encoding="utf-8"))
+        ranked = (self.site / "rankings.html").read_text(encoding="utf-8")
+        self.assertEqual(ranked.count("<section id="), len(self.data["boards"]))
+
+    def test_filling_twice_changes_nothing(self):
+        self.assertEqual(page.fill("<!--a-->old<!--/a-->", "a", "new"), page.fill(page.fill("<!--a-->old<!--/a-->", "a", "new"), "a", "new"))
+        with self.assertRaises(ValueError):
+            page.fill("no markers", "a", "new")
+
+
+class Voice(unittest.TestCase):
+    def test_clips_match_their_files_and_nothing_old_is_left(self):
+        saved, wanted = voice.clips()["clips"], set(voice.passages(build.load()["story"]))
+        self.assertEqual({p.name for p in voice.AUDIO.glob("*.mp3")}, {name for name, _ in saved.values()})
+        self.assertLessEqual(saved.keys(), wanted, "run narrate.py: some clips are no longer said")
+
+    def test_a_wrong_reading_is_noticed(self):
+        script = "The typical service settles its transcript in 123 milliseconds."
+        self.assertGreater(voice.closeness(script, "the typical service settles its transcript in one hundred twenty three milliseconds"), .7)
+        self.assertLess(voice.closeness(script, "a television behind the caller"), .4)
+        self.assertEqual(voice.spoken("On τ³-Voice"), "On Tau Voice.")
+
+    def test_no_key_no_call(self):
+        saved = voice.os.environ.pop("MURF_API_KEY", None)
+        try:
+            with self.assertRaises(voice.VoiceError):
+                voice.say("Hello.")
+        finally:
+            if saved:
+                voice.os.environ["MURF_API_KEY"] = saved
 
 
 if __name__ == "__main__":

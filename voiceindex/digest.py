@@ -32,14 +32,15 @@ def board_changes(boards, today):
             lines.append(f"New leader: {now['leader']} ({amount(now['leader_value'], unit)}), was {before['leader']} ({amount(before['leader_value'], unit)}).")
         elif now["leader_value"] != before["leader_value"]:
             lines.append(f"{now['leader']} still leads, now {amount(now['leader_value'], unit)}, was {amount(before['leader_value'], unit)}.")
+        murf = []
         if "murf" in now and "murf" not in before:
-            lines.append(f"Murf added: {now['murf']}, {now['murf_rank']} of {now['n']}.")
+            murf.append(f"Added: {now['murf']}, {now['murf_rank']} of {now['n']}.")
         elif "murf" in before and "murf" not in now:
-            lines.append("Murf is no longer listed.")
+            murf.append("No longer listed.")
         elif "murf" in now and (now["murf_rank"], now["n"]) != (before["murf_rank"], before["n"]):
-            lines.append(f"Murf: {now['murf_rank']} of {now['n']}, was {before['murf_rank']} of {before['n']}.")
-        if lines:
-            changes.append({"id": key, "title": board["title"], "platform": board["platform"], "changes": lines})
+            murf.append(f"Now {now['murf_rank']} of {now['n']}, was {before['murf_rank']} of {before['n']}.")
+        if lines or murf:
+            changes.append({"id": key, "title": board["title"], "platform": board["platform"], "changes": lines, "murf": murf})
     return changes
 
 
@@ -70,9 +71,13 @@ def leader(board):
 def digest(data, today):
     boards = data["boards"]
     murf = {k: next((e for e in b["entries"] if e.get("murf")), None) for k, b in boards.items()}
+    moved, story = board_changes(boards, today), data.get("story", {})
     return {
         "checked": data["checked"], "window_days": WINDOW,
-        "benchmark_changes": board_changes(boards, today),
+        "findings": [{"id": c["id"], "title": c["title"], "facts": c["text"], "advice": c["so"]} for c in story.get("chapters", [])],
+        "regions": {k: b["text"] for k, b in story.get("briefs", {}).items()},
+        "benchmark_changes": [{k: v for k, v in r.items() if k != "murf"} for r in moved if r["changes"]],
+        "murf_changes": [{"id": r["id"], "title": r["title"], "platform": r["platform"], "changes": r["murf"]} for r in moved if r["murf"]],
         "murf": [{"id": k, "title": boards[k]["title"], "platform": boards[k]["platform"], "model": e["name"], "rank": e["rank"], "joint": tied(boards[k], e) > 0,
                   "of": len(boards[k]["entries"]), "value": amount(e["value"], boards[k]["unit"])} for k, e in murf.items() if e],
         "murf_not_listed": [f"{boards[k]['platform']}: {boards[k]['title']}" for k, e in murf.items() if not e],
@@ -86,17 +91,22 @@ def digest(data, today):
 def markdown(d):
     base = base_url()
     link = lambda row: f"[{row['title']}]({base}#{row['id']})"
-    out = ["# Voice Singularity Index digest", "", f"Checked {d['checked']}. Benchmark changes cover the last {d['window_days']} days.", "", "## Benchmark changes", ""]
+    out = ["# Voice Singularity Index digest", "", f"Checked {d['checked']}. Benchmark changes cover the last {d['window_days']} days. Advice is this site's own reading.", "", "## Findings", ""]
+    out += [f"- [{f['title'].rstrip('.')}]({base}#story-{f['id']}). {' '.join(f['facts'])} Advice: {' '.join(f['advice'])}" for f in d["findings"]]
+    out += ["", "## Regions", ""]
+    out += [f"- [{k.upper() if k != 'world' else 'Worldwide'}]({base}#region-{k}): {' '.join(t)}" for k, t in d["regions"].items()]
+    out += ["", "## Benchmark changes", ""]
     out += [f"- {link(r)}, {r['platform']}: {' '.join(r['changes'])}" for r in d["benchmark_changes"]] or ["None recorded."]
-    out += ["", "## Murf now", ""]
-    out += [f"- {link(r)}, {r['platform']}: {r['model']}, {'joint ' if r['joint'] else ''}{r['rank']} of {r['of']}, {r['value']}" for r in d["murf"]] or ["Not listed anywhere."]
-    out += ["", f"Not listed in {len(d['murf_not_listed'])}: {'; '.join(d['murf_not_listed'])}."] if d["murf_not_listed"] else []
     out += ["", "## Leaders now", ""]
     out += [f"- {link(r)}, {r['platform']}: {r['leader']}, {r['value']} (as of {r['as_of']})" for r in d["leaders"]]
     out += ["", "## Largest moves in twelve months", ""]
     out += [f"- {link(r)}, {r['platform']}: {amount(r['value'], r['unit'])} in {r['period']}, {r['ratio']} times a year earlier" for r in d["trends"]] or ["None."]
     out += ["", "## Stale sources", ""]
     out += [f"- {k}: {v}" for k, v in d["stale"].items()] or ["None."]
+    out += ["", "## Murf, which powers this site", ""]
+    out += [f"- Changed: {link(r)}, {r['platform']}. {' '.join(r['changes'])}" for r in d["murf_changes"]]
+    out += [f"- {link(r)}, {r['platform']}: {r['model']}, {'joint ' if r['joint'] else ''}{r['rank']} of {r['of']}, {r['value']}" for r in d["murf"]] or ["Not listed anywhere."]
+    out += ["", f"Not listed in {len(d['murf_not_listed'])}: {'; '.join(d['murf_not_listed'])}."] if d["murf_not_listed"] else []
     return "\n".join(out) + "\n"
 
 

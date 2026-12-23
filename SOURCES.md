@@ -9,7 +9,7 @@ Last reviewed 23 December 2026. Every figure on the site links to its own source
 | [Cekura](https://benchmarks.cekura.ai/about) | Its JSON downloads and GitHub repository. The TTS arena is entered by hand. | CC BY 4.0, credit "Cekura Bench (2026)". Vendors can ask for a retest with settings they prefer. |
 | [Coval](https://benchmarks.coval.ai/) | The table embedded in its public pages | A rolling window (24 hours for TTS and STT, 7 days for speech to speech), so ranks move daily. |
 | [Voice of India](https://voiceofindia.ai/) | Its CSV files, limited to the models its Streaming filter shows. The two arenas are entered by hand. | By Josh Talks and IIT Madras ([paper](https://arxiv.org/abs/2604.19151)). Outside Hindi, only three to five streaming models are tested. Maithili has none. |
-| [τ-voice](https://taubench.com/) | GitHub repository | Submitters run their own models. |
+| [τ³-Voice](https://taubench.com/) | GitHub repository | Submitters run their own models. |
 | [EVA](https://github.com/ServiceNow/eva) | GitHub repository | Clean audio only on the charts used here. |
 | [Pipecat STT benchmark](https://github.com/pipecat-ai/stt-benchmark) | GitHub repository | Single-turn English samples. |
 | [aiewf-eval](https://github.com/kwindla/aiewf-eval) | GitHub repository | Some prompts are tuned for one model. They carry an asterisk. |
@@ -46,9 +46,21 @@ These change only when someone reads the page again and updates `entries` and `a
 | [Wikimedia pageviews](https://pageviews.wmcloud.org/), [Hacker News](https://hn.algolia.com/) | Attention | Small counts swing widely. |
 | [Y Combinator directory](https://github.com/yc-oss/api) | Share of each batch whose profile says "voice" or "speech" | A keyword count. It is lower than the 22% Andreessen Horowitz [quoted from Cartesia](https://a16z.com/ai-voice-agents-2025-update/) for one recent batch, which used another method. |
 
+## Regions
+
+| Source | What it gives | Limits |
+| --- | --- | --- |
+| [PyPI downloads](https://clickpy.clickhouse.com/) through ClickHouse | Voice package downloads by country | Counts where servers run. The United States, Singapore and Germany host cloud regions that serve other countries. |
+| [OpenAlex](https://openalex.org/) | Speech papers by author country | A paper with authors in two regions counts in both. |
+| [Unicode CLDR](https://cldr.unicode.org/) and [Hugging Face](https://huggingface.co/models) | Public speech models for each language, against its speakers | Chinese is left out of "least served" lists, because many Chinese models are published elsewhere. |
+
+AMER, EMEA and APAC add up to the world. ANZ, MENA, AMET, APMA and ROW overlap them. `regions.json` lists the countries in each. These groupings vary between companies, so check yours.
+
 ## Reported figures
 
-`reports.json` holds figures that founders, investors and surveys published. Each was read on the page it links to. They are claims by the company or survey named, and have not been audited.
+`reports.json` and `regions.json` hold figures that companies, investors and surveys published. Each was read on the page it links to. They are claims by the company or survey named, and have not been audited. Where the page quotes someone else, such as Tracxn or Nasscom, the text says so.
+
+Year-end posts were checked in December 2026. ElevenLabs, Deepgram, AssemblyAI, LiveKit, Vapi, Bland, Smallest.ai, Sarvam, Bolna and Murf had no yearly recap with figures on their blogs that we could find. LinkedIn posts are not used, because LinkedIn does not allow automated reading.
 
 Seen in secondary coverage but left out, because the original could not be read:
 
@@ -57,3 +69,7 @@ Seen in secondary coverage but left out, because the original could not be read:
 - Deepgram, State of Voice AI
 
 The State of AI Report 2026 by Air Street Capital was checked. Its web summary has no voice findings, and the slides themselves were not readable from here.
+
+## Voice
+
+Murf Falcon 2.1 (voice: Natalie) reads the text, and Murf Finch transcribes every clip. A clip is kept only if its transcript is at least 80% the same as the script, numbers aside. Spoken questions are transcribed by Finch and are not stored by this code.

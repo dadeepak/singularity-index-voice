@@ -2,6 +2,7 @@
 import json
 import math
 import re
+import statistics
 import sys
 from datetime import date
 from pathlib import Path
@@ -10,7 +11,9 @@ from urllib.parse import quote, urlencode
 from .boards import Boards
 from .feeds import Feeds, Unavailable
 from .periods import last_closed, month_index
+from .regions import Regions
 from .series import Series
+from .story import Story
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "site" / "data.js"
@@ -21,7 +24,7 @@ MEASURED = {"points", "labels", "provisional", "entries", "history", "as_of", "c
 
 def load(path=OUTPUT):
     if not Path(path).exists():
-        return {"series": {}, "boards": {}}
+        return {"series": {}, "boards": {}}  # first run
     return json.loads(Path(path).read_text(encoding="utf-8").removeprefix(PREFIX).rstrip(";\n"))
 
 
@@ -88,6 +91,15 @@ def check_reports(reports):
         if not fact["url"].startswith("https://") or not fact["date"]:
             raise ValueError(f"{fact['text'][:40]}: missing source link or date")
     return reports
+
+
+def check_regions(plan):
+    """Regional facts and rules need a date, a link and a region that exists."""
+    known = {r["id"] for r in plan["regions"]}
+    for row in plan["facts"] + plan["rules"]:
+        if not row["url"].startswith("https://") or not row["date"] or not row["regions"] or set(row["regions"]) - known:
+            raise ValueError(f"{row['text'][:40]}: missing link, date or region")
+    return plan
 
 
 def check_platforms(platforms):
@@ -223,10 +235,34 @@ def refresh(today, only=None, output=OUTPUT):
         row["history"] = history
         data["boards"][board["id"]] = row
 
+    plan = check_regions(definitions("regions.json"))
+    measured = {k: v for k, v in previous.get("regions", {}).items() if k in ("checked", "month", "rows", "served")}
+    if not only or "regions" in only:
+        try:
+            measured = {"checked": str(today), **Regions(feeds, series, plan).collect(measured)}
+        except (Unavailable, ValueError, KeyError, IndexError, TypeError) as error:
+            data["failed"]["regions"] = str(error)[:120]
+            print(f"::warning::regions: {error}. Saved values kept.", file=sys.stderr)
+    data["regions"] = {**plan, **measured}
+
     if not data["series"] and not data["boards"]:
         raise SystemExit("No source answered and there is no saved snapshot. Nothing written.")
-    write(merge_definitions(data), output)
+    merge_definitions(data)
+    data["story"] = tell(data, previous.get("story"))
+    write(data, output)
     return data
+
+
+def tell(data, saved=None):
+    """The story needs every source it quotes. If one is missing, keep the last story and say so."""
+    try:
+        return Story(data).tell()
+    except (KeyError, IndexError, StopIteration, ValueError, ZeroDivisionError, statistics.StatisticsError) as error:
+        data["failed"]["story"] = type(error).__name__
+        print(f"::warning::story: {type(error).__name__} {error}. Saved story kept.", file=sys.stderr)
+        if not saved:
+            raise
+        return saved
 
 
 def write(data, output=OUTPUT):

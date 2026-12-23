@@ -17,22 +17,29 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      MURF_API_KEY: ${{ secrets.MURF_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Refresh data
+      - name: Refresh data and pages
         if: github.event_name != 'push'
         run: python3 refresh.py
+      - name: Record new passages, or only drop old ones if Murf cannot be reached
+        if: github.event_name != 'push'
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python3 narrate.py || { echo "::warning::Nothing recorded. Check the MURF_API_KEY secret."; python3 narrate.py --prune; }
       - name: Test
         run: python3 -m unittest discover -s tests
-      - name: Save data
+      - name: Save
         if: github.event_name != 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data.js site/digest.md site/digest.json
+          git add site
           git diff --cached --quiet || (git commit -m "Refresh data" && git push)
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

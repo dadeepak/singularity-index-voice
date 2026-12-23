@@ -164,15 +164,20 @@ class Series:
     def _hub(self, kind, tag):
         field = "pipeline_tag" if kind == "models" else "task_categories"
         query = urlencode({field if kind == "models" else "filter": tag if kind == "models" else f"task_categories:{tag}",
-                           "limit": 1000, "expand[]": "createdAt"})
-        created = Counter()
+                           "limit": 1000, "expand[]": ["createdAt", "tags"]}, doseq=True)
+        created, tags = Counter(), Counter()
         for page in self.feeds.pages(f"https://huggingface.co/api/{kind}?{query}"):
             for row in page:
                 created[row["createdAt"][:7]] += 1
-        return created
+                tags.update(set(row.get("tags") or []))
+        return created, tags
+
+    def hub_tags(self, kind, tag):
+        """How many models or datasets carry each tag. Language codes are tags."""
+        return self._hub(kind, tag)[1]
 
     def hub(self, ref, old, item):
-        created = self._hub(*ref.split("/"))
+        created = self._hub(*ref.split("/"))[0]
         last = last_closed_month(self.today)
         # Hugging Face stamps everything older than March 2022 with 2 March 2022.
         return {m: created.get(m, 0) for m in months("2022-04", last)}

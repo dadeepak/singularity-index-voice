@@ -1,7 +1,186 @@
 {
  "checked": "2026-12-23",
  "window_days": 35,
+ "findings": [
+  {
+   "id": "demand",
+   "title": "Voice is outgrowing the software around it",
+   "facts": [
+    "In November 2026, developers downloaded voice agent toolkits 4.7 times as often as a year before.",
+    "Speech to text libraries were at 7.8 times last year’s level, and text to speech at 6.2 times.",
+    "A common Python building block grew 1.6 times over the same year.",
+    "Voice companies raised $9.5 billion in 2026 by 11 November, against $5.7 billion in all of 2025, in 154 deals instead of 273."
+   ],
+   "advice": [
+    "Treat demand as proven. What is still open is which products win it.",
+    "Rounds are fewer and larger, about $62 million on average against $21 million. Without that kind of money, pick a language, an industry or a job that the giants skip.",
+    "Downloads count servers as well as people. Trust the growth more than the total."
+   ]
+  },
+  {
+   "id": "ability",
+   "title": "The best agents can do routine calls. The typical one cannot yet.",
+   "facts": [
+    "On τ³-Voice, a test of customer service calls, the best agent finished 38% of tasks in March 2026 and 87% by October 2026.",
+    "The test you pick matters just as much. On Veris billing calls, the best agent finishes 60% and the typical one 33%.",
+    "The six public tests shown here have six different makers on top."
+   ],
+   "advice": [
+    "Start now with narrow calls you can check, such as bookings, order status and balances.",
+    "Do not choose from one public score. Replay fifty of your own calls instead.",
+    "If you sell agents, publish your result on a hard test. A good score on an easy one no longer stands out."
+   ]
+  },
+  {
+   "id": "trust",
+   "title": "Doing it once is easy. Doing it every time is not.",
+   "facts": [
+    "Cekura made the same 82 service calls three times to each of 17 models.",
+    "The typical model passed 76% of single tries, but got only 68% of calls right all three times.",
+    "Agents also bend under pressure. After five attempts to trick them, the safest still carried a risk score of 22%, and the typical one 36%.",
+    "The real world is noisy too. In a test by Veris AI, a television behind the caller cut finished calls from 39% to 9%."
+   ],
+   "advice": [
+    "Ask vendors for repeat success, not average success.",
+    "Put limits, confirmation steps and a route to a person around anything that moves money or changes a record.",
+    "Test with noise, strong accents and people who try to trick it, before customers do."
+   ]
+  },
+  {
+   "id": "speed",
+   "title": "The parts are fast. The conversation is not.",
+   "facts": [
+    "At the median, speech to text settles in 123 milliseconds and text to speech starts in 281.",
+    "Across five tests, the typical agent still takes 1.1 to 2.1 seconds to answer.",
+    "The rest goes on thinking, looking things up, deciding that the caller has finished, and the network."
+   ],
+   "advice": [
+    "A faster voice saves tenths of a second. Look first at the language model, the systems it calls and the turn-taking.",
+    "Measure from the caller’s last word to the first sound back, on a real phone line.",
+    "If you sell speech, speed alone no longer wins deals. 24 of 39 voices on Cekura start in under 300 milliseconds."
+   ]
+  },
+  {
+   "id": "price",
+   "title": "Paying more does not buy better speech",
+   "facts": [
+    "Text to speech lists from $10 to $86 per million characters. Across 36 services, price says almost nothing about how natural the voice is.",
+    "Speech to text runs from $0.10 to $1.02 an hour, and the dearer services make no fewer mistakes.",
+    "Speech-to-speech models span $0.006 to $0.085 a minute, a 14-fold range."
+   ],
+   "advice": [
+    "Shortlist on your own audio, then take the cheapest that passes.",
+    "If you sell speech, a high price no longer signals quality. Compete on languages, reliability, compliance and support.",
+    "Work out the cost of a finished call, not of a minute. A cheap agent that fails half the time is not cheap."
+   ]
+  },
+  {
+   "id": "build",
+   "title": "Two ways to build an agent, and neither has won",
+   "facts": [
+    "One model that hears and speaks leads Veris’s billing calls, with 60% finished against 36% for the best chain of separate parts.",
+    "On ServiceNow’s EVA it is the other way round: a chain leads with 87%, against 74%.",
+    "In Cekura’s service calls, a plain chain of parts comes 3rd of 17."
+   ],
+   "advice": [
+    "Lean towards one speech model when speed and tone matter most, and towards a chain when you need control over each step.",
+    "Keep your rules, tools and test calls outside both, so that changing your mind is cheap.",
+    "If you sell a single part, make it easy to drop into someone else’s chain. That is where it will be compared."
+   ]
+  },
+  {
+   "id": "lead",
+   "title": "A lead lasts weeks, not years",
+   "facts": [
+    "τ³-Voice had seven different leaders in the seven months to October 2026.",
+    "Switching got easier at the same time. LiveKit, an open toolkit for agents, now connects to 43 text to speech providers, up from 24 a year earlier, and to 37 for speech to text, up from 20."
+   ],
+   "advice": [
+    "Sign short contracts and keep a second provider wired in.",
+    "Run your own test again every quarter. Last quarter’s choice may be out of date.",
+    "If you sell models, a top score buys a few weeks of attention. Languages, distribution, trust and your customers’ data last longer."
+   ]
+  },
+  {
+   "id": "where",
+   "title": "Agents are being built in the Americas. Asia Pacific is adopting speech models first.",
+   "facts": [
+    "The Americas account for 86% of voice agent toolkit downloads.",
+    "In Asia Pacific, downloads of text to speech grew to 9.6 times last year’s level and speech to text to 7.9 times, while agent toolkits reached 2.0 times. Leaving out Singapore, whose cloud hubs serve many countries, voice downloads in the region still reached 6.3 times.",
+    "Asia Pacific also leads research, with 56% of this year’s speech papers.",
+    "Languages are served unevenly. For every ten million speakers, Hugging Face has 503 speech models for Italian, 431 for Korean and 295 for German, but 56 for Hindi, 58 for Bangla and 42 for Urdu."
+   ],
+   "advice": [
+    "If you sell agents, look at Asia Pacific. Speech models are spreading there much faster than the tools to build agents.",
+    "If you build speech models, the least served large languages are in South and Southeast Asia and in Africa.",
+    "Rules on labelling AI voices now cover China, South Korea, India and the European Union. Build the notice once and switch it on by country."
+   ]
+  }
+ ],
+ "regions": {
+  "world": [
+   "In November 2026, the world downloaded voice software 74.4 million times.",
+   "Over a year, speech to text grew fastest, to 7.8 times the earlier level, and voice agent toolkits slowest, to 4.7 times.",
+   "The United States accounts for 71% of it, though its cloud hubs also serve other countries."
+  ],
+  "amer": [
+   "In November 2026, the Americas downloaded voice software 55.5 million times, 75% of the world total.",
+   "Over a year, speech to text grew fastest, to 8.0 times the earlier level, and voice agent toolkits slowest, to 5.1 times.",
+   "The United States accounts for 95% of it, though its cloud hubs also serve other countries.",
+   "Their share of voice downloads matches their share of Python in general.",
+   "Among its larger languages, Spanish is the least served, with 82 public speech models for every ten million speakers."
+  ],
+  "emea": [
+   "In November 2026, Europe, the Middle East and Africa downloaded voice software 9 million times, 12% of the world total.",
+   "Over a year, speech to text grew fastest, to 7.0 times the earlier level, and text to speech slowest, to 2.8 times.",
+   "Germany accounts for 23% of it, though its cloud hubs also serve other countries.",
+   "Developers there lean less towards voice than elsewhere: their share of voice downloads is 0.7 times their share of Python in general.",
+   "Among its larger languages, Swahili is the least served, with 76 public speech models for every ten million speakers."
+  ],
+  "apac": [
+   "In November 2026, Asia Pacific downloaded voice software 9.9 million times, 13% of the world total.",
+   "Over a year, text to speech grew fastest, to 9.6 times the earlier level, and voice agent toolkits slowest, to 2.0 times.",
+   "Singapore accounts for 31% of it, though its cloud hubs also serve other countries.",
+   "Developers there lean more towards voice than elsewhere: their share of voice downloads is 1.5 times their share of Python in general.",
+   "Among its larger languages, Urdu is the least served, with 42 public speech models for every ten million speakers."
+  ],
+  "anz": [
+   "In November 2026, Australia and New Zealand downloaded voice software 312,600 times, under 1% of the world total.",
+   "Over a year, voice agent toolkits grew fastest, to 10.3 times the earlier level, and speech to text slowest, to 1.5 times.",
+   "Australia accounts for 93% of it.",
+   "Developers there lean less towards voice than elsewhere: their share of voice downloads is 0.4 times their share of Python in general."
+  ],
+  "mena": [
+   "In November 2026, the Middle East and North Africa downloaded voice software 583,300 times, under 1% of the world total.",
+   "Over a year, speech to text grew fastest, to 8.4 times the earlier level, and voice agent toolkits slowest, to 1.6 times.",
+   "Israel accounts for 17% of it.",
+   "Developers there lean more towards voice than elsewhere: their share of voice downloads is 1.8 times their share of Python in general.",
+   "Among its larger languages, Arabic is the least served, with 83 public speech models for every ten million speakers."
+  ],
+  "amet": [
+   "In November 2026, Africa, the Middle East and Turkey downloaded voice software 998,800 times, 1% of the world total.",
+   "Over a year, speech to text grew fastest, to 8.8 times the earlier level, and voice agent toolkits slowest, to 1.2 times.",
+   "Türkiye accounts for 24% of it.",
+   "Developers there lean more towards voice than elsewhere: their share of voice downloads is 2.2 times their share of Python in general.",
+   "Among its larger languages, Swahili is the least served, with 76 public speech models for every ten million speakers."
+  ],
+  "apma": [
+   "In November 2026, Asia Pacific, the Middle East and Africa downloaded voice software 10.9 million times, 15% of the world total.",
+   "Over a year, text to speech grew fastest, to 9.2 times the earlier level, and voice agent toolkits slowest, to 1.9 times.",
+   "Singapore accounts for 28% of it, though its cloud hubs also serve other countries.",
+   "Developers there lean more towards voice than elsewhere: their share of voice downloads is 1.6 times their share of Python in general.",
+   "Among its larger languages, Urdu is the least served, with 42 public speech models for every ten million speakers."
+  ],
+  "row": [
+   "In November 2026, the rest of the world downloaded voice software 3 million times, 4% of the world total.",
+   "Over a year, speech to text grew fastest, to 10.2 times the earlier level, and voice agent toolkits slowest, to 1.6 times.",
+   "Brazil accounts for 40% of it.",
+   "Developers there lean more towards voice than elsewhere: their share of voice downloads is 2.7 times their share of Python in general.",
+   "Among its larger languages, Swahili is the least served, with 76 public speech models for every ten million speakers."
+  ]
+ },
  "benchmark_changes": [],
+ "murf_changes": [],
  "murf": [
   {
    "id": "cekura-tts-ttfa",
@@ -249,8 +428,8 @@
   "Pipecat: Transcription errors that change meaning",
   "Pipecat: Time to final segment",
   "Picovoice: English word error rate",
-  "τ-voice (Sierra): Customer service tasks completed",
-  "τ-voice (Sierra): Agent response delay on τ-voice",
+  "τ³-Voice (Sierra): Customer service tasks completed",
+  "τ³-Voice (Sierra): Agent response delay on τ³-Voice",
   "EVA (ServiceNow): Voice agent accuracy",
   "EVA (ServiceNow): Voice agent experience",
   "EVA (ServiceNow): Voice agent reply time",
@@ -268,7 +447,21 @@
   "Cekura: Which English voice people prefer",
   "Open ASR Leaderboard: English transcription errors, nine datasets",
   "VoiceBench: Answering spoken questions",
-  "AssemblyAI: Recorded audio transcription errors"
+  "AssemblyAI: Recorded audio transcription errors",
+  "Cekura: Same call done right all three times",
+  "Cekura: Simulated service calls completed",
+  "Cekura: Reply time on simulated service calls",
+  "Cekura: What a minute of speech-to-speech costs",
+  "τ³-Voice (Sierra): Customer service tasks completed in six languages",
+  "τ³-Voice (Sierra): Customer service tasks completed in English",
+  "τ³-Voice (Sierra): Customer service tasks completed in Spanish",
+  "τ³-Voice (Sierra): Customer service tasks completed in Portuguese",
+  "τ³-Voice (Sierra): Customer service tasks completed in Hindi",
+  "τ³-Voice (Sierra): Customer service tasks completed in Mandarin",
+  "τ³-Voice (Sierra): Customer service tasks completed in Korean",
+  "AudioAgentBench: Long conversations with traps and corrections",
+  "Veris AI: Veris VAmoS Index",
+  "Veris AI: Utility billing calls completed end to end"
  ],
  "leaders": [
   {
@@ -370,15 +563,15 @@
   {
    "id": "tau-voice",
    "title": "Customer service tasks completed",
-   "platform": "τ-voice (Sierra)",
+   "platform": "τ³-Voice (Sierra)",
    "leader": "Pine Voice 1.0",
    "value": "87.33%",
    "as_of": "2026-11-18"
   },
   {
    "id": "tau-latency",
-   "title": "Agent response delay on τ-voice",
-   "platform": "τ-voice (Sierra)",
+   "title": "Agent response delay on τ³-Voice",
+   "platform": "τ³-Voice (Sierra)",
    "leader": "phonic-1",
    "value": "1.099 s",
    "as_of": "2026-11-18"
@@ -654,6 +847,118 @@
    "leader": "Cohere Transcribe and 1 other, tied",
    "value": "5%",
    "as_of": "2026-11-14"
+  },
+  {
+   "id": "cekura-task-every",
+   "title": "Same call done right all three times",
+   "platform": "Cekura",
+   "leader": "Phonic v1",
+   "value": "90.24%",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "cekura-task-once",
+   "title": "Simulated service calls completed",
+   "platform": "Cekura",
+   "leader": "Phonic v1",
+   "value": "95.12%",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "cekura-task-reply",
+   "title": "Reply time on simulated service calls",
+   "platform": "Cekura",
+   "leader": "PolyAI Dialog-RSN-1",
+   "value": "1.296 s",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "cekura-task-cost",
+   "title": "What a minute of speech-to-speech costs",
+   "platform": "Cekura",
+   "leader": "Higgs Realtime",
+   "value": "$0.0061",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "tau-multi",
+   "title": "Customer service tasks completed in six languages",
+   "platform": "τ³-Voice (Sierra)",
+   "leader": "gpt-live-1.2",
+   "value": "88.33%",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "tau-multi-en",
+   "title": "Customer service tasks completed in English",
+   "platform": "τ³-Voice (Sierra)",
+   "leader": "gpt-live-1.2",
+   "value": "91.33%",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "tau-multi-es",
+   "title": "Customer service tasks completed in Spanish",
+   "platform": "τ³-Voice (Sierra)",
+   "leader": "phonic-1.1",
+   "value": "92.67%",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "tau-multi-pt",
+   "title": "Customer service tasks completed in Portuguese",
+   "platform": "τ³-Voice (Sierra)",
+   "leader": "gemini-live-1",
+   "value": "93.33%",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "tau-multi-hi",
+   "title": "Customer service tasks completed in Hindi",
+   "platform": "τ³-Voice (Sierra)",
+   "leader": "phonic-1.1",
+   "value": "90.67%",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "tau-multi-zh",
+   "title": "Customer service tasks completed in Mandarin",
+   "platform": "τ³-Voice (Sierra)",
+   "leader": "phonic-1",
+   "value": "90.67%",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "tau-multi-ko",
+   "title": "Customer service tasks completed in Korean",
+   "platform": "τ³-Voice (Sierra)",
+   "leader": "Ava Zero",
+   "value": "88%",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "audio-agent-bench",
+   "title": "Long conversations with traps and corrections",
+   "platform": "AudioAgentBench",
+   "leader": "Muse Realtime Voice 1.0",
+   "value": "92.75%",
+   "as_of": "2026-12-19"
+  },
+  {
+   "id": "vamos-index",
+   "title": "Veris VAmoS Index",
+   "platform": "Veris AI",
+   "leader": "Gemini Live Duplex 1",
+   "value": "293 points",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "vamos-billing",
+   "title": "Utility billing calls completed end to end",
+   "platform": "Veris AI",
+   "leader": "Gemini Live Duplex 1",
+   "value": "59.7%",
+   "as_of": "2026-10-01"
   }
  ],
  "trends": [

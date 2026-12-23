@@ -1,0 +1,302 @@
+{
+ "segments": {
+  "agents": {
+   "name": "Voice agent toolkits",
+   "packages": [
+    "livekit-agents",
+    "pipecat-ai",
+    "retell-sdk",
+    "vapi-server-sdk"
+   ]
+  },
+  "tts": {
+   "name": "Text to speech",
+   "packages": [
+    "elevenlabs",
+    "cartesia",
+    "kokoro",
+    "piper-tts",
+    "edge-tts",
+    "gtts"
+   ]
+  },
+  "stt": {
+   "name": "Speech to text",
+   "packages": [
+    "deepgram-sdk",
+    "assemblyai",
+    "openai-whisper",
+    "faster-whisper",
+    "whisperx"
+   ]
+  },
+  "base": {
+   "name": "Python in general",
+   "packages": [
+    "requests"
+   ]
+  }
+ },
+ "regions": [
+  {
+   "id": "world",
+   "name": "Worldwide",
+   "said": "the world",
+   "covers": "Every country in the download records."
+  },
+  {
+   "id": "amer",
+   "name": "AMER",
+   "said": "the Americas",
+   "covers": "North, Central and South America and the Caribbean."
+  },
+  {
+   "id": "emea",
+   "name": "EMEA",
+   "said": "Europe, the Middle East and Africa",
+   "covers": "Europe, the Middle East, Africa, Turkey and the Caucasus."
+  },
+  {
+   "id": "apac",
+   "name": "APAC / APJ",
+   "said": "Asia Pacific",
+   "covers": "Asia east of Iran, Japan and India included, plus Oceania."
+  },
+  {
+   "id": "anz",
+   "name": "ANZ",
+   "said": "Australia and New Zealand",
+   "covers": "Australia and New Zealand. Also counted in APAC."
+  },
+  {
+   "id": "mena",
+   "name": "MENA",
+   "said": "the Middle East and North Africa",
+   "covers": "The Middle East without Turkey and Cyprus, plus Algeria, Egypt, Libya, Morocco and Tunisia. Also counted in EMEA."
+  },
+  {
+   "id": "amet",
+   "name": "AMET",
+   "said": "Africa, the Middle East and Turkey",
+   "covers": "All of Africa, the Middle East and Turkey. Also counted in EMEA."
+  },
+  {
+   "id": "apma",
+   "name": "APMA",
+   "said": "Asia Pacific, the Middle East and Africa",
+   "covers": "APAC and AMET together."
+  },
+  {
+   "id": "row",
+   "name": "ROW",
+   "said": "the rest of the world",
+   "covers": "Everywhere outside the US, Canada, Europe and APAC: Latin America, Africa, the Middle East, Turkey and the Caucasus."
+  }
+ ],
+ "facts": [
+  {
+   "regions": [
+    "amer"
+   ],
+   "figure": "100M+",
+   "text": "calls a month run on Retell, a US voice agent platform.",
+   "source": "Retell AI",
+   "url": "https://www.retellai.com/blog/retell-100m-revenue-run-rate",
+   "date": "2026-11-12"
+  },
+  {
+   "regions": [
+    "amer"
+   ],
+   "figure": "1M to 5M",
+   "text": "calls a day run on Vapi, another US platform.",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/05/12/vapi-hits-500m-valuation-as-amazon-ring-chose-its-ai-platform-over-40-rivals/",
+   "date": "2026-05-12"
+  },
+  {
+   "regions": [
+    "emea"
+   ],
+   "figure": "$350M",
+   "text": "raised by Parloa of Berlin, at a $3 billion valuation. It sells voice agents for customer service.",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/01/15/parloa-triples-its-valuation-in-8-months-to-3b-with-350m-raise/",
+   "date": "2026-01-15"
+  },
+  {
+   "regions": [
+    "emea",
+    "row",
+    "amet",
+    "apma"
+   ],
+   "figure": "17,000+",
+   "text": "calls a day handled by AethexAI, which builds call automation for African markets.",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/06/03/these-two-founders-left-goldman-and-meta-to-build-voice-ai-for-markets-everyone-else-overlooked/",
+   "date": "2026-06-03"
+  },
+  {
+   "regions": [
+    "emea",
+    "row",
+    "amet",
+    "apma"
+   ],
+   "figure": "57",
+   "text": "languages covered by Intron, trained on more than 50,000 hours from speakers in 30 countries.",
+   "source": "TechCabal",
+   "url": "https://techcabal.com/2026/03/05/intron-expands-sahara-to-57-languages/",
+   "date": "2026-03-05"
+  },
+  {
+   "regions": [
+    "mena",
+    "amet",
+    "row",
+    "apma",
+    "emea"
+   ],
+   "figure": "$1.9M",
+   "text": "raised by Mawj of Riyadh, which reports more than 100 enterprise customers.",
+   "source": "Dealroom",
+   "url": "https://dealroom.co/news/175994-saudi-voice-ai-startup-mawj-lands-1-9m-series-a-from-seedra/",
+   "date": "2026-11-26"
+  },
+  {
+   "regions": [
+    "apac",
+    "apma"
+   ],
+   "figure": "2M+",
+   "text": "interactions a day on Sarvam of India, which also transcribes over 500,000 hours a month.",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/06/15/sarvam-becomes-indias-newest-ai-unicorn-with-234-million-funding-round-led-by-hcltech/",
+   "date": "2026-06-15"
+  },
+  {
+   "regions": [
+    "apac",
+    "apma"
+   ],
+   "figure": "35M",
+   "text": "calls handled by Bolna, a platform built for India, in October 2026. A year earlier it was about 150,000.",
+   "source": "The CapTable",
+   "url": "https://the-captable.com/2026/11/voice-ai-is-booming-but-can-startups-make-money/",
+   "date": "2026-11-23"
+  },
+  {
+   "regions": [
+    "apac",
+    "apma"
+   ],
+   "figure": "$399M",
+   "text": "raised by Indian-language AI startups from January to October 2026, against $23 million in 2025, by Tracxn’s count. Sarvam took 87% of it.",
+   "source": "Analytics India Magazine",
+   "url": "https://analyticsindiamag.com/ai-features/how-voice-ai-grew-up-in-india-in-2026",
+   "date": "2026-12-11"
+  },
+  {
+   "regions": [
+    "apac",
+    "apma"
+   ],
+   "figure": "13%",
+   "text": "of organisations in a Nasscom and Krisp survey of India had scaled voice AI across several customer journeys.",
+   "source": "Analytics India Magazine",
+   "url": "https://analyticsindiamag.com/ai-features/how-voice-ai-grew-up-in-india-in-2026",
+   "date": "2026-12-11"
+  },
+  {
+   "regions": [
+    "anz",
+    "apac",
+    "apma"
+   ],
+   "figure": "7%",
+   "text": "of all customer calls at Southern Cross Credit Union are handled by its voice agent.",
+   "source": "Salesforce",
+   "url": "https://www.salesforce.com/au/news/stories/southern-cross-credit-union-agentforce-voice-anz/",
+   "date": "2026-10-27"
+  }
+ ],
+ "rules": [
+  {
+   "regions": [
+    "apac",
+    "apma"
+   ],
+   "place": "China",
+   "status": "In force since 1 September 2025",
+   "text": "Generated audio needs a spoken or rhythmic cue at the start, middle or end, or a clear notice on screen.",
+   "source": "Cyberspace Administration of China",
+   "url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+   "date": "2025-09-01"
+  },
+  {
+   "regions": [
+    "apac",
+    "apma"
+   ],
+   "place": "South Korea",
+   "status": "In force since 22 January 2026",
+   "text": "The AI Basic Act brings transparency duties. Fact finding and fines are on hold for at least a year.",
+   "source": "Korea.net",
+   "url": "https://www.korea.net/NewsFocus/policies/view?articleId=286183",
+   "date": "2026-01-22"
+  },
+  {
+   "regions": [
+    "apac",
+    "apma"
+   ],
+   "place": "India",
+   "status": "Rules amended 10 February 2026",
+   "text": "Platforms must label permitted AI-generated content clearly and give it traceable metadata.",
+   "source": "Press Information Bureau",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2245053&reg=3&lang=1",
+   "date": "2026-02-10"
+  },
+  {
+   "regions": [
+    "emea"
+   ],
+   "place": "European Union",
+   "status": "Transparency rules from August 2026",
+   "text": "People should be told when they are talking to a machine, and generated content must be identifiable.",
+   "source": "European Commission",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+   "date": "2026-08-02"
+  },
+  {
+   "regions": [
+    "amer"
+   ],
+   "place": "United States",
+   "status": "Proposed 10 September 2024",
+   "text": "The FCC proposed that callers must say when a call is made by AI. We have not found a final rule.",
+   "source": "Federal Register",
+   "url": "https://www.federalregister.gov/documents/2024/09/10/2024-19028/implications-of-artificial-intelligence-technologies-on-protecting-consumers-from-unwanted-robocalls",
+   "date": "2024-09-10"
+  }
+ ],
+ "money": {
+  "source": "Crunchbase News",
+  "url": "https://news.crunchbase.com/venture/voice-ai-startup-funding-peaks-2026/",
+  "date": "2026-11-18",
+  "years": [
+   {
+    "year": "2025",
+    "raised": 5.7,
+    "deals": 273
+   },
+   {
+    "year": "2026",
+    "raised": 9.5,
+    "deals": 154,
+    "until": "11 November"
+   }
+  ]
+ }
+}

@@ -1,33 +1,75 @@
 // Opens the real page in Chromium: node tests/site.test.js
 const { chromium } = require("playwright"), assert = require("node:assert"), path = require("node:path");
-const page = "file://" + path.join(__dirname, "../site/index.html");
+const file = name => "file://" + path.join(__dirname, "../site", name);
+
+async function check(browser, width, scheme) {
+  const tab = await browser.newPage({ viewport: { width, height: 800 }, colorScheme: scheme }), errors = [];
+  tab.on("pageerror", e => errors.push(e.message)); tab.on("console", m => m.type() === "error" && errors.push(m.text()));
+  await tab.goto(file("index.html"));
+  // The story: every chapter has text, a play button and drawn charts.
+  await tab.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo({ top: y, behavior: "instant" }); await new Promise(r => setTimeout(r, 20)); } });
+  await tab.waitForTimeout(150);
+  assert.equal(await tab.locator(".chapter").count(), await tab.evaluate(() => VOICE_DATA.story.chapters.length));
+  assert.equal(await tab.locator(".chapter h2 .play, .chapter .tell > .play").count(), await tab.locator(".chapter").count(), "every chapter can be played");
+  assert.equal(await tab.evaluate(() => [...document.querySelectorAll(".sheet .plot, .card .plot")].filter(e => e.offsetParent && !e.childElementCount).length), 0, "every chart in view is drawn");
+  assert.equal(await tab.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `no sideways scroll at ${width}`);
+  // Regions and roles: one at a time, all reachable.
+  for (const kind of [".region", ".role"]) {
+    const all = await tab.locator(kind).count();
+    assert.ok(all >= 5 && await tab.locator(kind + ":visible").count() === 1, `${kind}: one of ${all} shows`);
+  }
+  for (const chip of await tab.locator("#regions .chips button, #decisions .chips button").all()) {
+    await chip.click();
+    assert.equal(await tab.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `no sideways scroll after ${await chip.textContent()} at ${width}`);
+  }
+  // The library: twelve first, then all of them, then a search.
+  const total = await tab.evaluate(() => Object.keys(VOICE_DATA.series).length + Object.keys(VOICE_DATA.boards).length + VOICE_DATA.reports.series.length);
+  assert.ok(await tab.locator("#grid .card").count() < total);
+  await tab.click("#more");
+  assert.equal(await tab.locator("#grid .card").count(), total);
+  for (const id of await tab.evaluate(() => [...document.querySelectorAll("#grid .card h3 a")].map(a => a.hash))) {
+    await tab.evaluate(h => { location.hash = h; }, id);
+    await tab.waitForFunction(h => document.getElementById("chart").open && location.hash === h, id);
+  }
+  await tab.keyboard.press("Escape");
+  await tab.waitForFunction(() => !document.getElementById("chart").open && !location.hash);
+  await tab.fill("#search", "zzzz");
+  assert.match(await tab.textContent("#count"), /No charts match/);
+  // The briefing: every page of it, then a question.
+  await tab.click(".launch >> nth=0");
+  assert.ok(await tab.evaluate(() => document.getElementById("player").open));
+  for (let i = 0; i < 9; i++) await tab.click("#player-next");
+  await tab.keyboard.press("Escape");
+  await tab.fill(".start input", "which text to speech is cheapest?"); await tab.keyboard.press("Enter");
+  await tab.waitForFunction(() => /lowest list price/.test(document.getElementById("player-words").textContent));
+  assert.deepEqual(errors, []);
+  await tab.close();
+}
+
+async function answers(browser) {
+  const tab = await browser.newPage(); await tab.goto(file("index.html"));
+  const asked = { "who is the fastest tts": "fast-tts", "what is happening in europe": "region-emea", "middle east": "region-mena", "what about japan": "region-apac", "is it safe to let an agent run alone": "reliable", "what should a voice agent startup do": "do-agents", "background noise": "noise", "2026 wrapped": "wrapped", "eu ai act": "rules", "who made this, murf?": "murf" };
+  const got = await tab.evaluate(qs => qs.map(q => Briefing.answer(q).id || "none"), Object.keys(asked));
+  assert.deepEqual(got, Object.values(asked));
+  assert.ok(await tab.evaluate(() => Briefing.answer("weather in paris").none), "says so when it does not know");
+  assert.match(await tab.evaluate(() => Briefing.answer("How does Deepgram do?").text.join(" ")), /Deepgram is listed in/);
+  await tab.close();
+}
+
+// Without scripts, readers and search engines still get the whole story.
+async function plain(browser) {
+  const context = await browser.newContext({ javaScriptEnabled: false }), tab = await context.newPage();
+  for (const [name, wanted] of [["index.html", /What to do next, by business/], ["rankings.html", /Falcon 2\.1/]]) {
+    await tab.goto(file(name)); const text = await tab.locator("body").innerText();
+    assert.match(text, wanted); assert.ok(text.length > 15000, `${name} has its text`);
+  }
+  assert.equal(await tab.goto(file("index.html")).then(() => tab.locator(".region:visible").count()), 9);
+  await context.close();
+}
+
 (async () => {
   const browser = await chromium.launch();
-  for (const width of [1280, 720, 360]) {
-    const tab = await browser.newPage({ viewport: { width, height: 800 } }), errors = [];
-    tab.on("pageerror", e => errors.push(e.message)); tab.on("console", m => m.type() === "error" && errors.push(m.text()));
-    await tab.goto(page);
-    const total = await tab.evaluate(() => Object.keys(VOICE_DATA.series).length + Object.keys(VOICE_DATA.boards).length + VOICE_DATA.reports.series.length);
-    assert.equal(await tab.locator(".card").count(), total);
-    await tab.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo({ top: y, behavior: "instant" }); await new Promise(r => setTimeout(r, 25)); } });
-    await tab.waitForTimeout(150);
-    assert.equal(await tab.locator(".card .plot:empty").count(), 0, "every card draws");
-    assert.equal(await tab.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `no sideways scroll at ${width}`);
-    // Every chart opens in full without an error.
-    for (const id of await tab.evaluate(() => [...document.querySelectorAll(".card h3 a")].map(a => a.hash))) {
-      await tab.evaluate(h => { location.hash = h; }, id);
-      await tab.waitForFunction(h => document.querySelector("dialog").open && location.hash === h, id);
-    }
-    await tab.keyboard.press("Escape");
-    await tab.waitForFunction(() => !document.querySelector("dialog").open && !location.hash);
-    await tab.fill("#search", "murf");
-    const found = await tab.locator(".card").count();
-    assert.ok(found > 0 && found < total);
-    await tab.fill("#search", "zzzz");
-    assert.match(await tab.textContent("#count"), /No charts match/);
-    assert.deepEqual(errors, []);
-    await tab.close();
-  }
+  await Promise.all([check(browser, 1280, "light"), check(browser, 720, "dark"), check(browser, 360, "light"), answers(browser), plain(browser)]);
   await browser.close();
   console.log("Page checks passed.");
 })().catch(e => { console.error(e); process.exit(1); });

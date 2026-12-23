@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dadeepak.github.io/singularity-index-voice/sitemap.xml

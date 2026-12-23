@@ -33,6 +33,7 @@
   }
   function amount(v, unit) {
     if (unit?.startsWith("%")) return number(v) + "%";
+    if (unit === "×") return number(+v.toFixed(1)) + "×";
     if (unit === "$B" || unit === "$M") return "$" + number(v) + unit[1];
     if (unit?.startsWith("$")) return "$" + (v < 100 ? v.toFixed(2) : number(v));
     return unit === "ms" || unit === "s" ? `${number(v)} ${unit}` : number(v);
@@ -150,18 +151,130 @@
     if (detail && entry.lo != null && entry.hi != null) bar.append(html("u", { style: `left:${place(entry.lo)}%;width:${place(entry.hi) - place(entry.lo)}%` }));
     const name = html("span", { class: "name", title: entry.name }, entry.name);
     if (detail && entry.maker && !entry.name.startsWith(entry.maker)) name.append(html("small", {}, entry.maker));
-    const line = html("div", { class: "row" + (entry.murf ? " murf" : "") }, html("span", { class: "n" }, String(entry.rank)), name, bar, html("span", { class: "v" }, amount(entry.value, board.unit)));
+    const line = html("div", { class: "row" }, html("span", { class: "n" }, String(entry.rank)), name, bar, html("span", { class: "v" }, amount(entry.value, board.unit)));
     line.addEventListener("pointermove", event => hint(event, amount(entry.value, board.unit), [`${entry.name}${entry.maker ? `, ${entry.maker}` : ""}`, ...(entry.lo != null ? [`Range ${amount(entry.lo, board.unit)} to ${amount(entry.hi, board.unit)}`] : []), ...(entry.detail ? [entry.detail] : [])]));
     line.addEventListener("pointerleave", hush);
     return line;
   }
   function rows(host, board, limit) {
-    const shown = limit ? board.entries.slice(0, limit) : board.entries, list = html("div", { class: "rows" }, ...shown.map(e => row(board, e, !limit)));
-    const murf = board.entries.find(e => e.murf);
-    if (limit && murf && !shown.includes(murf)) { const extra = row(board, murf); extra.classList.add("gap"); extra.style.paddingTop = "7px"; list.append(extra); }
-    if (!murf) list.append(html("div", { class: "missing" }, "Murf not listed"));
-    host.append(list);
+    const shown = limit ? board.entries.slice(0, limit) : board.entries;
+    host.append(html("div", { class: "rows" }, ...shown.map(e => row(board, e, !limit))));
+  }
+  const hover = (mark, title, lines) => { mark.addEventListener("pointermove", e => hint(e, title, lines)); mark.addEventListener("pointerleave", hush); return mark; };
+  const key = (...pairs) => html("div", { class: "legend" }, ...pairs.map(([color, name]) => html("span", {}, html("i", { class: "dot", style: `background:${color}` }), name)));
+
+  // Two marks on one line: typical and best, or repeat and single tries.
+  function gaps(host, { rows: all, unit, marks }) {
+    const top = unit === "%" ? 100 : Math.max(...all.map(r => Math.max(r.from, r.to))) * 1.04, place = v => v / top * 100;
+    host.append(key(["var(--rest-dark)", marks[0]], ["var(--one)", marks[1]]));
+    let group = "";
+    for (const r of all) {
+      if (r.group && r.group !== group) host.append(html("div", { class: "group" }, group = r.group));
+      const a = Math.min(r.from, r.to), b = Math.max(r.from, r.to), say = v => unit === "s" && v < 1 ? `${Math.round(v * 1000)} ms` : amount(unit === "%" ? Math.round(v) : +v.toFixed(1), unit);
+      host.append(hover(html("a", { class: "gap-row", href: "#" + r.id }, html("span", { class: "name" }, r.name),
+        html("span", { class: "track" }, html("i", { style: `left:${place(a)}%;width:${place(b) - place(a)}%` }), html("b", { style: `left:${place(r.from)}%` }), html("b", { class: "best", style: `left:${place(r.to)}%` })),
+        html("span", { class: "pair" }, html("span", {}, say(r.from)), html("strong", {}, say(r.to)))), r.name, [`${marks[0]}: ${say(r.from)}`, `${marks[1]}: ${say(r.to)}${r.detail ? `, ${r.detail}` : ""}`]));
+    }
   }
 
-  window.Charts = { line, strip, rows, html, when, number, amount, at, hush };
+  function columns(host, { sets }) {
+    host.append(html("div", { class: "sets" }, ...sets.map(set => {
+      const top = Math.max(...set.bars.map(b => b[1]));
+      return html("div", {}, html("small", {}, set.name), html("div", { class: "bars" }, ...set.bars.map(([name, v], i) => html("div", {}, html("strong", {}, amount(v, set.unit)), html("i", { class: i === set.bars.length - 1 ? "last" : "", style: `height:${v / top * 130}px` }), html("span", {}, name)))));
+    })));
+  }
+
+  function scatter(host, { points, x, y, xunit, yunit }) {
+    draw(host, width => {
+      const height = 290, left = 46, right = 16, top = 14, bottom = 46, xs = points.map(p => p.x), ys = points.map(p => p.y);
+      const pad = (Math.max(...ys) - Math.min(...ys)) * .08, y0 = yunit === "%" ? 0 : Math.min(...ys) - pad, y1 = Math.max(...ys) + pad, x1 = Math.max(...xs) * 1.05;
+      const X = v => left + v / x1 * (width - left - right), Y = v => height - bottom - (v - y0) / (y1 - y0) * (height - top - bottom);
+      const svg = node("svg", { width, height, role: "img", "aria-label": `${points.length} services. ${x} against ${y}.` });
+      const rule = ticks(y1 - y0, 4), first = Math.ceil(y0 / rule[1]) * rule[1];
+      for (let v = first; v <= y1; v += rule[1]) svg.append(node("line", { x1: left, x2: width - right, y1: Y(v), y2: Y(v), stroke: "var(--line)" }), node("text", { x: left - 8, y: Y(v) + 4, "text-anchor": "end" }, amount(+v.toFixed(2), yunit)));
+      for (const v of ticks(x1, width < 420 ? 4 : 6)) if (v <= x1) svg.append(node("text", { x: X(v), y: height - 26, "text-anchor": "middle" }, "$" + number(v)));
+      svg.append(node("text", { x: width - right, y: height - 6, "text-anchor": "end" }, x));
+      for (const p of points) svg.append(hover(node("circle", { cx: X(p.x), cy: Y(p.y), r: 6, fill: "var(--one)", "fill-opacity": .75, stroke: "var(--card)", "stroke-width": 1.5 }), p.name, [p.maker, amount(p.x, xunit), `${y}: ${amount(p.y, yunit)}`]));
+      host.replaceChildren(html("div", { class: "y-title" }, y), svg);
+    });
+  }
+
+  function types(host, { rows: all, unit }) {
+    host.append(key(["var(--one)", all[0].groups[0].name], ["var(--two)", all[0].groups[1].name]));
+    for (const r of all) {
+      host.append(html("div", { class: "group" }, html("a", { href: "#" + r.id }, r.name)));
+      r.groups.forEach((g, i) => {
+        const best = g.values[0], track = html("span", { class: "track" });
+        for (const [v, name] of g.values) track.append(hover(html("b", { class: i ? "two" : "best", style: `left:${v}%` }), name, [amount(v, unit), g.name]));
+        host.append(html("div", { class: "gap-row" }, html("span", { class: "name" }, g.name), track, html("span", { class: "pair" }, html("strong", {}, `best ${Math.round(best[0])}${unit}`))));
+      });
+    }
+    host.append(html("div", { class: "scale" }, html("span", {}), html("span", {}, html("span", {}, "0%"), html("span", {}, "50%"), html("span", {}, "100%")), html("span", {})));
+  }
+
+  function leaders(host, { rows: all, until }) {
+    const a = at(all[0].date), z = at(until), days = (p, q) => Math.round((Date.parse(q) - Date.parse(p)) / 864e5);
+    all.forEach((r, i) => {
+      const end = all[i + 1]?.date || until, stay = days(r.date, end), span = stay < 14 ? `${stay} days` : `${Math.round(stay / 7)} weeks`;
+      host.append(hover(html("div", { class: "gap-row lead-row" }, html("span", { class: "name" }, r.name), html("span", { class: "track" }, html("i", { class: i === all.length - 1 ? "last" : "", style: `left:${(at(r.date) - a) / (z - a) * 100}%;width:${(at(end) - at(r.date)) / (z - a) * 100}%` })),
+        html("span", { class: "pair" }, html("strong", {}, i === all.length - 1 ? `${span} so far` : span))), r.name, [`${Math.round(r.value)}% of tasks`, `Took the lead on ${when(r.date, 1)}`]));
+    });
+    host.append(html("div", { class: "scale" }, html("span", {}), html("span", {}, html("span", {}, when(all[0].date.slice(0, 7), 1)), html("span", {}, when(until.slice(0, 7), 1))), html("span", {})));
+  }
+
+  // Bars for one plain list: [[name, value, note]].
+  function bars(host, list, unit = "") {
+    const top = Math.max(...list.map(l => l[1]));
+    host.append(html("div", { class: "rows plain" }, ...list.map(([name, v, note]) => hover(html("div", { class: "row" }, html("span", { class: "name" }, name), html("span", { class: "bar" }, html("i", { style: `width:${v / top * 100}%` })), html("span", { class: "v" }, amount(v, unit))), name, [note || amount(v, unit)]))));
+  }
+
+  // The opening chart: price against speed, on the coral band. Known names are labelled where there is room.
+  function market(host, { points, median }) {
+    draw(host, width => {
+      const height = width < 480 ? 330 : 380, left = 50, right = 14, top = 12, bottom = 44, log = Math.log10;
+      const x0 = 10, x1 = 2500, y1 = Math.max(...points.map(p => p.price)) * 1.12;
+      const X = v => left + (log(v) - log(x0)) / (log(x1) - log(x0)) * (width - left - right), Y = v => height - bottom - v / y1 * (height - top - bottom);
+      const svg = node("svg", { width, height, role: "img", "aria-label": `Price and speed of ${points.length} text to speech services. ` + points.filter(p => p.label).map(p => `${p.maker} ${p.name}: $${p.price.toFixed(3)} per 1,000 characters, ${Math.round(p.ms)} ms`).join(". ") });
+      for (const v of [0, .02, .04, .06, .08]) svg.append(node("line", { x1: left, x2: width - right, y1: Y(v), y2: Y(v), stroke: "var(--on-field)", "stroke-opacity": v ? .2 : .7 }), node("text", { x: left - 8, y: Y(v) + 4, "text-anchor": "end" }, "$" + v.toFixed(2)));
+      for (const v of width < 480 ? [10, 100, 1000] : [10, 30, 100, 300, 1000]) svg.append(node("text", { x: X(v), y: height - 25, "text-anchor": v === 10 ? "start" : "middle" }, v < 1000 ? `${v} ms` : "1 s"));
+      svg.append(node("text", { x: width - right, y: height - 6, "text-anchor": "end" }, "Time to first audio"));
+      const boxes = points.map(p => ({ x: X(p.ms) - 7, y: Y(p.price) - 7, w: 14, h: 14 })), clash = b => b.x < left + 2 || b.x + b.w > width - 2 || b.y < 0 || b.y + b.h > height - bottom + 2 || boxes.some(o => b.x < o.x + o.w && o.x < b.x + b.w && b.y < o.y + o.h && o.y < b.y + b.h);
+      const order = [...points].sort((a, b) => !!a.murf - !!b.murf);
+      for (const p of order) {
+        const c = node("circle", { cx: X(p.ms), cy: Y(p.price), r: p.murf ? 9 : 6, fill: p.murf ? "var(--mark)" : "var(--on-field)", "fill-opacity": p.murf ? 1 : .6, stroke: p.murf ? "var(--on-field)" : "var(--field)", "stroke-width": p.murf ? 3 : 1.5 });
+        svg.append(hover(c, `${p.maker} ${p.name}`, [`$${p.price.toFixed(3)} per 1,000 characters`, `${Math.round(p.ms)} ms to first audio`]));
+      }
+      for (const p of order.filter(p => p.label).reverse()) {
+        const text = p.murf ? `Murf ${p.name}` : p.maker.replace(/ \(.*/, "").replace("SpeechifyAI", "Speechify"), w = text.length * (p.murf ? 8.4 : 7) + 4, cx = X(p.ms), cy = Y(p.price), far = p.murf ? 14 : 10;
+        const spots = [{ x: cx + far, y: cy - 8 }, { x: cx - far - w, y: cy - 8 }, { x: cx - w / 2, y: cy - far - 17 }, { x: cx - w / 2, y: cy + far }, { x: cx + 4, y: cy - far - 17 }, { x: cx - w - 4, y: cy - far - 17 }, { x: cx - w - 4, y: cy + far }].map(s => ({ ...s, w, h: 17 }));
+        let spot = spots.find(s => !clash(s));
+        if (!spot && p.murf) spot = { ...spots[3], y: cy + 10 };
+        if (spot) { boxes.push(spot); svg.append(node("text", { x: spot.x + 2, y: spot.y + 13, style: `paint-order:stroke;stroke:var(--field);stroke-width:4px;${p.murf ? "font-size:16px;font-weight:700" : ""}` }, text)); }
+      }
+      host.replaceChildren(html("div", { class: "y-title" }, "Price per 1,000 characters"), svg);
+    });
+  }
+
+  const PAINT = ["var(--one)", "var(--two)", "var(--three)", "var(--four)"];
+  function multi(host, spec) {
+    const lines = spec.lines.map((l, i) => ({ ...l, color: l.name === "Python in general" ? "var(--soft)" : PAINT[i], dashed: l.name === "Python in general" }));
+    const plot = html("div", { class: "plot" });
+    host.append(key(...lines.map(l => [l.color, l.name])), plot);
+    line(plot, lines, { height: spec.height || 280, step: spec.step, unit: spec.unit });
+  }
+
+  // Draw any chart the story asks for. Board and series charts are looked up in the data.
+  function show(host, spec) {
+    const data = window.VOICE_DATA, board = data.boards[spec.id], series = data.series[spec.id];
+    if (spec.kind === "lines") multi(host, spec);
+    else if (spec.kind === "gaps") gaps(host, spec);
+    else if (spec.kind === "columns") columns(host, spec);
+    else if (spec.kind === "scatter") scatter(host, spec);
+    else if (spec.kind === "types") types(host, spec);
+    else if (spec.kind === "leaders") leaders(host, spec);
+    else if (board) rows(host, board, spec.limit || 8);
+    else if (series) line(host, [{ name: series.title, points: series.points, color: "var(--one)" }], { height: 280, step: series.step, unit: series.unit, gapsAllowed: !!series.gaps, labels: series.labels, frontier: spec.id === "tau-frontier" });
+  }
+
+  window.Charts = { line, strip, rows, bars, gaps, multi, market, show, html, when, number, amount, at, hush };
 })();

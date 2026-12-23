@@ -18,12 +18,13 @@ PIPECAT_STT, AIEWF = "pipecat-ai/stt-benchmark", "kwindla/aiewf-eval"
 PICOVOICE_TTS, PICOVOICE_STT = "Picovoice/tts-latency-benchmark", "Picovoice/speech-to-text-benchmark"
 OPEN_ASR, VOICEBENCH = "https://hf-audio-open-asr-leaderboard.hf.space", "MatthewCYM/VoiceBench"
 COVAL, CEKURA_SITE, VOICE_OF_INDIA = "https://benchmarks.coval.ai", "https://benchmarks.cekura.ai", "https://voiceofindia.ai/data"
+AUDIO_ARENA, VERIS = "https://audioarena.ai", "https://veris.ai"
 
 MAKERS = [  # first match wins, checked against the model name
     (r"\bfalcon|murf", "Murf"), (r"zoom", "Zoom"), (r"\bscribe|eleven", "ElevenLabs"), (r"grok|xai", "xAI"),
     (r"gemini|chirp|google|latest-long", "Google"), (r"gpt|whisper|openai", "OpenAI"),
     (r"nova.*sonic|amazon|aws|polly", "Amazon"), (r"nova|flux|aura|deepgram", "Deepgram"),
-    (r"sonic|\bink\b|cartesia", "Cartesia"), (r"universal|assembly", "AssemblyAI"), (r"mistral|voxtral", "Mistral"), (r"phonic", "Phonic"),
+    (r"sonic|\bink\b|cartesia", "Cartesia"), (r"universal|assembly", "AssemblyAI"), (r"mistral|voxtral", "Mistral"), (r"phonic", "Phonic"), (r"\bmuse", "Meta"), (r"\bglm", "Zhipu"), (r"^realtime", "OpenAI"), (r"dialt", "Dialt"),
     (r"azure|mai-|microsoft", "Microsoft"), (r"qwen", "Alibaba"), (r"ultravox", "Ultravox"),
     (r"parakeet|nemotron", "NVIDIA"), (r"moonshine", "Moonshine"), (r"soniox", "Soniox"), (r"fish", "Fish Audio"), (r"aircaps", "AirCaps AI"), (r"polyai", "PolyAI"), (r"sarvam", "Sarvam"), (r"krisp", "Krisp"),
     (r"speechmatics|linden", "Speechmatics"), (r"smallest|pulse", "Smallest AI"),
@@ -43,13 +44,14 @@ VOI_STREAMING = {
 VOI_MAKERS = {"Murf AI": "Murf", "Amazon": "Amazon", "Mistral AI": "Mistral"}
 # The site hides the older Microsoft run in these languages, where a newer one exists.
 VOI_MICROSOFT_RETESTED = {"assamese", "bengali", "gujarati", "hindi", "kannada", "odia", "punjabi", "telugu"}
+VERIS_WORDS = {"gpt-live": "GPT-Live", "openai": "OpenAI", "elevenlabs": "ElevenLabs", "livekit": "LiveKit", "polyai": "PolyAI", "ai": "AI"}
 COVAL_MAKERS = {"xai": "xAI", "openai": "OpenAI", "elevenlabs": "ElevenLabs", "assemblyai": "AssemblyAI", "polyai": "PolyAI",
                 "aircaps": "AirCaps AI", "fishaudio": "Fish Audio", "nari": "Nari Labs", "smallest": "Smallest AI", "speechify": "SpeechifyAI"}
 
 
 def pretty(slug):
     """Readable form of a model slug: qwen3-tts-fast becomes Qwen3 TTS Fast."""
-    known = {"tts": "TTS", "stt": "STT", "asr": "ASR", "gpt": "GPT", "rt": "RT", "us": "US", "en": "EN"}
+    known = {"tts": "TTS", "stt": "STT", "asr": "ASR", "gpt": "GPT", "rt": "RT", "us": "US", "en": "EN", "glm": "GLM"}
     return " ".join(known.get(w, w if any(c.isupper() for c in w) else w[:1].upper() + w[1:]) for w in re.split(r"[-_ ]+", slug))
 
 
@@ -161,6 +163,25 @@ class Boards:
             {"name": s["agent"], "maker": data["models"][key]["vendor"], "value": 100 * s["eq"],
              "lo": 100 * s["eq_ci95"][0], "hi": 100 * s["eq_ci95"][1]} for key, s in data["summary"].items()]}
 
+    def cekura_s2s(self, ref):
+        """CK-Synthetic-Task. The "all" suite is the pooled row that Cekura's page shows."""
+        data = self.feeds.json(f"{CEKURA_SITE}/data/s2s-benchmark.json")
+        models = {m["id"]: m for m in data["models"]}
+        read = {"once": lambda r: 100 * r["overallPass"] / r["runs"], "every": lambda r: 100 * r["passAll"]["overall"] / r["scenarios"],
+                "reply": lambda r: r["latencyP50Ms"] / 1000, "cost": lambda r: r.get("costPerMinuteUsd")}[ref]
+        rows, pooled = [r for r in data["results"] if r["suite"] == "all"], []
+        if not rows:  # older files give the two suites only
+            raise ValueError("pooled results not found")
+        for r in rows:
+            passes = [p for p in data["results"] if p["model"] == r["model"] and p["suite"] != "all"]
+            if ref in ("once", "every"):  # pooled by the counts, so a missing field cannot shift the result
+                r = {**r, "overallPass": sum(p["overallPass"] for p in passes), "runs": sum(p["runs"] for p in passes),
+                     "scenarios": sum(p["scenarios"] for p in passes), "passAll": {"overall": sum(p["passAll"]["overall"] for p in passes)}}
+            if (value := read(r)) is not None:
+                about = models[r["model"]]
+                pooled.append({"name": about["name"], "maker": about["vendor"], "value": value, "note": about.get("setting", "")})
+        return {"as_of": data["generatedAt"][:10], "entries": pooled}
+
     # Sierra tau-voice ------------------------------------------------------------
     @cache
     def tau_runs(self):
@@ -188,6 +209,22 @@ class Boards:
         return {"as_of": max(r["date"] for r in best.values()), "entries": [
             {"name": r["name"], "maker": r["maker"], "value": r[ref], "note": f"Submitted {r['date']}"}
             for r in best.values()]}
+
+    def tau_multilingual(self, ref):
+        """The τ³-Voice multilingual board: pass rate at the first try, overall or in one language."""
+        root = "web/leaderboard/public/submissions/"
+        entries, days = [], []
+        for name in json.loads(self.feeds.file(TAU, root + "manifest.json"))["voice_v2_submissions"]:
+            about = json.loads(self.feeds.file(TAU, f"{root}{name}/benchmark-metadata.json"))
+            summary = json.loads(self.feeds.file(TAU, f"{root}{name}/benchmark-submission.json"))["summary"]
+            if not summary.get("complete") or about.get("submission_type") != "standard":
+                continue
+            score = summary["score"] if ref == "all" else (summary["by_language"].get(ref) or {}).get("score")
+            if score is not None:
+                days.append(about["submission_date"])
+                entries.append({"name": about["model_name"], "maker": about.get("model_organization") or maker_of(about["model_name"]),
+                                "value": 100 * score, "note": f"Submitted {about['submission_date']}"})
+        return {"as_of": max(days), "entries": entries}
 
     # ServiceNow EVA -----------------------------------------------------------------
     def eva(self, ref):
@@ -313,3 +350,39 @@ class Boards:
         return {"as_of": self.feeds.changed_on(VOICEBENCH, "docs/index.html"), "entries": [
             {"name": unescape(name), "maker": maker_of(name), "value": float(score), "note": kinds.get(kind, "")}
             for kind, score, name in rows]}
+
+    # AudioAgentBench -------------------------------------------------------------------
+    def audio_arena(self, ref):
+        """Pass rate on real recorded speech: the mean of six tasks, each the mean of its runs, as the site shows it."""
+        runs, days = {}, []
+        for run in self.feeds.json(f"{AUDIO_ARENA}/api/leaderboard/runs?recent_per_group=20")["runs"]:
+            if run["isReal"] and not run["rehydrated"] and run["passRate"] is not None:
+                runs.setdefault(run["model"], {}).setdefault(run["benchmark"], []).append(run["passRate"])
+                days.append(run["judgedAt"][:10])
+        return {"as_of": max(days), "entries": [
+            {"name": pretty(re.sub(r"-preview.*|^amazon\.|-v\d+:\d+$", "", model.replace("@", " "))), "maker": maker_of(model),
+             "value": statistics.mean(statistics.mean(v) for v in tasks.values()), "note": f"{sum(map(len, tasks.values()))} runs"}
+            for model, tasks in runs.items() if len(tasks) == 6]}
+
+    # Veris AI ------------------------------------------------------------------------
+    @cache
+    def _veris(self, page):
+        html = self.feeds.text(f"{VERIS}/{page}")
+        return html, "".join(json.loads(f'"{part}"') for part in re.findall(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)', html, re.S))
+
+    def veris(self, ref):
+        html, data = self._veris("leaderboard")
+        name = {"index": "Veris VAmoS Index", "billing": "VAmoS Billing"}[ref]
+        plain = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
+        stated = re.findall(r"(\d{1,2} \w{3,9} \d{4})[^\d]{0,4}" + (r"\d+ agents on all three benches " + name if ref == "index" else name + r"\b"), plain)
+        day = str(datetime.strptime(stated[0], "%d %B %Y" if len(stated[0].split()[1]) > 3 else "%d %b %Y").date())
+        if ref == "index":
+            start = data.index('"rows":[', data.index(f'"name":"{name}"')) + 7
+            rows = json.JSONDecoder().raw_decode(data[start:])[0]
+            return {"as_of": day, "entries": [{"name": r["name"], "maker": maker_of(r["name"]), "value": r["completion"]} for r in rows]}
+        entries = []
+        for row in re.findall(r'<tr><td class="fw">(.*?)</tr>', self._veris("leaderboard/vamos-pro")[1], re.S):
+            cells = [re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", c))).strip().replace("\u2011", "-") for c in row.split("</td>")]
+            name = " ".join(VERIS_WORDS.get(w, w[:1].upper() + w[1:]) for w in cells[0].split()) if cells[0].islower() else cells[0]
+            entries.append({"name": name, "maker": maker_of(name), "value": number(cells[2]), "note": f"{cells[7].capitalize()}. {cells[1]}"})
+        return {"as_of": day, "entries": entries}
