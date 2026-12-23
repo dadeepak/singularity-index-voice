@@ -16,6 +16,8 @@ Last reviewed 23 December 2026. Every figure on the site links to its own source
 | [Open ASR Leaderboard](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard) | The table its public Space serves | Recorded audio, not live. |
 | [VoiceBench](https://matthewcym.github.io/VoiceBench/) | GitHub repository | Scores the content of answers, not the voice. |
 | Picovoice ([STT](https://github.com/Picovoice/speech-to-text-benchmark), [TTS](https://github.com/Picovoice/tts-latency-benchmark)) | GitHub repositories | Run by a vendor that also competes. |
+| [AudioAgentBench](https://audioarena.ai/leaderboard) | Its public leaderboard | Long chats in English. |
+| [Veris AI](https://veris.ai/leaderboard) | Its public leaderboard | Simulated callers. |
 | [AssemblyAI](https://www.assemblyai.com/benchmarks) | Entered by hand | Run by a vendor that also competes. |
 
 ### Entered by hand
@@ -28,8 +30,9 @@ These change only when someone reads the page again and updates `entries` and `a
 
 ### Linked, not charted
 
-- **Artificial Analysis.** Its terms do not allow scraping or republishing, and its free API is for internal use only. Charting it needs a commercial licence or written permission.
-- **OpenRouter rankings.** Its terms do not allow the site to be scraped or copied. Its annual report is published with files for agents and a citation format, so that is cited instead.
+- **Artificial Analysis.** Its terms do not allow scraping or republishing, and its free API is for internal use only. Its scores may not be used in a public ranking or comparison site without written consent, whatever the plan. It has a row in the scoreboard that links to its pages.
+- **OpenRouter rankings.** Its terms do not allow the site to be scraped or copied. Its annual report is public and has a machine-readable copy, so a few of its figures are quoted with a link instead.
+- **MIVAS (Bluejay Labs).** Its terms do not allow automated reading or republishing.
 - **TTS Arena V2.** Its terms do not allow automated access, and protect its rankings.
 - **Murf's own Falcon benchmark.** Run by Murf, with figures only in images.
 - **Full-Duplex-Bench.** Test code and papers, but no maintained ranking.
@@ -46,6 +49,22 @@ These change only when someone reads the page again and updates `entries` and `a
 | [Wikimedia pageviews](https://pageviews.wmcloud.org/), [Hacker News](https://hn.algolia.com/) | Attention | Small counts swing widely. |
 | [Y Combinator directory](https://github.com/yc-oss/api) | Share of each batch whose profile says "voice" or "speech" | A keyword count. It is lower than the 22% Andreessen Horowitz [quoted from Cartesia](https://a16z.com/ai-voice-agents-2025-update/) for one recent batch, which used another method. |
 
+### Only in the index and the safety section
+
+| Source | What it gives | Limits |
+| --- | --- | --- |
+| [Epoch AI, notable models](https://epoch.ai/data/ai-models) and [chips](https://epoch.ai/data/machine-learning-hardware) | The largest training run for a speech model, and the most efficient AI chip | Creative Commons attribution. Many figures are Epoch AI's own estimates. The chips run all AI, not only voice. |
+| Papers with a DOI, read in OpenAlex | The most hours of speech used to train one model, and the best error rate on recorded phone calls | Entered by hand. Only what the makers published. Audio-visual hours are left out. |
+| [LiteLLM price table](https://github.com/BerriAI/litellm) | The lowest list price of an hour of speech to text | A community file. It starts in March 2024 and may miss services. |
+| [Common Voice](https://github.com/common-voice/cv-dataset) | Languages with open speech data | Counts releases, not quality. |
+| [AI Incident Database](https://incidentdatabase.ai/) | Incidents whose title or summary mentions a cloned or synthetic voice | Attribution and share-alike licence. Only the yearly count is shown. Entries come from news reports and often describe allegations. |
+| [US Bureau of Labor Statistics](https://www.bls.gov/ces/) | Jobs at US telephone call centres | From 2020. Earlier years are missing because of the daily limit of its interface. |
+| [OpenRouter, State of AI 2026](https://openrouter.ai/state-of-ai/2026) | Price and share of speech tokens | One year, entered by hand. Not in the index, because it has no history. |
+
+### Looked for and not found
+
+Chips set aside for voice, speech revenue or usage at AWS, Microsoft and Google, speech tokens over several years, tokens used to make games, a long record of how natural synthetic speech sounds, and past prices of text to speech.
+
 ## Regions
 
 | Source | What it gives | Limits |
@@ -58,7 +77,7 @@ AMER, EMEA and APAC add up to the world. ANZ, MENA, AMET, APMA and ROW overlap t
 
 ## Reported figures
 
-`reports.json` and `regions.json` hold figures that companies, investors and surveys published. Each was read on the page it links to. They are claims by the company or survey named, and have not been audited. Where the page quotes someone else, such as Tracxn or Nasscom, the text says so.
+`reports.json` and `regions.json` hold figures that companies, investors and surveys published. Each was read on the page it links to. They are claims by the company or survey named, and we have not checked them. Where the page quotes someone else, such as Tracxn or Nasscom, the text says so.
 
 Year-end posts were checked in December 2026. ElevenLabs, Deepgram, AssemblyAI, LiveKit, Vapi, Bland, Smallest.ai, Sarvam, Bolna and Murf had no yearly recap with figures on their blogs that we could find. LinkedIn posts are not used, because LinkedIn does not allow automated reading.
 
@@ -72,4 +91,4 @@ The State of AI Report 2026 by Air Street Capital was checked. Its web summary h
 
 ## Voice
 
-Murf Falcon 2.1 (voice: Natalie) reads the text, and Murf Finch transcribes every clip. A clip is kept only if its transcript is at least 80% the same as the script, numbers aside. Spoken questions are transcribed by Finch and are not stored by this code.
+Murf Falcon 2.1 (voice: Lydia, English (UK)) reads the text, and Murf Finch transcribes every clip. A clip is kept only if its transcript is at least 80% the same as the script, numbers aside. Spoken questions are transcribed by Finch and are not stored by this code.

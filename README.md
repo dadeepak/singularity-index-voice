@@ -1,10 +1,12 @@
 # Voice Singularity Index
 
-Is voice AI accelerating? This site answers that for founders and leaders in text to speech, speech to text, speech to speech and voice agents. It tells the story in eight findings, compares nine regions, suggests what to do next for each kind of business, and links every number to its publisher. A narrator can read it aloud, and you can ask it questions.
+Is voice AI accelerating? This site merges 28 public measures into one line, for founders and leaders in text to speech, speech to text, speech to speech and voice agents. Below the line it asks whether protection keeps up, compares benchmarks from many publishers, covers nine regions and suggests what to do next. Every number links to its publisher. A narrator can read it aloud, and you can ask it questions.
+
+`site/about.html` explains why the index exists, how the line is made, what it cannot show and who pays for it.
 
 Open `site/index.html` in a browser. There is no build step and nothing to install.
 
-Powered by [Murf](https://murf.ai). Murf also competes in some of these benchmarks. It gets no special place in the story, regions or rankings. It is labelled in the opening chart and has its own section at the end, which includes its weak results.
+Powered by [Murf](https://murf.ai). Murf also competes in some of these benchmarks. No Murf figure is a measure in the index, and Murf gets no special place in the story, regions or rankings. It is labelled in the chart of price and speed and has its own section at the end, which includes its weak results.
 
 ## Refresh the data
 
@@ -40,16 +42,21 @@ It listens on your own computer only. To offer spoken questions on a public site
 
 | File | What it holds |
 | --- | --- |
+| `index.json` | The twelve factors and the measures in each |
 | `registry.json` | One row for each trend chart |
 | `boards.json` | One row for each benchmark, including figures entered by hand |
 | `regions.json` | Region definitions, regional figures and rules on AI voices |
 | `reports.json` | Figures from companies, investors and surveys, each with a date and source link |
 | `platforms.json` | Every platform followed, including those that can only be linked to |
-| `voiceindex/` | Collectors, checks, story, pages, digest and voice |
+| `voiceindex/` | Collectors, checks, index, story, pages, digest and voice |
 | `site/` | The published site |
 | `SOURCES.md` | Where each source comes from, its limits, and what was left out |
 
-A refresh writes `data.js`, `digest.md`, `digest.json`, `rankings.html`, `llms.txt`, `robots.txt` and `sitemap.xml` in `site/`, and the marked parts of `index.html`. `narrate.py` writes `voice.js` and `audio/`.
+A refresh writes `data.js`, `digest.md`, `digest.json`, `rankings.html`, `llms.txt`, `robots.txt` and `sitemap.xml` in `site/`, and the marked parts of `index.html` and `about.html`. `narrate.py` writes `voice.js` and `audio/`.
+
+## How the index is made
+
+`voiceindex/index.py` smooths each measure, scales it from its own low (0) to its own high (100), averages the monthly changes inside each factor and then across factors, and adds them up. It repeats the sum with one factor left out at a time, which gives the shaded band. A measure needs 24 months of history before it counts. To add one, put its id under a factor in `index.json`. `"log"` counts it in powers of ten, `"falls"` means less is better, and `"holds"` means that a record stands until someone beats it.
 
 ## How the story stays true
 
@@ -81,4 +88,4 @@ The second test needs Playwright and Chromium.
 
 ## Credits
 
-Inspired by Will DePue's [Singularity Index](https://singularity-index.org/) and Paras Chopra's [Singularity Index India](https://paraschopra.github.io/singularity-index-india/). The code here is written from scratch. The typeface is Instrument Sans, under the SIL Open Font License (`site/fonts/OFL.txt`). Benchmark results belong to their publishers.
+The index follows the method of Will DePue's [Singularity Index](https://singularity-index.org/), with changes described on the About page. Also inspired by Paras Chopra's [Singularity Index India](https://paraschopra.github.io/singularity-index-india/). The code here is written from scratch. The typeface is Instrument Sans, under the SIL Open Font License (`site/fonts/OFL.txt`). Benchmark results belong to their publishers.
