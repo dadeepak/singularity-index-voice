@@ -1,5 +1,5 @@
 (() => {
-  const { line, strip, rows, bars, gaps, multi, market, show, html, when, number, amount, at, hush } = Charts;
+  const { line, strip, rows, bars, multi, index, spark, show, html, when, number, amount, at, hush } = Charts;
   const data = window.VOICE_DATA, story = data.story, $ = id => document.getElementById(id), all = (q, from = document) => [...from.querySelectorAll(q)];
   const SECTIONS = ["Text to speech", "Speech to text", "Speech to speech", "Voice agents", "Adoption", "Developers", "Research & attention"];
   const day = d => when(d, 1);
@@ -31,31 +31,38 @@
   // Text stays in the HTML. This adds a play button that marks each line as it is read.
   function speak(title, label, elements, lines = elements.map(e => e.textContent)) { title.prepend(Briefing.playButton(label, () => lines, () => elements)); }
 
-  // ---- first screen
-  market($("hero"), story.hero);
+  // ---- first screen: one line, and the factors inside it
+  let picked = null, years = 5;
+  const note = $("factor-note"), hint = note.textContent, paint = () => index($("line"), data.index, { pick: picked, years }), small = [];
+  for (const f of data.index.factors) {
+    const plot = html("span", { class: "plot" }), button = html("button", { "aria-pressed": "false", "aria-label": `${f.name}: ${f.lift >= 0 ? "plus" : "minus"} ${Math.abs(f.lift)} points in two years` }, html("b", {}, f.name), plot, html("small", {}, `${f.lift >= 0 ? "+" : "−"}${Math.abs(f.lift)} in two years`));
+    button.addEventListener("click", () => {
+      picked = picked === f.id ? null : f.id;
+      all("#factors button").forEach(b => b.setAttribute("aria-pressed", String(b === button && !!picked)));
+      note.replaceChildren(...(picked ? [html("b", {}, f.asks + " "), ...f.measures.flatMap((m, i) => [i ? ", " : "", html("a", { href: "#" + m.id }, byId[m.id].title)]), "."] : [hint])); paint();
+    });
+    $("factors").append(button); small.push(() => spark(plot, f.value, years));
+  }
+  for (const [name, y] of [["2 years", 2], ["5 years", 5], ["10 years", 10], [`Since ${data.index.months[0].slice(0, 4)}`, 0]]) {
+    const button = html("button", { "aria-pressed": String(y === years) }, name);
+    button.addEventListener("click", () => { years = y; all("#ranges button").forEach(b => b.setAttribute("aria-pressed", String(b === button))); paint(); small.forEach(f => f()); });
+    $("ranges").append(button);
+  }
+  paint(); small.forEach(f => f());
   const lead = boards.filter(b => !b.group), platforms = new Set(boards.map(b => b.platform));
 
-  // ---- the story
-  for (const c of story.chapters) {
-    const section = document.querySelector(`[data-chapter="${c.id}"]`), side = section.querySelector(".charts"), title = section.querySelector("h2");
-    if (c.charts.length) side.append(...c.charts.map(s => sheet(s))); else section.classList.add("words");
-    if (c.calculator) side.append(calculator(c.calculator));
-    speak(title, c.title, [title, ...all(".tell > p:not(.sources), .moves li", section)], [c.title, ...c.text, ...c.so]);
-  }
+  // ---- what moved: one row a factor until asked for the rest
+  const hidden = all("#measures tr:not(.first)").slice(1), heads = all("#measures th[rowspan]"), spans = heads.map(h => h.rowSpan), every = $("every-measure");
+  const fold = on => { hidden.forEach(r => { r.hidden = on; }); heads.forEach((h, i) => { h.rowSpan = on ? 1 : spans[i]; }); every.hidden = !on; };
+  every.textContent = `Show all ${hidden.length + heads.length} measures`; every.addEventListener("click", () => fold(false)); fold(true);
 
-  // ---- what a call costs
-  function calculator(rates) {
-    const fields = [["calls", "Calls a month", 10000, "1", "100"], ["minutes", "Minutes in a call", 3, "0.5", "0.5"], ["talk", "Share of the call the agent speaks, %", 50, "1", "5"], ["pace", "Characters spoken in a minute", 900, "1", "50"],
-      ["tts", "Text to speech, $ per 1M characters", rates.tts[1], "0", "1"], ["stt", "Speech to text, $ per hour", rates.stt[1], "0", "0.05"], ["other", "Language model and phone line, $ per minute", 0, "0", "0.01"], ["s2s", "Speech to speech model, $ per minute", +rates.s2s[1].toFixed(3), "0", "0.005"], ["done", "Calls finished without a person, %", 60, "1", "5"]];
-    const out = html("output", { id: "cost" }), value = id => Math.max(0, +$("cost-" + id).value || 0), money = v => "$" + (v < 1 ? v.toFixed(3) : v < 1000 ? v.toFixed(2) : Math.round(v).toLocaleString("en-US"));
-    const form = html("form", { class: "sheet calculator" }, html("div", { class: "figcaption" }, html("b", {}, "What a finished call costs"), html("span", {}, "Change any number. Prices start at the typical list price, the rest at round figures of ours.")),
-      html("div", { class: "inputs" }, ...fields.map(([id, label, v, min, step]) => html("label", {}, label, html("input", { id: "cost-" + id, type: "number", inputmode: "decimal", min, step, value: v })))), out, html("p", { class: "quiet" }, "Speech to speech prices usually include the thinking. A chain of parts needs a language model too, so add its cost above before you compare. Neither includes staff or set-up."));
-    const work = () => {
-      const chain = value("talk") / 100 * value("pace") * value("tts") / 1e6 + value("stt") / 60 + value("other"), one = value("s2s"), done = Math.max(.01, Math.min(1, value("done") / 100));
-      out.replaceChildren(...[[value("other") ? "Chain of parts" : "Chain of parts, before its language model", chain], ["One speech model", one]].map(([name, minute]) => html("div", {}, html("b", {}, name), html("strong", {}, money(minute * value("minutes") / done)), html("span", {}, `for each finished call. ${money(minute)} a minute, ${money(minute * value("minutes") * value("calls"))} a month.`))));
-    };
-    form.addEventListener("input", work); form.addEventListener("submit", e => e.preventDefault()); queueMicrotask(work);
-    return form;
+  // ---- the findings
+  for (const c of story.chapters) {
+    const section = document.querySelector(`[data-chapter="${c.id}"]`); if (!section) continue;
+    const side = section.querySelector(".charts"), title = section.querySelector(".tell > :is(h2, h3)");
+    if (side && c.charts.length) side.append(...c.charts.map(s => sheet(s)));
+    if (c.id === "price") side.append(html("p", { class: "quiet" }, story.hero.note));
+    speak(title, c.title, [title, ...all(".tell > p:not(.sources):not(.so)", section).slice(0, c.text.length)], [c.title, ...c.text]);
   }
 
   // ---- tabs: every panel is in the HTML, and one shows at a time
@@ -67,8 +74,7 @@
   }
 
   // ---- regions
-  const plan = data.regions, regionOf = id => plan.regions.find(r => r.id === id), TESTED = { world: "en es pt hi zh ko", amer: "en es pt", emea: "en es pt", apac: "hi zh ko en", anz: "en", apma: "hi zh ko en", row: "es pt" };
-  const SPOKEN = { en: "English", es: "Spanish", pt: "Portuguese", hi: "Hindi", zh: "Mandarin", ko: "Korean" }, middle = list => { const s = [...list].sort((a, b) => a - b), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
+  const plan = data.regions, regionOf = id => plan.regions.find(r => r.id === id);
   const panels = all("article.region"), drawn = new Set();
   const pickRegion = tabs($("region-tabs"), panels, p => regionOf(p.dataset.region).name, p => {
     const id = p.dataset.region, row = plan.rows[id], side = p.querySelector(".charts");
@@ -77,10 +83,7 @@
     const brief = story.briefs[id];
     speak(p.querySelector("h3"), regionOf(id).name, all(".brief p, .brief li", p), [...brief.text, ...brief.so]);
     side.append(sheet({ title: "Downloads, compared with a year ago", caption: `1 = level a year before ${when(plan.month, 1)}` }, host => multi(host, { lines: Briefing.regionLines(id), step: 1, unit: "×", height: 240 })),
-      sheet({ title: "Where voice software is downloaded", caption: `${when(plan.month, 1)}, Python packages` }, host => bars(host, row.countries.map(c => [c.name, c.voice, `${number(c.voice)}, against ${number(c.before)} a year earlier`]))),
-      sheet({ title: "Public speech models for every 10 million speakers", caption: "Largest languages in the region, by speakers. Hugging Face and Unicode CLDR." }, host => bars(host, row.languages.map(l => [l.name, l.per_10m, `${number(l.models)} models, ${number(l.speakers)} speakers`]))),
-      TESTED[id] ? sheet({ title: "Voice agents by language", caption: "Tasks completed on τ³-Voice.", id: "tau-multi" }, host => gaps(host, { unit: "%", marks: ["Typical", "Best"], rows: TESTED[id].split(" ").map(l => { const e = data.boards["tau-multi-" + l].entries; return { id: "tau-multi-" + l, name: SPOKEN[l], from: middle(e.map(x => x.value)), to: e[0].value, detail: e[0].name }; }) }))
-        : html("p", { class: "sheet quiet" }, "None of the voice agent tests here covers this region’s own languages yet."));
+      sheet({ title: "Public speech models for every 10 million speakers", caption: "Largest languages in the region, by speakers. Hugging Face and Unicode CLDR." }, host => bars(host, row.languages.map(l => [l.name, l.per_10m, `${number(l.models)} models, ${number(l.speakers)} speakers`]))));
   });
   $("region-table").addEventListener("click", e => { const row = e.target.closest("tr[data-region]"); if (!row) return; e.preventDefault(); pickRegion(panels.findIndex(p => p.dataset.region === row.dataset.region)); $("region-tabs").scrollIntoView({ block: "start" }); });
   // The briefing shows the same table, with links that open the region.
@@ -89,7 +92,6 @@
   // ---- decisions
   tabs($("role-tabs"), all("article.role"), p => p.querySelector("h3").textContent);
   all("article.role").forEach((p, i) => { const r = story.decisions[i]; speak(p.querySelector("h3"), r.name, all("ol > li, .watch", p), [...r.do.map(([t, w]) => `${t}. ${w}`), r.watch]); });
-  all("#answers details").forEach((d, i) => { const a = story.answers[i], marks = all("p", d); d.querySelector("summary").after(Briefing.playButton(a.q, () => a.text, () => marks)); });
 
   // ---- all charts
   const state = { section: "", platform: "", words: "", every: false }, FIRST = 12;
@@ -103,7 +105,7 @@
     }
     card.append(plot, html("div", { class: "foot" }, html("span", {}, item.platform + (item.vendor ? " (vendor run)" : "")), html("span", {}, data.failed[item.id] ? "saved data" : item.board ? day(item.as_of) : "")));
     const text = [item.title, item.section, item.platform, item.metric, item.scope, ...(item.entries || []).flatMap(e => [e.name, e.maker])].join(" ").toLowerCase();
-    if (!item.board) later(card, () => line(plot, [{ name: item.title, points: item.points, color: "var(--one)" }], { height: 118, step: item.step, unit: item.unit, compact: true, gapsAllowed: !!item.gaps, labels: item.labels, frontier: item.id === "tau-frontier", ...(item.reported && { dots: true }) }));
+    if (!item.board) later(card, () => line(plot, [{ name: item.title, points: item.points, color: "var(--one)" }], { height: 118, step: item.step, unit: item.unit, compact: true, gapsAllowed: !!item.gaps, labels: item.labels, frontier: item.id === "tau-frontier", log: !!item.log, ...(item.reported && { dots: true }) }));
     return { item, card, text };
   });
   function filter() {
@@ -120,7 +122,7 @@
   $("platform").append(...[...new Set(items.map(i => i.platform))].sort((a, b) => a.localeCompare(b)).map(p => html("option", { value: p }, p)));
   $("platform").addEventListener("change", e => { state.platform = e.target.value; filter(); });
   $("search").addEventListener("input", e => { state.words = e.target.value; filter(); });
-  $("charts-title").textContent = `All ${items.length} charts`;
+  $("charts-title").textContent = `All ${items.length} charts and rankings`;
   filter();
 
   // ---- Powered by Murf
@@ -160,7 +162,7 @@
       if (item.vendor) parts.push(html("p", {}, `${item.platform} also competes in this ranking.`));
       if (item.baseline) parts.push(html("p", {}, `Bars start at ${item.baseline}, not zero.`));
       if (item.history.length > 1) parts.push(table("How the lead moved", ["Date", "Leader", "Value"], [...item.history].reverse().map(h => [day(h.date), h.leader, amount(h.leader_value, item.unit)])));
-    } else line(plot, [{ name: item.title, points: item.points, color: "var(--one)" }], { height: 320, step: item.step, unit: item.unit, gapsAllowed: !!item.gaps, labels: item.labels, frontier: item.id === "tau-frontier", ...(item.reported && { dots: true }) });
+    } else line(plot, [{ name: item.title, points: item.points, color: "var(--one)" }], { height: 320, step: item.step, unit: item.unit, gapsAllowed: !!item.gaps, labels: item.labels, frontier: item.id === "tau-frontier", log: !!item.log, ...(item.reported && { dots: true }) });
     parts.push(html("div", { class: "actions" }, ...(item.url ? [html("a", { href: item.url }, `Source: ${item.platform}`)] : []), save), html("p", {}, [item.note, item.context].filter(Boolean).join(" ")));
     if (item.provisional) parts.push(html("p", {}, `${when(item.provisional, item.step)} is still being indexed.`));
     if (data.failed[id]) parts.push(html("p", {}, `The last check failed, so these are saved values from ${day(item.checked)}.`));
@@ -192,10 +194,5 @@
   const float = document.querySelector(".float");
   const top = new IntersectionObserver(([e]) => { float.hidden = e.isIntersecting; }); top.observe(document.querySelector(".start"));
 
-  // ---- agent prompt
-  const home = location.protocol.startsWith("http") && !/claude/.test(location.hostname) ? new URL(".", location.href).href : "https://dadeepak.github.io/singularity-index-voice/";
-  $("prompt").textContent = `On the 5th of every month, read ${home}digest.md\n\nI work on [text to speech / speech to text / speech to speech / voice agents] in [region].\nTell me in under 200 words:\n1. Which headline findings changed, and what that means for me.\n2. Which benchmarks I care about have a new leader, and by how much.\n3. The three developer, research or adoption trends that moved most.\n\nLink each point to its chart. Say if a source was stale. If nothing changed, say so in one line.`;
-  $("copy-prompt").addEventListener("click", e => copy($("prompt").textContent, e.target));
-  $("sources-line").append(`Sources: ${[...new Set(items.map(i => i.platform))].sort((a, b) => a.localeCompare(b)).join(", ")}.`);
   route();
 })();

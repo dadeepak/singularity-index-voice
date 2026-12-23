@@ -88,11 +88,10 @@
 
   // ---- the briefing
   const box = $("player"), slides = [
-    { id: "intro", title: "Where voice AI stands", lines: story.headline, intro: true },
-    ...story.chapters.map(c => ({ id: c.id, title: c.title, lines: [...c.text, c.so[0]], chapter: c })),
+    ...story.chapters.map(c => ({ id: c.id, title: c.title, lines: [...c.text, ...c.so], chapter: c })),
     { id: "decide", title: "What to do next", decide: true }];
   let slide = 0, role = 0, showing = null;  // showing: an answer in place of the slide
-  const spokenLines = s => s.decide ? decided().lines : s.intro ? s.lines : [s.title, ...s.lines];
+  const spokenLines = s => s.decide ? decided().lines : [s.title, ...s.lines];
   const decided = () => { const r = story.decisions[role]; return { lines: [...r.do.map(([t, w]) => `${t}. ${w}`), r.watch], r }; };
 
   function paint() {
@@ -116,11 +115,10 @@
       words.replaceChildren(html("h2", {}, s.title), chips, ...marks);
       const id = r.do.map(d => d[2]).find(Boolean); if (id) side.append(card(chartOf(id)));
     } else {
-      const head = html("h2", {}, s.title); lines = s.lines; marks = lines.map((t, i) => html("p", { class: s.chapter && i === lines.length - 1 ? "todo" : "" }, s.chapter && i === lines.length - 1 ? html("b", {}, "What to do: ") : null, t));
+      const head = html("h2", {}, s.title); lines = s.lines; marks = lines.map(t => { return html("p", { class: t === s.chapter.so[0] ? "todo" : "" }, t === s.chapter.so[0] ? html("b", {}, "Our reading: ") : null, t); });
       words.replaceChildren(head, ...marks);
-      if (!s.intro) marks.unshift(head);
-      if (s.intro) side.append(html("dl", { class: "figures" }, ...story.figures.map(([v, t]) => html("div", {}, html("dd", {}, v), html("dt", {}, t)))));
-      else if (s.chapter.charts.length) side.append(card(s.chapter.charts[0]));
+      marks.unshift(head);
+      if (s.chapter.charts.length) side.append(card(s.chapter.charts[0]));
       else side.append(window.regionTable(true));
     }
     s.marks = marks;
@@ -132,7 +130,7 @@
   }
   const chartOf = id => { const b = data.boards[id] || data.series[id]; return { kind: "item", id, title: b.title, caption: `${b.platform}. ${b.metric || b.scope || ""}` }; };
   function card(spec) { const host = html("div", { class: "plot" }), c = html("figure", { class: "sheet" }, html("figcaption", {}, html("b", {}, spec.title), spec.caption ? html("span", {}, spec.caption) : null), host); show(host, spec); return c; }
-  const suggestions = () => html("div", { class: "asks" }, html("b", {}, "People also ask"), ...["best-agent", "build", "cost", "languages", "do-agents", "region-apac"].map(id => bank.find(a => a.id === id)).filter(Boolean).map(a => { const b = html("button", {}, a.q); b.addEventListener("click", () => reply(a)); return b; }));
+  const suggestions = () => html("div", { class: "asks" }, html("b", {}, "People also ask"), ...["index", "best-agent", "cost", "hardware", "consent", "do-agents", "region-apac"].map(id => bank.find(a => a.id === id)).filter(Boolean).map(a => { const b = html("button", {}, a.q); b.addEventListener("click", () => reply(a)); return b; }));
   function regionLines(id) {
     const d = data.regions.rows[id].downloads, end = data.regions.month, from = `${end.slice(0, 4) - 1}${end.slice(4)}`;
     return [["stt", "Speech to text"], ["tts", "Text to speech"], ["agents", "Voice agents"], ["base", "Python in general"]].map(([k, name]) => ({ name, points: Object.fromEntries(Object.entries(d[k]).filter(([m]) => m >= from).map(([m, v]) => [m, v / d[k][from]])) }));
@@ -216,7 +214,7 @@
     document.querySelectorAll(".by-voice").forEach(e => { e.hidden = !on; });
     if (box.open) buttons(!!run);
   }
-  document.querySelectorAll(".launch").forEach(b => b.addEventListener("click", () => openAt("intro", voiced(spokenLines(slides[0])))));
+  document.querySelectorAll(".launch").forEach(b => b.addEventListener("click", () => openAt("index", voiced(spokenLines(slides[0])))));
   launch();
   if (server) fetch(server + "/api/voice").then(r => r.ok && r.json()).then(r => { live = !!r?.ready; if (live) { document.querySelectorAll(".mic").forEach(m => { m.hidden = false; }); refresh(); } }).catch(() => {});
 

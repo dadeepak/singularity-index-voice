@@ -337,7 +337,7 @@ class Boards:
             cell = next(str(c) for c in row if "<a " in str(c))
             maker, _, name = re.search(r"<a [^>]*>([^<]+)</a>", cell)[1].partition("/")
             badges = [text for mark, text in (("Open weights", "Open weights"), ("Ensemble", "Combines several models")) if f'title="{mark}' in cell]
-            entries.append({"name": name, "maker": maker_of(f"{maker} {name}") or maker, "value": float(row[column]), "note": ". ".join(badges)})
+            entries.append({"name": name, "path": f"{maker}/{name}", "maker": maker_of(f"{maker} {name}") or maker, "value": float(row[column]), "note": ". ".join(badges)})
         return {"as_of": str(datetime.strptime(stated[1], "%d %B %Y").date()), "entries": entries}
 
     # VoiceBench ----------------------------------------------------------------------

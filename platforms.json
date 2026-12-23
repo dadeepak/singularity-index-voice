@@ -68,29 +68,44 @@
   "name": "Artificial Analysis",
   "url": "https://artificialanalysis.ai/text-to-speech/models",
   "measures": "TTS, STT and speech-to-speech quality, speed and price",
-  "why": "Its terms do not allow its results to be republished without a licence.",
-  "murf": "Lists Falcon 2.1, Falcon 2 and Speech Gen 2"
+  "why": "Its terms do not allow its results in a public ranking or comparison site without written consent.",
+  "murf": "Lists Falcon 2.1, Falcon 2 and Speech Gen 2",
+  "open": {
+   "tts": "https://artificialanalysis.ai/text-to-speech/models",
+   "stt": "https://artificialanalysis.ai/speech-to-text",
+   "sts": "https://artificialanalysis.ai/speech-to-speech"
+  }
  },
  {
   "name": "MIVAS (Bluejay Labs)",
   "url": "https://research.getbluejay.ai/benchmarks/mivas",
   "measures": "Whether agents finish healthcare, legal and support calls five times in a row",
   "why": "Bluejay’s terms do not allow automated reading or republishing.",
-  "murf": "See the site"
+  "murf": "See the site",
+  "open": {
+   "agents": "https://research.getbluejay.ai/benchmarks/mivas"
+  }
  },
  {
   "name": "OpenRouter",
   "url": "https://openrouter.ai/rankings/speech",
   "measures": "Which speech and transcription models developers use most",
-  "why": "Its terms do not allow its rankings to be copied. Its published annual report is cited above.",
-  "murf": "See the site"
+  "why": "Its terms do not allow its live rankings to be copied. Figures from its published annual report are shown on the home page.",
+  "murf": "See the site",
+  "open": {
+   "tts": "https://openrouter.ai/rankings/speech",
+   "stt": "https://openrouter.ai/rankings/speech"
+  }
  },
  {
   "name": "TTS Arena V2",
   "url": "https://tts-agi-tts-arena-v2.hf.space/leaderboard",
   "measures": "Blind votes on English voices",
   "why": "Its terms do not allow automated reading and protect its rankings.",
-  "murf": "See the site"
+  "murf": "See the site",
+  "open": {
+   "tts": "https://tts-agi-tts-arena-v2.hf.space/leaderboard"
+  }
  },
  {
   "name": "Murf Falcon benchmarks",

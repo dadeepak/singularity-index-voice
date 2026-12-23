@@ -12,8 +12,8 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-# These refuse back-to-back calls, so leave three seconds between them.
-SLOW_DOWN = {"wikimedia.org", "benchmarks.cekura.ai", "benchmarks.coval.ai"}
+# These refuse back-to-back calls. Seconds to leave between two of them.
+SLOW_DOWN = {"wikimedia.org": 3, "benchmarks.cekura.ai": 3, "benchmarks.coval.ai": 3, "api.npmjs.org": 1.2}
 USER_AGENT = "VoiceSingularityIndex/1.0 (weekly public-data refresh)"
 
 
@@ -30,7 +30,7 @@ class Feeds:
         self.next_call = {}
 
     # HTTP ------------------------------------------------------------------
-    def _request(self, url, body=None):
+    def _request(self, url, body=None, kind=None):
         host = url.split("/")[2]
         if host in self.dead_hosts:
             raise Unavailable(self.dead_hosts[host])
@@ -40,9 +40,9 @@ class Feeds:
                 raise Unavailable("time budget used up")
             if host in SLOW_DOWN:
                 time.sleep(max(0, self.next_call.get(host, 0) - time.monotonic()))
-                self.next_call[host] = time.monotonic() + 3
+                self.next_call[host] = time.monotonic() + SLOW_DOWN[host]
             try:
-                request = Request(url, data=body, headers={"User-Agent": USER_AGENT})
+                request = Request(url, data=body, headers={"User-Agent": USER_AGENT, **({"Content-Type": kind} if kind else {})})
                 with urlopen(request, timeout=min(45, left)) as response:
                     return response.read(), dict(response.headers)
             except HTTPError as error:
@@ -59,11 +59,15 @@ class Feeds:
                 time.sleep(2)
 
     @cache
-    def text(self, url, body=None):
-        return self._request(url, body.encode() if body else None)[0].decode("utf-8-sig")
+    def text(self, url, body=None, kind=None):
+        return self._request(url, body.encode() if body else None, kind)[0].decode("utf-8-sig")
 
-    def json(self, url):
-        return json.loads(self.text(url))
+    @cache
+    def bytes(self, url):
+        return self._request(url)[0]
+
+    def json(self, url, body=None, kind=None):
+        return json.loads(self.text(url, body, kind))
 
     def pages(self, url, limit=200):
         """Follow Link: rel=next. A page cap must never look like a fall in the count."""

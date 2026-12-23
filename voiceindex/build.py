@@ -8,9 +8,10 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import quote, urlencode
 
+from . import index
 from .boards import Boards
 from .feeds import Feeds, Unavailable
-from .periods import last_closed, month_index
+from .periods import last_closed, last_closed_month, month_index
 from .regions import Regions
 from .series import Series
 from .story import Story
@@ -90,6 +91,9 @@ def check_reports(reports):
     for fact in reports["facts"]:
         if not fact["url"].startswith("https://") or not fact["date"]:
             raise ValueError(f"{fact['text'][:40]}: missing source link or date")
+    tokens = reports["tokens"]
+    if not tokens["url"].startswith("https://") or not tokens["date"] or not all(math.isfinite(r["price"]) and math.isfinite(r["share"]) for r in tokens["rows"]):
+        raise ValueError("tokens: missing source link, date or value")
     return reports
 
 
@@ -146,8 +150,24 @@ def origin(item):
     if source == "hub":
         kind, tag = ref.split("/")
         return "Hugging Face Hub", f"https://huggingface.co/{kind}?{'pipeline_tag' if kind == 'models' else 'task_categories'}={tag}&sort=created"
+    if source in ("openalex_share", "openalex_ratio"):
+        source, ref = "openalex", ref.split(" / ")[0]
     return {
         "pypi": ("PyPI downloads", f"https://pypistats.org/packages/{ref}"),
+        "pypi_share": ("PyPI downloads", "https://clickpy.clickhouse.com/"),
+        "npm_share": ("npm downloads", "https://github.com/npm/registry/blob/main/docs/download-counts.md"),
+        "epoch": ("Epoch AI", "https://epoch.ai/data/ai-models"),
+        "epoch_chips": ("Epoch AI", "https://epoch.ai/data/machine-learning-hardware"),
+        "published": ("Published papers", ref),
+        "asr_frontier": ("Open ASR Leaderboard", "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard"),
+        "stt_price": ("LiteLLM price table", "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json"),
+        "languages": ("Mozilla Common Voice", "https://github.com/common-voice/cv-dataset"),
+        "yc_year": ("Y Combinator directory", "https://www.ycombinator.com/companies?query=voice"),
+        "toolkit_people": ("LiveKit Agents and Pipecat repositories", "https://github.com/livekit/agents/commits"),
+        "hackernews_share": ("Hacker News", "https://hn.algolia.com/?" + urlencode({"query": "voice agent", "type": "story"})),
+        "wikipedia_share": ("Wikimedia pageviews", "https://pageviews.wmcloud.org/?project=en.wikipedia.org&pages=" + ref.replace(" ", "|")),
+        "incidents": ("AI Incident Database", "https://incidentdatabase.ai/"),
+        "bls": ("US Bureau of Labor Statistics", f"https://data.bls.gov/timeseries/{ref}"),
         "npm": ("npm downloads", f"https://www.npmjs.com/package/{ref}"),
         "openalex": ("OpenAlex", "https://openalex.org/works?filter=" + quote(f"title_and_abstract.search:{ref}", safe=":")),
         "wikipedia": ("Wikimedia pageviews", f"https://pageviews.wmcloud.org/?project=en.wikipedia.org&pages={ref}"),
@@ -167,6 +187,8 @@ def merge_definitions(data):
                 measured = {k: v for k, v in data[kind][item["id"]].items() if k in MEASURED}
                 if kind == "series":
                     fields["platform"], fields["url"] = origin(item)
+                    if item["source"] == "published":
+                        fields["links"] = [{"date": e["date"], "url": e["url"]} for e in item["entries"]]
                 rows[item["id"]] = {**fields, **measured}
         data[kind] = rows
     return data
@@ -200,6 +222,7 @@ def refresh(today, only=None, output=OUTPUT):
                 points, labels = tau_frontier(boards)
             else:
                 points = series.collect(item, saved.get("points", {}))
+                labels = item.pop("labels", {})
             points = check_series(item, points, saved.get("points", {}), today)
         except (Unavailable, ValueError, KeyError, IndexError, TypeError) as error:
             keep("series", item, error if isinstance(error, (Unavailable, ValueError)) else type(error).__name__)
@@ -248,6 +271,7 @@ def refresh(today, only=None, output=OUTPUT):
     if not data["series"] and not data["boards"]:
         raise SystemExit("No source answered and there is no saved snapshot. Nothing written.")
     merge_definitions(data)
+    data["index"] = index.build(definitions("index.json"), data["series"], last_closed_month(today))
     data["story"] = tell(data, previous.get("story"))
     write(data, output)
     return data

@@ -76,6 +76,14 @@
    "date": "2026-11-18"
   },
   {
+   "figure": "16M+",
+   "text": "interactions a day handled by Amazon Connect, the call centre service of AWS.",
+   "source": "AWS",
+   "url": "https://aws.amazon.com/blogs/contact-center/amazon-connect-at-reinvent-2025-creating-the-future-of-customer-experience-with-ai",
+   "date": "2025-12-12",
+   "company": true
+  },
+  {
    "figure": "150M+",
    "text": "people talk to ChatGPT using features such as Voice and Dictation, according to OpenAI.",
    "source": "TechCrunch",
@@ -170,5 +178,33 @@
    "url": "https://analyticsindiamag.com/ai-features/how-voice-ai-grew-up-in-india-in-2026",
    "date": "2026-12-11"
   }
- ]
+ ],
+ "tokens": {
+  "source": "OpenRouter, State of AI 2026, Fig. V.9",
+  "url": "https://openrouter.ai/state-of-ai/2026#fig-V.9",
+  "date": "2026-11-30",
+  "note": "Read in the report’s own data file, https://openrouter.ai/state-of-ai-2026.json. Prices are averages of what users paid. Shares are of the tokens OpenRouter could sort by task, not of all tokens.",
+  "rows": [
+   {
+    "name": "Speech to text",
+    "price": 10.87,
+    "share": 0.036
+   },
+   {
+    "name": "Text to speech",
+    "price": 9.53,
+    "share": 0.03
+   },
+   {
+    "name": "Video",
+    "price": 6.32,
+    "share": 0.34
+   },
+   {
+    "name": "Image",
+    "price": 3.15,
+    "share": 0.92
+   }
+  ]
+ }
 }

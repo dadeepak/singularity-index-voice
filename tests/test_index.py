@@ -5,7 +5,7 @@ import unittest
 from datetime import date
 from html import unescape
 
-from voiceindex import build, digest, page, story, voice
+from voiceindex import build, digest, index, page, story, voice
 
 BOARD = {"unit": "ms", "better": "lower"}
 
@@ -106,18 +106,47 @@ class Snapshot(unittest.TestCase):
         self.assertEqual(len(saved["leaders"]), len(self.data["boards"]))
 
 
+class Index(unittest.TestCase):
+    data, plan = build.load(), build.definitions("index.json")
+
+    def test_a_steady_rise_goes_from_0_to_100(self):
+        plan = {"start": "2000-01", "least": 24, "factors": [{"id": "a", "name": "A", "asks": "?", "measures": [{"id": "x"}]}, {"id": "b", "name": "B", "asks": "?", "measures": [{"id": "y", "falls": True}]}]}
+        rising = {"points": {f"{y}-{m:02}": y + m / 12 for y in range(2000, 2010) for m in range(1, 13)}}
+        falling = {"points": {k: -v for k, v in rising["points"].items()}}
+        line = index.build(plan, {"x": rising, "y": falling}, "2009-12")
+        self.assertEqual((line["value"][0], line["value"][-1], line["value"]), (0, 100, sorted(line["value"])))
+        self.assertAlmostEqual(line["value"][60], 50, delta=5)  # smoothing makes the line trail by a few months
+        self.assertEqual(line["value"], line["low"], "both factors say the same, so leaving one out changes nothing")
+
+    def test_short_histories_wait_and_records_stand(self):
+        plan = {"start": "2000-01", "least": 24, "factors": [{"id": "a", "name": "A", "asks": "?", "measures": [{"id": "x", "holds": True}, {"id": "new"}]}]}
+        line = index.build(plan, {"x": {"points": {"2000-01": 1, "2003-01": 2}}, "new": {"points": {"2008-01": 1, "2008-06": 2}}}, "2009-12")
+        self.assertEqual([w["id"] for w in line["waiting"]], ["new"])
+        self.assertEqual(line["factors"][0]["measures"][0]["to"], "2009-12")
+
+    def test_the_saved_line_is_current_and_inside_its_band(self):
+        saved = self.data["index"]
+        self.assertEqual(saved, json.loads(json.dumps(index.build(self.plan, self.data["series"], saved["months"][1]))), "run refresh.py: the saved index is old")
+        self.assertTrue(all(low <= v <= high for low, v, high in zip(saved["low"], saved["value"], saved["high"])))
+        self.assertAlmostEqual(sum(f["lift"] for f in saved["factors"]), saved["value"][-1] - saved["value"][-1 - index.RECENT], delta=1)
+
+    def test_no_benchmark_and_no_murf_figure_feeds_the_line(self):
+        used = {m["id"] for f in self.plan["factors"] for m in f["measures"]}
+        self.assertFalse(used & self.data["boards"].keys())
+        for key in used:
+            self.assertNotIn("murf", json.dumps({k: v for k, v in self.data["series"][key].items() if k != "note"}).lower(), key)
+
+
 class Stories(unittest.TestCase):
     data = build.load()
 
     def test_headlines_soften_when_the_data_turns(self):
         self.assertEqual(self.data["story"], json.loads(json.dumps(story.Story(self.data).tell())), "run refresh.py: the saved story is old")
         turned = copy.deepcopy(self.data)
-        for points in turned["regions"]["rows"]["world"]["downloads"].values():
-            for month in points:
-                points[month] = 100
+        turned["index"]["high"] = [100] * len(turned["index"]["high"])
         told = story.Story(turned).tell()
-        self.assertIn("demand", told["softened"])
-        self.assertEqual(told["chapters"][0]["title"], "How fast voice is growing")
+        self.assertIn("index", told["softened"])
+        self.assertEqual(told["chapters"][0]["title"], "How fast is voice AI changing?")
 
     def test_correlation(self):
         self.assertAlmostEqual(story.rank_correlation([(1, 10), (2, 20), (3, 40)]), 1)
@@ -155,19 +184,20 @@ class Pages(unittest.TestCase):
 
     def test_the_page_holds_the_story_without_scripts(self):
         text = unescape((self.site / "index.html").read_text(encoding="utf-8"))
-        for passage in voice.passages(self.data["story"]):
+        for passage in voice.passages({**self.data["story"], "answers": []}):
             for sentence in re.split(r"(?<=\.) ", passage):
                 self.assertIn(sentence.rstrip("."), text)
 
     def test_search_engines_get_valid_data(self):
         text = (self.site / "index.html").read_text(encoding="utf-8")
         graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)[1])["@graph"]
-        self.assertEqual([g["@type"] for g in graph], ["WebSite", "Dataset", "FAQPage"])
+        self.assertEqual([g["@type"] for g in graph], ["WebSite", "Dataset"])
         self.assertEqual(graph[1]["dateModified"], self.data["checked"])
         for name in ("canonical", "og:image", "twitter:card", 'name="description"'):
             self.assertIn(name, text)
         self.assertTrue((self.site / "card.png").exists())
-        self.assertIn(page.SITE + "rankings.html", (self.site / "sitemap.xml").read_text(encoding="utf-8"))
+        for name in ("rankings.html", "about.html"):
+            self.assertIn(page.SITE + name, (self.site / "sitemap.xml").read_text(encoding="utf-8"))
         ranked = (self.site / "rankings.html").read_text(encoding="utf-8")
         self.assertEqual(ranked.count("<section id="), len(self.data["boards"]))
 

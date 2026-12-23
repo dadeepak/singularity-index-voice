@@ -1,0 +1,185 @@
+{
+ "start": "2000-01",
+ "least": 24,
+ "factors": [
+  {
+   "id": "research",
+   "name": "Research",
+   "asks": "How much of science works on speech?",
+   "measures": [
+    {
+     "id": "share-papers-tts"
+    },
+    {
+     "id": "share-papers-asr"
+    },
+    {
+     "id": "share-papers-talk"
+    }
+   ]
+  },
+  {
+   "id": "training",
+   "name": "Training",
+   "asks": "How much computing and recorded speech goes into one model?",
+   "measures": [
+    {
+     "id": "compute-speech",
+     "log": true,
+     "holds": true
+    },
+    {
+     "id": "hours-speech",
+     "log": true,
+     "holds": true
+    },
+    {
+     "id": "languages-open",
+     "holds": true
+    }
+   ]
+  },
+  {
+   "id": "accuracy",
+   "name": "Accuracy",
+   "asks": "How many words does it still get wrong?",
+   "measures": [
+    {
+     "id": "wer-open",
+     "falls": true,
+     "holds": true
+    },
+    {
+     "id": "wer-phone",
+     "falls": true
+    }
+   ]
+  },
+  {
+   "id": "price",
+   "name": "Price",
+   "asks": "What does an hour of speech to text cost?",
+   "measures": [
+    {
+     "id": "price-stt",
+     "falls": true
+    }
+   ]
+  },
+  {
+   "id": "tts",
+   "name": "Text to speech",
+   "asks": "How much software speaks?",
+   "measures": [
+    {
+     "id": "share-dl-tts"
+    },
+    {
+     "id": "hf-models-text-to-speech"
+    }
+   ]
+  },
+  {
+   "id": "stt",
+   "name": "Speech to text",
+   "asks": "How much software listens?",
+   "measures": [
+    {
+     "id": "share-dl-stt"
+    },
+    {
+     "id": "hf-models-automatic-speech-recognition"
+    }
+   ]
+  },
+  {
+   "id": "apis",
+   "name": "Voice APIs",
+   "asks": "Do developers call AWS, Microsoft, Google and the specialists?",
+   "measures": [
+    {
+     "id": "share-js-cloud"
+    },
+    {
+     "id": "share-js-specialists"
+    },
+    {
+     "id": "livekit-plugins"
+    }
+   ]
+  },
+  {
+   "id": "agents",
+   "name": "Agents and MCP",
+   "asks": "Are voice agents and voice tools for AI assistants spreading?",
+   "measures": [
+    {
+     "id": "share-dl-agents"
+    },
+    {
+     "id": "share-js-agents"
+    },
+    {
+     "id": "share-dl-mcp"
+    }
+   ]
+  },
+  {
+   "id": "infra",
+   "name": "Infrastructure",
+   "asks": "Is the machinery that voice runs on growing?",
+   "measures": [
+    {
+     "id": "chip-efficiency",
+     "log": true,
+     "holds": true
+    },
+    {
+     "id": "share-dl-serving"
+    },
+    {
+     "id": "share-js-realtime"
+    }
+   ]
+  },
+  {
+   "id": "media",
+   "name": "Media and games",
+   "asks": "Does it make music, dubbing and sound?",
+   "measures": [
+    {
+     "id": "share-papers-media"
+    },
+    {
+     "id": "hf-models-text-to-audio"
+    }
+   ]
+  },
+  {
+   "id": "builders",
+   "name": "Builders",
+   "asks": "Are people betting their time on it?",
+   "measures": [
+    {
+     "id": "yc-year"
+    },
+    {
+     "id": "toolkit-people"
+    }
+   ]
+  },
+  {
+   "id": "attention",
+   "name": "Attention",
+   "asks": "Are people talking about it?",
+   "measures": [
+    {
+     "id": "share-hn"
+    },
+    {
+     "id": "share-wiki"
+    }
+   ]
+  }
+ ]
+}

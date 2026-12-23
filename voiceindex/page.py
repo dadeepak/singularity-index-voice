@@ -12,9 +12,9 @@ from .build import ROOT
 SITE = "https://dadeepak.github.io/singularity-index-voice/"  # the address search engines should use, for every copy
 REPO = "https://github.com/dadeepak/singularity-index-voice"
 MONTHS = "January February March April May June July August September October November December".split()
-TITLE = "Voice Singularity Index: TTS, STT and voice agent benchmarks"
-ABOUT = ("Public benchmarks, prices, latency and adoption for text to speech, speech to text, speech to speech and voice agents, "
-         "by region, with what it means for founders and leaders.")
+TITLE = "Voice Singularity Index: is voice AI accelerating?"
+ABOUT = ("One line for all of voice AI. It merges public data on research, chips, training, TTS and STT APIs, voice agents, price and accuracy, "
+         "with benchmarks, regions and advice for leaders.")
 
 
 def day(value):
@@ -23,7 +23,11 @@ def day(value):
 
 
 def amount(value, unit):
-    number = f"{value:,.0f}" if abs(value) >= 1000 else f"{value:.4g}"
+    if value >= 1e12:
+        power = len(f"{value:.0f}") - 1
+        number = f"{value / 10 ** power:.1f} × 10" + str(power).translate(str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹"))
+    else:
+        number = f"{value / 1e6:.4g} million" if value >= 1e6 else f"{value:,.0f}" if abs(value) >= 1000 else f"{value:.3g}"
     return f"${number}{unit[1:]}" if unit.startswith("$") else f"{number}{unit}" if unit.startswith("%") else f"{number} {unit}".strip()
 
 
@@ -40,13 +44,50 @@ def items(texts):
     return tag("ul", "".join(tag("li", escape(t)) for t in texts), class_="moves")
 
 
-def chapters(story):
+def chapter(story, name):
+    return next(c for c in story["chapters"] if c["id"] == name)
+
+
+def telling(c, heading="h3"):
+    """One finding: headline, facts, what we make of it, sources. The charts are added by the scripts."""
+    body = tag(heading, escape(c["title"])) + "".join(tag("p", escape(t)) for t in c["text"])
+    advice = tag("p", tag("b", "Our reading:") + " " + escape(c["so"][0]), class_="so") if len(c["so"]) == 1 else ""
+    return body + advice + tag("p", "Sources: " + ", ".join(link(n, u) for n, u in {n: dict(reversed(c["sources"]))[n] for n, _ in c["sources"]}.items()) + ".", class_="sources")
+
+
+def findings(story):
+    return "\n".join(f'<article class="finding" id="story-{name}" data-chapter="{name}"><div class="tell">{telling(chapter(story, name))}</div><div class="charts"></div></article>' for name in ("price", "able", "wait", "errors", "tokens"))
+
+
+def measures(data):
+    """Every measure in the index: two years ago, now, and who publishes it."""
     out = []
-    for i, c in enumerate(story["chapters"]):
-        body = tag("h2", escape(c["title"])) + "".join(tag("p", escape(t)) for t in c["text"])
-        body += tag("h3", "What to do") + items(c["so"]) + tag("p", "Sources: " + ", ".join(link(n, u) for n, u in c["sources"]) + ".", class_="sources")
-        out.append(f'<section class="band chapter{" tint" if i % 2 else ""}" id="story-{c["id"]}" data-chapter="{c["id"]}"><div class="tell">{body}</div><div class="charts"></div></section>')
-    return "\n".join(out)
+    for f in data["index"]["factors"]:
+        for i, m in enumerate(f["measures"]):
+            s = data["series"][m["id"]]
+            end, last = data["index"]["months"][1], max(s["points"])
+            first = max((p for p in s["points"] if p[:7] <= f"{int(end[:4]) - 2}{end[4:]}"), default=min(s["points"]))
+            year = lambda period: day(period[:7]) if s["step"] in (0, 1) else period[:4]
+            lead = tag("th", escape(f["name"]) + tag("small", f"{f['lift']:+.1f} points in two years"), scope="rowgroup", rowspan=len(f["measures"])) if i == 0 else ""
+            out.append(tag("tr", lead + tag("td", link(s["title"], "#" + m["id"])) + tag("td", escape(amount(s["points"][first], s["unit"])) + tag("small", year(first))) + tag("td", escape(amount(s["points"][last], s["unit"])) + tag("small", year(last))) + tag("td", link(s["platform"], s["url"])), **({"class_": "first"} if i == 0 else {})))
+    return "".join(out)
+
+
+def rules(data):
+    return "".join(tag("tr", tag("th", escape(r["place"]), scope="row") + tag("td", escape(r["status"])) + tag("td", escape(r["text"])) + tag("td", link(r["source"], r["url"]))) for r in data["regions"]["rules"])
+
+
+def scoreboards(data):
+    """Who is first where. Rankings we may not copy are linked to in the same table."""
+    out = []
+    for p in (p for p in data["platforms"] if p.get("open")):
+        cells = "".join(tag("td", link("See its ranking", p["open"][k]) if k in p["open"] else "") for k in ("tts", "stt", "sts", "agents"))
+        out.append(tag("tr", tag("th", link(p["name"], p["url"]), scope="row") + cells, class_="open"))
+    for row in data["story"]["scoreboards"]:
+        cells = "".join(tag("td", (link(c["name"], "#" + c["board"]) + tag("small", escape(c["what"]))) if c else "") for c in row["cells"])
+        vendor = any(b.get("vendor") for b in data["boards"].values() if b["platform"] == row["platform"])
+        out.append(tag("tr", tag("th", escape(row["platform"]) + (tag("small", "sells speech itself") if vendor else ""), scope="row") + cells))
+    return "".join(out)
 
 
 def region_table(data):
@@ -65,12 +106,10 @@ def regions(data):
     for region in plan["regions"]:
         key, brief = region["id"], data["story"]["briefs"][region["id"]]
         body = tag("h3", escape(f"{region['name']}: {region['said'].removeprefix('the ')}" if key not in ("world", "row") else region["name"])) + tag("p", escape(region["covers"]), class_="quiet")
-        body += tag("div", "".join(tag("p", escape(t)) for t in brief["text"]) + tag("h4", "What to do") + items(brief["so"]), class_="brief")
-        side = ""
-        for title, rows, line in (("In use", [f for f in plan["facts"] if key in f["regions"]], lambda f: f"<b>{escape(f['figure'])}</b> {escape(f['text'])}"),
-                                  ("Rules on AI voices", [r for r in plan["rules"] if key in r["regions"]], lambda r: f"<b>{escape(r['place'])}.</b> {escape(r['status'])}. {escape(r['text'])}")):
-            if rows:
-                side += tag("h4", title) + tag("ul", "".join(tag("li", line(r) + f" <small>{link(r['source'], r['url'])}, {day(r['date'])}</small>") for r in rows), class_="known")
+        body += tag("div", "".join(tag("p", escape(t)) for t in brief["text"]) + tag("h4", "Our reading") + items(brief["so"]), class_="brief")
+        side, used = "", [f for f in plan["facts"] if key in f["regions"]][:3]
+        if used:
+            side = tag("h4", "In use") + tag("ul", "".join(tag("li", f"<b>{escape(f['figure'])}</b> {escape(f['text'])} <small>{link(f['source'], f['url'])}, {day(f['date'])}</small>") for f in used), class_="known")
         out.append(f'<article class="region" id="region-{key}" data-region="{key}"><div class="tell">{body}{side}</div><div class="charts"></div></article>')
     return "\n".join(out)
 
@@ -83,15 +122,12 @@ def decisions(story):
     return "\n".join(out)
 
 
-def answers(story):
-    return "\n".join(f'<details id="q-{a["id"]}"><summary>{escape(a["q"])}</summary>{"".join(tag("p", escape(t)) for t in a["text"])}{link("See the data", "#" + a["chart"]) if a.get("chart") else ""}</details>' for a in story["answers"])
-
-
-def facts(data, company):
-    return "".join(tag("li", f"<b>{escape(f['figure'])}</b><span>{escape(f['text'])}</span> <small>{link(f['source'], f['url'])}, {day(f['date'])}</small>") for f in data["reports"]["facts"] if bool(f.get("company")) == company)
+def companies(data):
+    return "".join(tag("li", f"<b>{escape(f['figure'])}</b><span>{escape(f['text'])}</span> <small>{link(f['source'], f['url'])}, {day(f['date'])}</small>") for f in data["reports"]["facts"] if f.get("company"))
 
 
 def platforms(data):
+    """Every publisher, how much of this site rests on it, and why some are only linked to."""
     lead, out = [b for b in data["boards"].values() if not b.get("group")], []
     for p in data["platforms"]:
         here = [b for b in lead if b["platform"] == p["name"]]
@@ -100,23 +136,31 @@ def platforms(data):
     return "".join(out)
 
 
+def notes(data):
+    """Method note and licence for every measure in the index."""
+    rows = []
+    for f in data["index"]["factors"]:
+        for m in f["measures"]:
+            s = data["series"][m["id"]]
+            rows.append(tag("tr", tag("th", link(s["title"], "index.html#" + m["id"]) + tag("small", escape(f["name"])), scope="row") + tag("td", escape(s["note"])) + tag("td", link(s["platform"], s["url"]))))
+    return "".join(rows)
+
+
 def structured(data):
-    """What search engines read: the site, the dataset and the questions shown on the page."""
-    faq = [{"@type": "Question", "name": a["q"], "acceptedAnswer": {"@type": "Answer", "text": " ".join(a["text"])}} for a in data["story"]["answers"]]
+    """What search engines read: the site and the dataset."""
     graph = [{"@type": "WebSite", "@id": SITE + "#site", "name": "Voice Singularity Index", "url": SITE, "description": ABOUT, "inLanguage": "en"},
              {"@type": "Dataset", "@id": SITE + "#data", "name": "Voice Singularity Index", "description": f"{ABOUT} {len(data['boards'])} rankings and {len(data['series'])} trends, each linked to its publisher.", "url": SITE,
               "dateModified": data["checked"], "isAccessibleForFree": True, "creator": {"@type": "Organization", "name": "Voice Singularity Index", "url": SITE}, "spatialCoverage": "Worldwide",
               "keywords": ["text to speech benchmark", "TTS latency", "TTS pricing", "speech to text benchmark", "word error rate", "speech to speech", "voice agents", "voice AI"],
-              "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "digest.json"}, {"@type": "DataDownload", "encodingFormat": "text/html", "contentUrl": SITE + "rankings.html"}]},
-             {"@type": "FAQPage", "@id": SITE + "#questions", "mainEntity": faq}]
+              "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "digest.json"}, {"@type": "DataDownload", "encodingFormat": "text/html", "contentUrl": SITE + "rankings.html"}]}]
     text = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     return f'<script type="application/ld+json">{text}</script>'
 
 
 def fill(text, name, content):
-    new, found = re.subn(rf"(<!--{name}-->).*?(<!--/{name}-->)", lambda m: f"{m[1]}\n{content}\n{m[2]}", text, flags=re.S)
+    new, found = re.subn(rf"(<!--{name}-->).*?(<!--/{name}-->)", lambda m: f"{m[1]}{content}{m[2]}", text, flags=re.S)
     if found != 1:
-        raise ValueError(f"index.html needs one {name} marker pair")
+        raise ValueError(f"the page needs one {name} marker pair")
     return new
 
 
@@ -144,30 +188,44 @@ def rankings(data):
 
 def llms(data):
     story = data["story"]
-    lines = ["# Voice Singularity Index", "", f"> {ABOUT}", "", f"Checked {day(data['checked'])}. Powered by Murf, which sells text to speech and speech to text and appears in some of these benchmarks.", "", "## Findings", ""]
+    lines = ["# Voice Singularity Index", "", f"> {ABOUT}", "", f"Checked {day(data['checked'])}. Powered by Murf, which sells text to speech and speech to text and appears in some of these benchmarks. No Murf figure is a measure in the index.", "", "## Findings", ""]
     lines += [f"- {c['title'].rstrip('.')}. {' '.join(c['text'])}" for c in story["chapters"]]
-    lines += ["", "## Pages", "", f"- [The index]({SITE}): the story, regions, decisions and charts", f"- [Every ranking]({SITE}rankings.html): full tables with dates and sources", f"- [Monthly digest]({SITE}digest.md): what changed in the last 35 days", f"- [Digest as JSON]({SITE}digest.json)", "", "## Questions", ""]
+    lines += ["", "## Pages", "", f"- [The index]({SITE}): the merged line, safety, benchmarks, regions and advice", f"- [About]({SITE}about.html): purpose, principles, method, limits and interests", f"- [Every ranking]({SITE}rankings.html): full tables with dates and sources", f"- [Monthly digest]({SITE}digest.md): what changed in the last 35 days", f"- [Digest as JSON]({SITE}digest.json)", "", "## Questions", ""]
     lines += [f"- **{a['q']}** {' '.join(a['text'])}" for a in story["answers"]]
     return "\n".join(lines) + "\n"
 
 
+def head(title, about, path, extra=""):
+    share = "".join(f'<meta property="og:{k}" content="{escape(v)}">' for k, v in (("type", "website"), ("site_name", "Voice Singularity Index"), ("title", title), ("description", about), ("url", SITE + path), ("image", SITE + "card.png"),
+                                                                              ("image:width", "1200"), ("image:height", "630"), ("image:alt", "Voice Singularity Index: one line for all of voice AI")))
+    return "\n".join([f"<title>{title}</title>", f'<meta name="description" content="{escape(about)}">', f'<link rel="canonical" href="{SITE}{path}">', share, '<meta name="twitter:card" content="summary_large_image">', *([extra] if extra else [])])
+
+
 def write(data, folder=ROOT / "site"):
-    page = folder / "index.html"
-    text = page.read_text(encoding="utf-8")
-    story = data["story"]
-    head = "\n".join([f"<title>{TITLE}</title>", f'<meta name="description" content="{escape(ABOUT)}">', f'<link rel="canonical" href="{SITE}">',
-                      f'<meta property="og:type" content="website"><meta property="og:site_name" content="Voice Singularity Index"><meta property="og:title" content="{TITLE}"><meta property="og:description" content="{escape(ABOUT)}"><meta property="og:url" content="{SITE}"><meta property="og:image" content="{SITE}card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Voice Singularity Index: where voice AI stands, and what to do next">',
-                      '<meta name="twitter:card" content="summary_large_image">', structured(data)])
-    hero = story["hero"]
-    for name, content in (("head", head), ("headline", tag("p", escape(" ".join(story["headline"])), id="finding")),
-                          ("figures", "".join(f"<div><dd>{escape(v)}</dd><dt>{escape(t)}</dt></div>" for v, t in story["figures"])),
-                          ("hero", tag("figcaption", tag("b", "What 1,000 characters of speech cost, and how fast they start") + tag("span", escape(hero["text"])))), ("hero-note", tag("p", escape(hero["note"]), class_="hero-note")),
-                          ("story", chapters(story)), ("region-table", region_table(data)), ("regions", regions(data)), ("decisions", decisions(story)), ("answers", answers(story)),
-                          ("wrapped", facts(data, True)), ("facts", facts(data, False)), ("platforms", platforms(data)), ("checked", f"Checked {day(data['checked'])}. Cite as: Voice Singularity Index, {day(data['checked'])}, {link(SITE.removeprefix('https://').rstrip('/'), SITE)}.")):
-        text = fill(text, name, content)
-    page.write_text(text, encoding="utf-8")
+    story, line = data["story"], data["index"]
+    index, safety = chapter(story, "index"), chapter(story, "safety")
+    n = sum(len(f["measures"]) for f in line["factors"])
+    lead = [b for b in data["boards"].values() if not b.get("group")]
+    most = max({b["platform"] for b in lead}, key=lambda p: sum(b["platform"] == p for b in lead))
+    checked = f"Checked {day(data['checked'])}. Cite as: Voice Singularity Index, {day(data['checked'])}, {link(SITE.removeprefix('https://').rstrip('/'), SITE)}."
+    parts = {
+        "index.html": {
+            "head": head(TITLE, ABOUT, "", structured(data)), "title": escape(index["title"]), "finding": tag("p", escape(" ".join(index["text"][:2])), id="finding"),
+            "read": escape(" ".join(index["text"][2:])), "moved": telling(chapter(story, "moved"), "h2"), "measures": measures(data),
+            "safety": tag("h2", escape(safety["title"])) + "".join(tag("p", escape(t)) for t in safety["text"]) + tag("p", "Sources: " + ", ".join(link(a, u) for a, u in safety["sources"]) + ".", class_="sources"),
+            "duties": "".join(tag("li", escape(t)) for t in safety["so"]), "rules": rules(data), "findings": findings(story), "scoreboards": scoreboards(data),
+            "where": telling(chapter(story, "where"), "h2"), "region-table": region_table(data), "regions": regions(data), "decisions": decisions(story), "wrapped": companies(data), "checked": checked},
+        "about.html": {
+            "head": head("About the Voice Singularity Index: purpose, method and limits", "Why the Voice Singularity Index exists, what it asks of leaders, how the line is made, what it cannot show and who pays for it.", "about.html"),
+            "count": f"{n} measures in {len(line['factors'])} factors", "notes": notes(data), "platforms": platforms(data), "checked": checked,
+            "weight": f"{len(lead)} rankings from {len({b['platform'] for b in lead})} publishers are shown. {escape(most)} supplies {sum(b['platform'] == most for b in lead)} of them, more than anyone else, so no finding rests on {escape(most)} alone unless it says so. None of these rankings feeds the index, except the error rates in Hugging Face’s Open ASR Leaderboard."}}
+    for name, content in parts.items():
+        text = (folder / name).read_text(encoding="utf-8")
+        for marker, html in content.items():
+            text = fill(text, marker, html)
+        (folder / name).write_text(text, encoding="utf-8")
     (folder / "rankings.html").write_text(rankings(data), encoding="utf-8")
     (folder / "llms.txt").write_text(llms(data), encoding="utf-8")
     (folder / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
-    pages = "".join(f"<url><loc>{SITE}{name}</loc><lastmod>{data['checked']}</lastmod></url>" for name in ("", "rankings.html"))
+    pages = "".join(f"<url><loc>{SITE}{name}</loc><lastmod>{data['checked']}</lastmod></url>" for name in ("", "about.html", "rankings.html"))
     (folder / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{pages}</urlset>\n', encoding="utf-8")

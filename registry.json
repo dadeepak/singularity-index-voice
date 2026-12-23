@@ -983,5 +983,403 @@
   "scope": "Each batch since 2020",
   "note": "Our count: companies whose public Y Combinator profile contains the word “voice” or “speech”, as a share of the batch. Batches under 80 companies are left out. Profiles change as companies pivot, so past batches can move. Batches are placed at the end of their season.",
   "murf": false
+ },
+ {
+  "id": "share-papers-tts",
+  "title": "Text to speech in research",
+  "section": "Research & attention",
+  "source": "openalex_share",
+  "ref": "\"speech synthesis\"|\"text to speech\"|\"text-to-speech\"|\"voice synthesis\"|\"neural vocoder\"",
+  "unit": "papers per million",
+  "step": 12,
+  "scope": "Worldwide",
+  "note": "Papers on text to speech for every million articles and preprints of that year in OpenAlex, by words in the title. Counting against all papers takes out the general growth of publishing. Only finished years count."
+ },
+ {
+  "id": "share-papers-asr",
+  "title": "Speech recognition in research",
+  "section": "Research & attention",
+  "source": "openalex_share",
+  "ref": "\"speech recognition\"|\"speech to text\"|\"speech transcription\"",
+  "unit": "papers per million",
+  "step": 12,
+  "scope": "Worldwide",
+  "note": "Papers on speech recognition for every million articles and preprints of that year in OpenAlex, by words in the title. Counting against all papers takes out the general growth of publishing. Only finished years count."
+ },
+ {
+  "id": "share-papers-talk",
+  "title": "Spoken conversation in research",
+  "section": "Research & attention",
+  "source": "openalex_share",
+  "ref": "\"spoken dialogue\"|\"spoken dialog\"|\"voice assistant\"|\"voice agent\"|\"voice agents\"|\"speech-to-speech\"|\"spoken language model\"|\"speech language model\"|\"full-duplex speech\"",
+  "unit": "papers per million",
+  "step": 12,
+  "scope": "Worldwide",
+  "note": "Papers on spoken dialogue, voice assistants and agents, and speech-to-speech models for every million articles and preprints of that year in OpenAlex, by words in the title. Counting against all papers takes out the general growth of publishing. Only finished years count."
+ },
+ {
+  "id": "compute-speech",
+  "title": "Largest training run for a speech model",
+  "section": "Research & attention",
+  "source": "epoch",
+  "ref": "all_ai_models",
+  "unit": "FLOP",
+  "step": 0,
+  "scope": "Worldwide",
+  "note": "The most computing power used so far to train a published model that only handles speech or audio, as recorded or estimated by Epoch AI. Models without a published or estimated figure, which includes most commercial ones, are missing. Licence: CC BY.",
+  "log": true
+ },
+ {
+  "id": "wer-phone",
+  "title": "Errors on recorded phone calls, best published",
+  "section": "Speech to text",
+  "source": "published",
+  "ref": "https://doi.org/10.21437/interspeech.2020-1488",
+  "unit": "% of words wrong",
+  "step": 0,
+  "scope": "English",
+  "note": "Word error rate on the Switchboard half of the NIST 2000 phone-call test. Each value is the best result claimed in a paper’s own summary at the time. People make about 5% errors on it, so research has moved to other tests.",
+  "entries": [
+   {
+    "date": "2015-09-06",
+    "value": 8.0,
+    "source": "IBM, 2015",
+    "url": "https://doi.org/10.21437/interspeech.2015-632"
+   },
+   {
+    "date": "2016-09-08",
+    "value": 6.6,
+    "source": "IBM, 2016",
+    "url": "https://doi.org/10.21437/interspeech.2016-1460"
+   },
+   {
+    "date": "2017-08-20",
+    "value": 5.5,
+    "source": "IBM, 2017",
+    "url": "https://doi.org/10.21437/interspeech.2017-405"
+   },
+   {
+    "date": "2018-04-01",
+    "value": 5.1,
+    "source": "Microsoft, 2017 system",
+    "url": "https://doi.org/10.1109/icassp.2018.8461870"
+   },
+   {
+    "date": "2020-10-25",
+    "value": 4.8,
+    "source": "Tüske and others, IBM, 2020",
+    "url": "https://doi.org/10.21437/interspeech.2020-1488"
+   }
+  ]
+ },
+ {
+  "id": "wer-open",
+  "title": "Errors of the best open speech to text model",
+  "section": "Speech to text",
+  "source": "asr_frontier",
+  "ref": "open_asr_leaderboard",
+  "unit": "% of words wrong",
+  "step": 0,
+  "scope": "English",
+  "note": "Lowest average word error rate so far on the Open ASR Leaderboard, dated by when each open model was put on Hugging Face. Closed models and combinations of models are left out. Models are measured on today’s version of the test."
+ },
+ {
+  "id": "price-stt",
+  "title": "Lowest list price of an hour of speech to text",
+  "section": "Speech to text",
+  "source": "stt_price",
+  "ref": "litellm",
+  "unit": "$ per hour",
+  "step": 1,
+  "scope": "Worldwide",
+  "note": "Lowest price for speech to text in LiteLLM’s public price table at the end of each month. The table grew over time, so part of the fall comes from more services being listed."
+ },
+ {
+  "id": "languages-open",
+  "title": "Languages with 100 hours of open recordings",
+  "section": "Adoption",
+  "source": "languages",
+  "ref": "common-voice/cv-dataset",
+  "unit": "languages",
+  "step": 0,
+  "scope": "Worldwide",
+  "note": "Languages with at least 100 checked hours in each release of Mozilla Common Voice, the largest open collection of recorded speech given with consent."
+ },
+ {
+  "id": "share-dl-tts",
+  "title": "Text to speech in Python software",
+  "section": "Adoption",
+  "source": "pypi_share",
+  "ref": "gtts pyttsx3 edge-tts elevenlabs cartesia kokoro piper-tts",
+  "unit": "per 1,000",
+  "step": 1,
+  "scope": "Worldwide",
+  "note": "Downloads of seven text to speech packages for every 1,000 downloads of requests, a package that nearly all Python software uses. This takes out the general growth of downloads. Servers and automatic builds count too. Google’s speech packages are left out: they moved tenfold within months in 2026."
+ },
+ {
+  "id": "share-dl-stt",
+  "title": "Speech to text in Python software",
+  "section": "Adoption",
+  "source": "pypi_share",
+  "ref": "speechrecognition openai-whisper faster-whisper vosk deepgram-sdk assemblyai pocketsphinx",
+  "unit": "per 1,000",
+  "step": 1,
+  "scope": "Worldwide",
+  "note": "Downloads of seven speech to text packages for every 1,000 downloads of requests, a package that nearly all Python software uses. This takes out the general growth of downloads. Servers and automatic builds count too. Google’s speech packages are left out: they moved tenfold within months in 2026."
+ },
+ {
+  "id": "share-dl-agents",
+  "title": "Voice agent toolkits in Python software",
+  "section": "Adoption",
+  "source": "pypi_share",
+  "ref": "livekit-agents pipecat-ai",
+  "unit": "per 1,000",
+  "step": 1,
+  "scope": "Worldwide",
+  "note": "Downloads of LiveKit Agents and Pipecat for every 1,000 downloads of requests, a package that nearly all Python software uses. This takes out the general growth of downloads. Servers and automatic builds count too. Google’s speech packages are left out: they moved tenfold within months in 2026."
+ },
+ {
+  "id": "share-js-cloud",
+  "title": "Cloud giants’ speech services in web software",
+  "section": "Adoption",
+  "source": "npm_share",
+  "ref": "@aws-sdk/client-transcribe @aws-sdk/client-transcribe-streaming microsoft-cognitiveservices-speech-sdk @google-cloud/speech @google-cloud/text-to-speech",
+  "unit": "per 1,000",
+  "step": 1,
+  "scope": "Worldwide",
+  "note": "Downloads of the JavaScript packages for Amazon Transcribe, Microsoft Azure Speech, Google Speech-to-Text and Google Text-to-Speech for every 1,000 downloads of React, a package that much of the web uses. This takes out the general growth of downloads. Servers and automatic builds count too. Amazon Polly and Lex are left out: AWS Amplify, a general toolkit, installed them for everyone.",
+  "start": "2017-01"
+ },
+ {
+  "id": "share-js-specialists",
+  "title": "Voice companies’ services in web software",
+  "section": "Adoption",
+  "source": "npm_share",
+  "ref": "elevenlabs @elevenlabs/elevenlabs-js @deepgram/sdk assemblyai @cartesia/cartesia-js",
+  "unit": "per 1,000",
+  "step": 1,
+  "scope": "Worldwide",
+  "note": "Downloads of the JavaScript packages of ElevenLabs, Deepgram, AssemblyAI and Cartesia for every 1,000 downloads of React, a package that much of the web uses. This takes out the general growth of downloads. Servers and automatic builds count too.",
+  "start": "2022-01"
+ },
+ {
+  "id": "share-js-agents",
+  "title": "Voice agents in web software",
+  "section": "Adoption",
+  "source": "npm_share",
+  "ref": "@livekit/agents @vapi-ai/web retell-client-js-sdk @elevenlabs/client @pipecat-ai/client-js",
+  "unit": "per 1,000",
+  "step": 1,
+  "scope": "Worldwide",
+  "note": "Downloads of the JavaScript packages for agents of LiveKit, Vapi, Retell, ElevenLabs and Pipecat for every 1,000 downloads of React, a package that much of the web uses. This takes out the general growth of downloads. Servers and automatic builds count too.",
+  "start": "2023-07"
+ },
+ {
+  "id": "yc-year",
+  "title": "Voice start-ups at Y Combinator",
+  "section": "Developers",
+  "source": "yc_year",
+  "ref": "voice",
+  "unit": "% of companies",
+  "step": 0,
+  "scope": "Worldwide",
+  "note": "Share of the companies in the last twelve months of batches whose public profile mentions voice or speech. Profiles are read as they are today."
+ },
+ {
+  "id": "toolkit-people",
+  "title": "People building open voice toolkits",
+  "section": "Developers",
+  "source": "toolkit_people",
+  "ref": "livekit/agents pipecat-ai/pipecat",
+  "unit": "people",
+  "step": 1,
+  "scope": "Worldwide",
+  "note": "Distinct authors of commits in LiveKit Agents and Pipecat each month, added together. Someone active in both counts twice. Automated accounts are left out."
+ },
+ {
+  "id": "share-hn",
+  "title": "Voice on Hacker News",
+  "section": "Research & attention",
+  "source": "hackernews_share",
+  "ref": "speech recognition|speech synthesis|text.to.speech|speech.to.text|voice (agent|assistant|clon|ai\\\\b|recognition|model)|speech.to.speech|\\\\btts\\\\b|\\\\basr\\\\b",
+  "unit": "per 10,000 stories",
+  "step": 1,
+  "scope": "Worldwide",
+  "note": "Stories with a voice term in the title for every 10,000 stories, over the twelve months to each month."
+ },
+ {
+  "id": "share-wiki",
+  "title": "Speech technology on Wikipedia",
+  "section": "Research & attention",
+  "source": "wikipedia_share",
+  "ref": "Speech_synthesis Speech_recognition",
+  "unit": "views per million",
+  "step": 1,
+  "scope": "English",
+  "note": "Views of the articles “Speech synthesis” and “Speech recognition” for every million views of English Wikipedia."
+ },
+ {
+  "id": "detect-per-make",
+  "title": "Research on spotting fake voices, for every 100 papers on making them",
+  "section": "Research & attention",
+  "source": "openalex_ratio",
+  "ref": "\"audio deepfake\"|\"audio deepfakes\"|\"speech deepfake\"|\"voice deepfake\"|\"voice deepfakes\"|\"deepfake speech\"|\"deepfake audio\"|\"deepfake voice\"|\"synthetic speech detection\"|\"spoofed speech\"|\"fake speech\"|\"fake audio\"|\"voice spoofing\"|\"speech anti-spoofing\"|\"voice anti-spoofing\"|\"audio anti-spoofing\"|\"spoofing speech\" / \"speech synthesis\"|\"text to speech\"|\"voice cloning\"|\"voice conversion\"|\"speech generation\"|\"voice synthesis\"",
+  "unit": "papers",
+  "step": 12,
+  "scope": "Worldwide",
+  "note": "Articles and preprints about detecting synthetic or cloned speech for every 100 about producing speech, by words in the title. Only finished years count."
+ },
+ {
+  "id": "fake-voice-incidents",
+  "title": "Reported incidents with a cloned or synthetic voice",
+  "section": "Research & attention",
+  "source": "incidents",
+  "ref": "aiid",
+  "unit": "incidents",
+  "step": 12,
+  "scope": "Worldwide",
+  "note": "Incidents in the AI Incident Database whose title or summary says that a cloned, faked or AI-made voice or recording was used, by the year they happened. Most cases never reach the press, and editors add older ones later, so read this as what gets reported. Many entries describe allegations. Licence: CC BY-SA 4.0."
+ },
+ {
+  "id": "callcentre-jobs",
+  "title": "Jobs in US telephone call centres",
+  "section": "Adoption",
+  "source": "bls",
+  "ref": "CES6056142001",
+  "unit": "thousand jobs",
+  "step": 1,
+  "scope": "United States",
+  "note": "All employees in telephone call centres, seasonally adjusted, series CES6056142001. Firms that run calls for others and telemarketers count. Call teams inside other companies do not. The figures do not say why jobs change."
+ },
+ {
+  "id": "hours-speech",
+  "title": "Hours of recordings used to train one speech model",
+  "section": "Research & attention",
+  "source": "published",
+  "ref": "https://doi.org/10.48550/arxiv.2504.18425",
+  "unit": "hours",
+  "step": 0,
+  "scope": "Worldwide",
+  "log": true,
+  "note": "The largest amount of recorded speech or audio that a team said it trained one model on, as each was published. Much of it is unlabelled or labelled by machines. Mixed audio and video sets are left out, such as the 100 million hours reported for Qwen3.5-Omni. Most vendors do not say what they train on.",
+  "entries": [
+   {
+    "date": "2005-03-18",
+    "value": 2200,
+    "source": "Cambridge University, phone calls",
+    "url": "https://doi.org/10.1109/icassp.2005.1415087"
+   },
+   {
+    "date": "2015-12-08",
+    "value": 11940,
+    "source": "Baidu, Deep Speech 2",
+    "url": "https://arxiv.org/abs/1512.02595"
+   },
+   {
+    "date": "2019-04-17",
+    "value": 1000000,
+    "source": "Amazon, acoustic models",
+    "url": "https://doi.org/10.1109/icassp.2019.8683690"
+   },
+   {
+    "date": "2021-05-13",
+    "value": 3000000,
+    "source": "Google, streaming models",
+    "url": "https://doi.org/10.1109/icassp39728.2021.9413692"
+   },
+   {
+    "date": "2021-11-10",
+    "value": 4500000,
+    "source": "Meta, scaling study",
+    "url": "https://doi.org/10.48550/arxiv.2111.05948"
+   },
+   {
+    "date": "2023-03-02",
+    "value": 12000000,
+    "source": "Google, Universal Speech Model",
+    "url": "https://doi.org/10.48550/arxiv.2303.01037"
+   },
+   {
+    "date": "2024-04-03",
+    "value": 12500000,
+    "source": "AssemblyAI, Universal-1",
+    "url": "https://www.assemblyai.com/research/universal-1"
+   },
+   {
+    "date": "2025-04-25",
+    "value": 13000000,
+    "source": "Moonshot AI, Kimi-Audio",
+    "url": "https://doi.org/10.48550/arxiv.2504.18425"
+   }
+  ]
+ },
+ {
+  "id": "chip-efficiency",
+  "title": "Most calculations per unit of energy on an AI chip",
+  "section": "Research & attention",
+  "source": "epoch_chips",
+  "ref": "ml_hardware",
+  "unit": "FLOP per joule",
+  "step": 0,
+  "scope": "Worldwide",
+  "log": true,
+  "note": "The best energy efficiency of any AI chip released so far, from Epoch AI’s list. It covers the chips that all AI runs on, because nobody publishes how many are set aside for voice. Newer chips count shorter, less exact number formats, which is part of the gain. Licence: CC BY."
+ },
+ {
+  "id": "share-dl-serving",
+  "title": "Engines that run speech models",
+  "section": "Adoption",
+  "source": "pypi_share",
+  "ref": "nvidia-riva-client nemo-toolkit sherpa-onnx silero-vad webrtcvad",
+  "unit": "per 1,000",
+  "step": 1,
+  "scope": "Worldwide",
+  "note": "Downloads of five packages that providers use to run speech models on their own hardware, among them NVIDIA Riva and NeMo, for every 1,000 downloads of requests, a package that nearly all Python software uses. This takes out the general growth of downloads. Servers and automatic builds count too."
+ },
+ {
+  "id": "share-js-realtime",
+  "title": "Live audio and call connections in web software",
+  "section": "Adoption",
+  "source": "npm_share",
+  "start": "2017-01",
+  "ref": "livekit-client livekit-server-sdk @daily-co/daily-js @twilio/voice-sdk twilio-client jssip sip.js",
+  "unit": "per 1,000",
+  "step": 1,
+  "scope": "Worldwide",
+  "note": "Downloads of the JavaScript packages of LiveKit, Daily, Twilio Voice, JsSIP and SIP.js for every 1,000 downloads of React, a package that much of the web uses. People use them for calls between people as well as for voice agents. This takes out the general growth of downloads. Servers and automatic builds count too."
+ },
+ {
+  "id": "share-dl-mcp",
+  "title": "Voice tools for AI assistants (MCP servers)",
+  "section": "Adoption",
+  "source": "pypi_share",
+  "start": "2024-11",
+  "ref": "~ mcp voice|speech|tts|stt|asr|whisper|elevenlabs|cartesia|deepgram|assemblyai|livekit|vapi|retell",
+  "unit": "per 1,000",
+  "step": 1,
+  "scope": "Worldwide",
+  "note": "Downloads of every Python package with both “mcp” and a voice word in its name for every 1,000 downloads of requests, a package that nearly all Python software uses. MCP is the common way to plug tools into AI assistants. It was released in November 2024, when there were none for voice. This takes out the general growth of downloads. Servers and automatic builds count too."
+ },
+ {
+  "id": "share-papers-media",
+  "title": "Music, dubbing and sound for media in research",
+  "section": "Research & attention",
+  "source": "openalex_share",
+  "ref": "\"music generation\"|\"text-to-music\"|\"text-to-audio\"|\"audio generation\"|\"video-to-audio\"|\"singing voice synthesis\"|\"automatic dubbing\"|\"game audio\"",
+  "unit": "papers per million",
+  "step": 12,
+  "scope": "Worldwide",
+  "note": "Papers on making music, singing, dubbing and sound for film and games for every million articles and preprints of that year in OpenAlex, by words in the title. Counting against all papers takes out the general growth of publishing. Only finished years count."
+ },
+ {
+  "id": "hf-models-text-to-audio",
+  "title": "Open models that make music and sound",
+  "section": "Text to speech",
+  "source": "hub",
+  "ref": "models/text-to-audio",
+  "unit": "repositories",
+  "step": 1,
+  "scope": "Worldwide",
+  "note": "Repositories still public on Hugging Face today, by month created. Includes fine-tunes, conversions and test uploads. Deleted repositories vanish from history."
  }
 ]

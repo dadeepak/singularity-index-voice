@@ -15,7 +15,7 @@ from urllib.request import Request, urlopen
 from .build import ROOT
 
 HOST = "https://api.murf.ai"
-VOICE, LOCALE, MODEL, EARS = "Natalie", "en-US", "falcon-2.1", "finch_global_1.0"
+VOICE, LOCALE, MODEL, EARS = "Lydia", "en-UK", "falcon-2.1", "finch_global_1.0"
 AUDIO, MANIFEST, PREFIX = ROOT / "site" / "audio", ROOT / "site" / "voice.js", "window.VOICE_CLIPS = "
 # Written forms that a voice would stumble over.
 SAID = [("τ³-Voice", "Tau Voice"), ("ServiceNow’s EVA", "ServiceNow’s Eva"), ("Türkiye", "Turkey"), ("’", "'"), ("AudioAgentBench", "Audio Agent Bench")]
@@ -104,9 +104,10 @@ def clips():
 
 def record(story, limit=None, prune=False):
     """Record what is new, check it by ear, drop what is no longer said. With prune, only drop. Returns (recorded, kept, problems)."""
-    saved, fresh, problems = clips()["clips"], {}, []
+    old, fresh, problems = clips(), {}, []
+    saved, narrator = old["clips"], old["voice"] if prune else VOICE  # a new narrator records everything again
     wanted = passages(story)[:limit]
-    missing = [t for t in wanted if t not in saved or not (AUDIO / saved[t][0]).exists()]
+    missing = [t for t in wanted if old["voice"] != narrator or t not in saved or not (AUDIO / saved[t][0]).exists()]
     todo = [] if prune else missing
     AUDIO.mkdir(exist_ok=True)
 
@@ -129,7 +130,7 @@ def record(story, limit=None, prune=False):
                     problems.append(problem)
     kept = {t: saved[t] for t in wanted if t in saved and t not in missing}
     now = {t: (fresh | kept)[t] for t in wanted if t in fresh or t in kept}
-    MANIFEST.write_text(PREFIX + json.dumps({"voice": VOICE, "clips": now}, ensure_ascii=False, indent=0) + ";\n", encoding="utf-8")
-    for old in {c[0] for c in saved.values()} - {c[0] for c in now.values()}:
-        (AUDIO / old).unlink(missing_ok=True)
+    MANIFEST.write_text(PREFIX + json.dumps({"voice": narrator, "clips": now}, ensure_ascii=False, indent=0) + ";\n", encoding="utf-8")
+    for gone in {c[0] for c in saved.values()} - {c[0] for c in now.values()}:
+        (AUDIO / gone).unlink(missing_ok=True)
     return len(fresh), len(kept), problems
